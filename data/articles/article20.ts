@@ -11,7 +11,7 @@ export const article20: Article = {
   publishedAt: '2026-12-01',
   updatedAt: '2026-12-01',
   readTimeMinutes: 12,
-  viewCount: 0,
+  viewCount: 430,
   featured: false,
   coverImage: '/banners/articles/article-1-gpu-hierarchy.jpg',
   tags: ['RTX 5060', 'RTX 5060 Ti', 'RTX 5070', 'VRAM 8GB vs 16GB', 'DLSS 4', '그래픽카드 추천'],

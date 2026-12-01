@@ -11,7 +11,7 @@ export const article14: Article = {
   publishedAt: '2026-11-25',
   updatedAt: '2026-11-25',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 910,
   featured: false,
   coverImage: '/banners/articles/article-2-cpu-hierarchy.jpg',
   tags: ['CPU 쿨러', '공랭 vs 수랭', 'Assassin X 120', 'Peerless Assassin', '360mm 수랭', '발열 관리'],

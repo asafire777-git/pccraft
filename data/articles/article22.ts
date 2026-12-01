@@ -11,7 +11,7 @@ export const article22: Article = {
   publishedAt: '2026-12-03',
   updatedAt: '2026-12-03',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 360,
   featured: false,
   coverImage: '/banners/articles/article-3-diy-vs-prebuilt.jpg',
   tags: ['게이밍 노트북', '데스크톱 vs 노트북', 'RTX 5060 노트북', '대학생 PC', '가성비 비교'],

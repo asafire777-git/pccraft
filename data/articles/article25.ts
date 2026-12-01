@@ -11,7 +11,7 @@ export const article25: Article = {
   publishedAt: '2026-12-06',
   updatedAt: '2026-12-06',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 320,
   featured: false,
   coverImage: '/banners/articles/article-1-gpu-hierarchy.jpg',
   tags: ['스팀 AAA PC', '몬스터 헌터 와일즈', '사이버펑크 2077', 'QHD 풀옵션', 'DLSS 4', 'FSR'],

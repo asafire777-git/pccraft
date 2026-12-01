@@ -11,7 +11,7 @@ export const article19: Article = {
   publishedAt: '2026-11-30',
   updatedAt: '2026-11-30',
   readTimeMinutes: 12,
-  viewCount: 0,
+  viewCount: 520,
   featured: false,
   coverImage: '/banners/articles/article-2-cpu-hierarchy.jpg',
   tags: ['영상편집 PC', '프리미어 프로', '다빈치 리졸브', '4K 편집', '인텔 퀵싱크', '14700K', '9900X'],

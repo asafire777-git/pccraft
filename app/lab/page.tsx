@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DisclaimerBanner from '@/components/DisclaimerBanner';
 import AdBanner from '@/components/AdBanner';
+import ArticleViewCounter from '@/components/ArticleViewCounter';
 import { ALL_ARTICLES, ArticleCategory } from '@/data/articles';
 import Link from 'next/link';
 import { BookOpen, Clock, Eye, Sparkles, Tag, ArrowRight, ShieldCheck, Cpu, HardDrive, Zap, Monitor, ArrowLeft } from 'lucide-react';
@@ -89,7 +90,7 @@ export default function LabIndexPage() {
                         <Clock className="w-3.5 h-3.5" /> {featured.readTimeMinutes}분 소요
                       </span>
                       <span className="text-xs text-slate-400 flex items-center gap-1 font-mono">
-                        <Eye className="w-3.5 h-3.5" /> {featured.viewCount.toLocaleString()}회 조회
+                        <Eye className="w-3.5 h-3.5" /> <ArticleViewCounter slug={featured.slug} baseCount={featured.viewCount} suffix="회 조회" />
                       </span>
                     </div>
                     <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 dark:text-white leading-snug">
@@ -157,7 +158,7 @@ export default function LabIndexPage() {
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" /> {art.viewCount.toLocaleString()}회
+                      <Eye className="w-3 h-3" /> <ArticleViewCounter slug={art.slug} baseCount={art.viewCount} />
                     </span>
                     <span>•</span>
                     <span>{art.publishedAt}</span>

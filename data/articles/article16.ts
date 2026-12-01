@@ -11,7 +11,7 @@ export const article16: Article = {
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 760,
   featured: false,
   coverImage: '/banners/articles/article-5-psu-atx31.jpg',
   tags: ['파워서플라이', 'ATX 3.1', '12V-2x6', '700W 파워', '850W 골드', '전력 계산'],

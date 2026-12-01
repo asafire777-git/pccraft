@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ALL_ARTICLES } from '@/data/articles';
+import ArticleViewCounter from '@/components/ArticleViewCounter';
 import { BookOpen, Clock, Eye, ArrowRight, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export default function HardwareLabShowcase() {
@@ -73,7 +74,7 @@ export default function HardwareLabShowcase() {
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Eye className="w-3 h-3 text-slate-400" /> {article.viewCount.toLocaleString()}회
+                    <Eye className="w-3 h-3 text-slate-400" /> <ArticleViewCounter slug={article.slug} baseCount={article.viewCount} />
                   </span>
                   <span>•</span>
                   <span>{article.publishedAt}</span>

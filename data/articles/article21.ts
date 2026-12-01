@@ -11,7 +11,7 @@ export const article21: Article = {
   publishedAt: '2026-12-02',
   updatedAt: '2026-12-02',
   readTimeMinutes: 10,
-  viewCount: 0,
+  viewCount: 380,
   featured: false,
   coverImage: '/banners/articles/article-4-bottleneck-guide.jpg',
   tags: ['조립 PC 초기 세팅', '바이오스 설정', 'EXPO XMP', '모니터 주사율', '드라이버 설치', '온도 체크'],

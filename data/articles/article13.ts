@@ -11,7 +11,7 @@ export const article13: Article = {
   publishedAt: '2026-11-24',
   updatedAt: '2026-11-24',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 980,
   featured: false,
   coverImage: '/banners/articles/article-4-bottleneck-guide.jpg',
   tags: ['B650M', 'AM5 메인보드', 'Dr.MOS', 'ASRock B650M-HDV', '박격포', '메인보드 추천'],

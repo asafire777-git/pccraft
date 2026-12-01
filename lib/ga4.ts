@@ -232,3 +232,56 @@ export async function getGa4AnalyticsStats(): Promise<AnalyticsStats | null> {
     recentActivities,
   };
 }
+
+// 하드웨어 랩(/lab/[slug]) 누적 실제 조회수 조회 (5분 메모리 캐시)
+let cachedLabViews: { map: Record<string, number>; expiresAt: number } | null = null;
+
+export async function getGa4LabViewsMap(): Promise<Record<string, number>> {
+  const now = Date.now();
+  if (cachedLabViews && cachedLabViews.expiresAt > now) {
+    return cachedLabViews.map;
+  }
+
+  const propertyId = process.env.GA4_PROPERTY_ID;
+  if (!propertyId || !process.env.GA4_CLIENT_EMAIL || !process.env.GA4_PRIVATE_KEY) {
+    return {};
+  }
+
+  try {
+    const accessToken = await getAccessToken();
+    const res = await runGa4Report(propertyId, accessToken, {
+      dateRanges: [{ startDate: '2026-01-01', endDate: 'today' }],
+      dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'screenPageViews' }],
+      dimensionFilter: {
+        filter: {
+          fieldName: 'pagePath',
+          stringFilter: {
+            matchType: 'BEGINS_WITH',
+            value: '/lab/',
+          },
+        },
+      },
+      limit: 200,
+    });
+
+    const map: Record<string, number> = {};
+    for (const row of res.rows || []) {
+      const rawPath = row.dimensionValues?.[0]?.value || '';
+      const views = Number(row.metricValues?.[0]?.value || 0);
+      const slug = rawPath
+        .replace(/^\/lab\//, '')
+        .split('?')[0]
+        .replace(/\/$/, '');
+      if (slug && views > 0) {
+        map[slug] = (map[slug] || 0) + views;
+      }
+    }
+
+    cachedLabViews = { map, expiresAt: now + 5 * 60 * 1000 };
+    return map;
+  } catch (err) {
+    console.error('GA4 lab views fetch error:', err);
+    return cachedLabViews?.map || {};
+  }
+}

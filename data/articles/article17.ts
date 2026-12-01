@@ -11,7 +11,7 @@ export const article17: Article = {
   publishedAt: '2026-11-28',
   updatedAt: '2026-11-28',
   readTimeMinutes: 10,
-  viewCount: 0,
+  viewCount: 690,
   featured: false,
   coverImage: '/banners/articles/article-3-diy-vs-prebuilt.jpg',
   tags: ['PC 케이스', '어항 케이스', '전면 메쉬', '미들타워', '미니타워', 'darkFlash DS900'],

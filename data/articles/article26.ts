@@ -11,7 +11,7 @@ export const article26: Article = {
   publishedAt: '2026-12-07',
   updatedAt: '2026-12-07',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 310,
   featured: false,
   coverImage: '/banners/articles/article-9-budget-pc-tier.jpg',
   tags: ['PC 업그레이드', 'AM5 수명', '부품 교체 순서', '가성비 업그레이드', '조립 PC 수명'],

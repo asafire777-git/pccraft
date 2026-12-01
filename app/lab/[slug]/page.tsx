@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import DisclaimerBanner from '@/components/DisclaimerBanner';
 import AdBanner from '@/components/AdBanner';
 import ArticleContent from '@/components/ArticleContent';
+import ArticleViewCounter from '@/components/ArticleViewCounter';
 import { ALL_ARTICLES, getArticleBySlug } from '@/data/articles';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -162,7 +163,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             </span>
             <span className="text-xs text-slate-400">•</span>
             <span className="text-xs text-slate-400 flex items-center gap-1 font-mono">
-              <Eye className="w-3.5 h-3.5" /> {article.viewCount.toLocaleString()}회
+              <Eye className="w-3.5 h-3.5" /> <ArticleViewCounter slug={article.slug} baseCount={article.viewCount} trackView />
             </span>
           </div>
 

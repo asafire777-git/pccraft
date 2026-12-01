@@ -11,7 +11,7 @@ export const article18: Article = {
   publishedAt: '2026-11-29',
   updatedAt: '2026-11-29',
   readTimeMinutes: 11,
-  viewCount: 0,
+  viewCount: 610,
   featured: false,
   coverImage: '/banners/articles/article-9-budget-pc-tier.jpg',
   tags: ['배틀그라운드 견적', '발로란트 PC', '144Hz 방어', '240Hz PC', '7500F', '7800X3D'],

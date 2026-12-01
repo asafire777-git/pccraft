@@ -11,7 +11,7 @@ export const article23: Article = {
   publishedAt: '2026-12-04',
   updatedAt: '2026-12-04',
   readTimeMinutes: 10,
-  viewCount: 0,
+  viewCount: 340,
   featured: false,
   coverImage: '/banners/articles/article-10-openmarket-deals.jpg',
   tags: ['CPU 멀티팩', '밸류팩', '병행수입', '벌크 CPU', '정품 A/S', '라이젠 7500F'],

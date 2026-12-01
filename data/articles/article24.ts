@@ -11,7 +11,7 @@ export const article24: Article = {
   publishedAt: '2026-12-05',
   updatedAt: '2026-12-05',
   readTimeMinutes: 10,
-  viewCount: 0,
+  viewCount: 330,
   featured: false,
   coverImage: '/banners/articles/article-10-openmarket-deals.jpg',
   tags: ['윈도우 11 FPP', '처음사용자용', 'DSP', 'ESD', '윈도우 정품', '조립 PC OS'],

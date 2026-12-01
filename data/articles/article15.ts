@@ -11,7 +11,7 @@ export const article15: Article = {
   publishedAt: '2026-11-26',
   updatedAt: '2026-11-26',
   readTimeMinutes: 12,
-  viewCount: 0,
+  viewCount: 840,
   featured: false,
   coverImage: '/banners/articles/article-8-gaming-monitor.jpg',
   tags: ['게이밍 모니터', 'QHD 180Hz', 'FHD 240Hz', 'OLED 모니터', 'IPS vs VA', '주사율'],
