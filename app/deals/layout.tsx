@@ -1,24 +1,17 @@
 import type { Metadata } from 'next';
+import { ADSENSE_REVIEW_MODE } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: '실시간 하드웨어 특가 & 완본체 PC 핫딜 모아보기 | PC-Craft',
-  description: '11번가 슈팅배송, 쿠팡 로켓배송, G마켓 등 주요 이커머스에서 실시간으로 할인 중인 가성비 게이밍 완본체 및 주요 PC 핵심 부품(CPU, 그래픽카드, SSD) 특가 정보를 한눈에 비교 확인하세요.',
-  keywords: ['하드웨어특가', '컴퓨터핫딜', '완본체할인', '게이밍PC특가', '슈팅배송', '로켓배송', 'PC-Craft'],
+  title: 'PC 부품 할인 캘린더 & 오픈마켓 특가 일정 | PC-Craft',
+  description: '국내 주요 오픈마켓의 PC 부품·게이밍 노트북 월간 할인 행사와 카드사 혜택 일정을 한눈에 확인하세요.',
   alternates: {
     canonical: 'https://pccraft.kr/deals',
   },
-  openGraph: {
-    title: '실시간 하드웨어 특가 & 완본체 PC 핫딜 모아보기 | PC-Craft',
-    description: '실시간 오픈마켓 PC 하드웨어 및 게이밍 완본체 특가 큐레이션',
-    url: 'https://pccraft.kr/deals',
-    images: [{ url: 'https://pccraft.kr/og-image.jpg', width: 1200, height: 630 }],
-  },
+  robots: ADSENSE_REVIEW_MODE
+    ? { index: false, follow: true }
+    : { index: true, follow: true },
 };
 
-export default function DealsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return children;
+export default function DealsLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

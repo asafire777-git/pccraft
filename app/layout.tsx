@@ -71,6 +71,7 @@ export default function RootLayout({
   return (
     <html lang="ko" suppressHydrationWarning className="h-full antialiased scroll-smooth">
       <head>
+        <meta name="google-adsense-account" content="ca-pub-8156609455915131" />
         <meta name="naver-site-verification" content="15c5b036e34e3588fe1b4cb4b78cce49f2e1c095" />
         <meta name="google-site-verification" content="NH-fqxnp2rEw1qCojW91YvycdtMrKbg90G_6v8EaKK8" />
         <script

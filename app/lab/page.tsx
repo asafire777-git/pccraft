@@ -11,14 +11,14 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '하드웨어 랩 (Hardware Lab) - 2026 벤치마크 & 조립 심층 가이드 | PC-Craft',
-  description: '2026년 10월 최신 데이터 기반 그래픽카드 계급도, 라이젠 9800X3D vs 인텔 Ultra 200S 벤치마크, ATX 3.1 파워 계산법, 직접 조립 vs 완본체 실구매가 비교 등 10대 전문 하드웨어 심층 리포트를 확인하세요.',
+  description: '2026년 최신 실측 데이터 기반 그래픽카드 계급도, 라이젠 9800X3D vs 인텔 Ultra 200S 벤치마크, ATX 3.1 파워 계산법, 직접 조립 vs 완본체 실구매가 비교 등 전문 하드웨어 심층 리포트를 확인하세요.',
   keywords: ['하드웨어 랩', '컴퓨터 조립 가이드', '2026 그래픽카드 계급도', '라이젠 9800X3D', 'PC 부품 벤치마크', 'PC-Craft'],
   alternates: {
     canonical: 'https://pccraft.kr/lab',
   },
   openGraph: {
     title: 'PC-Craft 하드웨어 랩 | 2026 하드웨어 벤치마크 & 심층 분석 가이드',
-    description: '최신 하드웨어 실측 데이터와 오픈마켓 실구매가 기반의 10대 전문 리포트',
+    description: '최신 하드웨어 실측 데이터와 오픈마켓 실구매가 기반의 전문 심층 리포트',
     url: 'https://pccraft.kr/lab',
     images: [{ url: 'https://pccraft.kr/og-image.jpg', width: 1200, height: 630 }]
   }
@@ -42,7 +42,7 @@ export default function LabIndexPage() {
           </Link>
           <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>2026년 10월 최신 데이터 검증 완료</span>
+            <span>2026년 최신 데이터 검증 완료</span>
           </div>
         </div>
 
@@ -58,7 +58,7 @@ export default function LabIndexPage() {
             하드웨어 랩 &amp; 전문 리포트
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-            단순 스펙 나열이 아닌, <strong>2026년 10월 실측 벤치마크</strong>와 <strong>오픈마켓 실결제 데이터</strong>를 기반으로 분석한 10대 핵심 하드웨어 칼럼입니다.
+            단순 스펙 나열이 아닌, <strong>2026년 실측 벤치마크</strong>와 <strong>오픈마켓 실결제 데이터</strong>를 기반으로 분석한 총 {ALL_ARTICLES.length}편의 핵심 하드웨어 칼럼입니다.
           </p>
         </section>
 
