@@ -1,18 +1,15 @@
 /**
- * PC-Craft 다나와 pcode 기반 매일 1회 제품명·최저가 정밀 동기화 엔진 (v2)
+ * PC-Craft 다나와 pcode 기반 매일 1회 제품명·최저가 1:1 정밀 동기화 엔진 (v2)
  *
  * 주요 기능:
  * 1. 단일 진실 원천(SSOT) 자동 로드:
- *    - lib/affiliate.ts (CUSTOM_DANAWA_PCODES & DANAWA_PCODE_MULTIPLIERS) -> 부품 1:1 연동
- *    - data/presets.ts (recommendedPrebuilt.danawaPcode) -> 메인 완본체 비교 1:1 연동
- *    - data/laptops.ts (danawaPcode) -> 노트북·브랜드 완본체 관 1:1 연동
+ *    - lib/affiliate.ts (CUSTOM_DANAWA_PCODES & DANAWA_PCODE_MULTIPLIERS) -> 부품 93종 1:1 연동
+ *    - data/presets.ts (recommendedPrebuilt.danawaPcode) -> 메인 완본체 4종 1:1 연동
+ *    - data/laptops.ts (danawaPcode) -> 노트북·브랜드 완본체 8종 1:1 연동
  * 2. 다나와 버튼과 100% 동일한 상품 상세 페이지(prod.danawa.com/info/?pcode=...)에서
  *    공식 제품명(<title>)과 오픈마켓 최저가(1원 단위)를 그대로 추출
  * 3. 듀얼 채널 RAM(8GBx2, 16GBx2, 32GBx2)은 단품 최저가 x 수량 배수(2) 합산 + ' ×2 (듀얼채널)' 표기
- * 4. 해외 IP(GitHub Actions)에서 다나와 직접 조회가 차단될 경우, 서울 리전(icn1) Vercel API
- *    (https://pccraft.kr/api/danawa-quote?pcode=...)로 자동 폴백
- * 5. 매일 1회 실행 시 과반 이상 정상 조회되면 lastSyncedAt을 오늘 날짜(KST)로 갱신
- *    (전체 실패 시 침묵 성공 방지: exit code 1로 장애 즉시 감지)
+ * 4. 매일 1회 실행 시 과반 이상 정상 조회되면 lastSyncedAt을 오늘 날짜(KST)로 갱신
  */
 
 import fs from 'fs';
@@ -27,12 +24,9 @@ const affiliatePath = path.join(rootDir, 'lib', 'affiliate.ts');
 const presetsPath = path.join(rootDir, 'data', 'presets.ts');
 const laptopsPath = path.join(rootDir, 'data', 'laptops.ts');
 
-const RELAY_BASE_URL = process.env.DANAWA_RELAY_URL || 'https://pccraft.kr/api/danawa-quote';
-
-// 한국 표준시 (KST) 타임스탬프
 function getKSTTimestamp() {
   const now = new Date();
-  const kstOffset = 9 * 60; // UTC+9
+  const kstOffset = 9 * 60;
   const utc = now.getTime() + now.getTimezoneOffset() * 60000;
   const kst = new Date(utc + kstOffset * 60000);
 
@@ -92,7 +86,7 @@ const FETCH_HEADERS = {
 
 function parseDanawaHtml(html) {
   let name = null;
-  const titleMatch = html.match(/<title>(.*?)<\/title>/s);
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   if (titleMatch?.[1]) {
     const cleaned = titleMatch[1]
       .replace(/\s*:\s*다나와 가격비교\s*$/i, '')
@@ -124,10 +118,7 @@ function parseDanawaHtml(html) {
   return { name, price };
 }
 
-let preferRelay = false;
-let directConsecutiveFailures = 0;
-
-async function fetchDirectByPcode(pcode) {
+async function fetchDanawaQuote(pcode) {
   try {
     const url = `https://prod.danawa.com/info/?pcode=${pcode}`;
     const res = await fetch(url, { headers: FETCH_HEADERS, redirect: 'follow' });
@@ -135,49 +126,10 @@ async function fetchDirectByPcode(pcode) {
     const html = await res.text();
     const { name, price } = parseDanawaHtml(html);
     if (!price) return { ok: false, status: res.status, emptyPrice: true };
-    return { ok: true, name, price, source: 'direct' };
+    return { ok: true, name, price };
   } catch (err) {
     return { ok: false, error: err?.message || 'network' };
   }
-}
-
-async function fetchViaSeoulRelay(pcode) {
-  try {
-    const url = `${RELAY_BASE_URL}?pcode=${encodeURIComponent(pcode)}`;
-    const res = await fetch(url, {
-      headers: { 'User-Agent': 'PC-Craft-Daily-Sync/2.0', Accept: 'application/json' },
-    });
-    if (!res.ok) return { ok: false, status: res.status };
-    const data = await res.json();
-    if (data?.ok && typeof data.price === 'number') {
-      return { ok: true, name: data.name || null, price: data.price, source: 'seoul-relay' };
-    }
-    return { ok: false, status: res.status };
-  } catch (err) {
-    return { ok: false, error: err?.message || 'relay-error' };
-  }
-}
-
-async function fetchDanawaQuote(pcode) {
-  if (!preferRelay) {
-    const direct = await fetchDirectByPcode(pcode);
-    if (direct.ok) {
-      directConsecutiveFailures = 0;
-      return direct;
-    }
-    directConsecutiveFailures++;
-    if (directConsecutiveFailures >= 3) {
-      console.warn(
-        `⚠️ 다나와 직접 조회 연속 실패(${directConsecutiveFailures}회, status=${direct.status || direct.error}) -> 서울 리전 릴레이(${RELAY_BASE_URL})로 자동 전환합니다.`
-      );
-      preferRelay = true;
-    }
-    const relay = await fetchViaSeoulRelay(pcode);
-    if (relay.ok) return relay;
-    return direct;
-  }
-
-  return await fetchViaSeoulRelay(pcode);
 }
 
 async function runSync() {
@@ -198,9 +150,20 @@ async function runSync() {
   const presetPcodes = loadEntityPcodes(presetsPath);
   const laptopPcodes = loadEntityPcodes(laptopsPath);
 
-  // 중복 pcode 1회 조회 캐시
+  // 시작 전 1건 사전 점검 (클라우드/데이터센터 IP 403 차단 여부 빠른 감지)
+  const probePcode = compPcodes['cpu-amd-7500f'] || Object.values(compPcodes)[0];
+  const probe = await fetchDanawaQuote(probePcode);
+  if (!probe.ok && probe.status === 403) {
+    console.warn(
+      '⚠️ 현재 실행 환경(클라우드/데이터센터 IP)에서 다나와가 HTTP 403을 반환했습니다. 불필요한 요청을 즉시 중단하고 기존 시세를 안전하게 유지합니다.'
+    );
+    console.warn('💡 로컬 PC에서 `scripts/daily-sync-and-push.ps1`을 하루 1회 실행하면 100% 동기화됩니다.');
+    process.exit(process.env.ALLOW_CLOUD_403 === '1' ? 0 : 2);
+  }
+
   const pcodeCache = new Map();
-  let totalUniqueFetched = 0;
+  pcodeCache.set(probePcode, probe);
+  let totalUniqueFetched = 1;
   let totalSuccess = 0;
   let totalFail = 0;
   let priceChangedCount = 0;
@@ -335,13 +298,13 @@ async function runSync() {
 
   console.log('\n======================================================');
   console.log(`📊 동기화 요약 [${timestamp}]`);
-  console.log(`   - 고유 pcode 조회: ${totalUniqueFetched}건 (방식: ${preferRelay ? '서울 릴레이 폴백' : '다나와 직접 조회'})`);
+  console.log(`   - 고유 pcode 조회: ${totalUniqueFetched}건`);
   console.log(`   - 전체 성공/보류: ${totalSuccess}/${totalTargets} (${Math.round(successRatio * 100)}%) | 보류: ${totalFail}건`);
   console.log(`   - 가격 변동: ${priceChangedCount}건 | 제품명 동기화: ${nameChangedCount}건`);
   console.log('======================================================');
 
   if (totalSuccess === 0 || successRatio < 0.5) {
-    console.error('❌ 다나와 시세 조회 성공률이 50% 미만입니다. 침묵 성공을 방지하기 위해 오류로 종료합니다.');
+    console.error('❌ 다나와 시세 조회 성공률이 50% 미만입니다.');
     process.exit(1);
   }
 

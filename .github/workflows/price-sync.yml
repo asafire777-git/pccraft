@@ -22,6 +22,8 @@ jobs:
           node-version: '20'
 
       - name: Run daily Danawa price & title synchronization
+        env:
+          ALLOW_CLOUD_403: '1'
         run: node scripts/sync-prices.mjs
 
       - name: Check for price changes or scheduled article publish
