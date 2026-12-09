@@ -1,5 +1,6 @@
 import React from 'react';
 import { GamePreset } from '@/data/presets';
+import livePricesData from '@/data/live-prices.json';
 import { CheckCircle2, ShieldAlert, ExternalLink, Wrench, PackageCheck } from 'lucide-react';
 import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, get11stSearchUrl, PREBUILT_SEARCH_KEYWORDS } from '@/lib/affiliate';
 
@@ -113,7 +114,7 @@ export default function PrebuiltComparison({
           <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-3">
             <div>
               <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">완제품 실구매가</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">다나와 최저가 (완본체)</span>
                 <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border whitespace-nowrap ${
                   priceDiff > 0
                     ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/40'
@@ -185,7 +186,9 @@ export default function PrebuiltComparison({
 
       <div className="mt-3 px-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <p>💡 <strong className="text-slate-700 dark:text-slate-300">가격 차이 안내:</strong> 완본체(완제품) 가격은 부품 원가 외에 <strong>전문 엔지니어 조립 공임 + 배선 정리 + 번인 테스트 + 1년 전국 무상 출장 A/S 패키지</strong>가 포함된 실구매가입니다.</p>
-        <span className="text-[10px] text-slate-400 whitespace-nowrap shrink-0">시세 기준: 2026년 10월 다나와/오픈마켓 실매물</span>
+        <span className="text-[10px] text-slate-400 whitespace-nowrap shrink-0">
+          다나와 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}
+        </span>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ComponentItem } from '@/data/components';
 import { GamePreset } from '@/data/presets';
+import livePricesData from '@/data/live-prices.json';
 import { 
   getCoupangProductUrl, 
   getCoupangSearchUrl, 
@@ -22,11 +23,10 @@ interface PriceBattleProps {
 export default function PriceBattle({ currentPreset, selectedComponents, totalPrice }: PriceBattleProps) {
   const [showPartsDetail, setShowPartsDetail] = useState(false);
 
-  // 선택된 부품들의 최근 시세 갱신 기준 일자 확인
-  const updateDates = Object.values(selectedComponents)
+  // 다나와 전체 시세 동기화 기준 시각 우선 적용
+  const latestUpdateDate = livePricesData?.lastSyncedAt || Object.values(selectedComponents)
     .map((c) => c.lastUpdated)
-    .filter(Boolean);
-  const latestUpdateDate = updateDates.length > 0 ? updateDates[0] : '2026-10-12 09:00';
+    .filter(Boolean)[0] || '최신 동기화';
 
   // 쿠팡 체감 혜택 계산 (카드 즉시할인 약 4% 추정)
   const coupangCardDiscount = Math.round(totalPrice * 0.04);

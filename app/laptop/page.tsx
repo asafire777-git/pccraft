@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import DisclaimerBanner from '@/components/DisclaimerBanner';
 import AdBanner from '@/components/AdBanner';
 import { CURATED_LAPTOPS, LaptopCategory, LaptopProduct, AvailableMall } from '@/data/laptops';
+import livePricesData from '@/data/live-prices.json';
 import { 
   getHimartSearchUrl, 
   getLotteonSearchUrl, 
@@ -82,9 +83,9 @@ export default function LaptopCurationPage() {
 
   const filterTabs: { key: LaptopCategory | 'all'; label: string; icon: string }[] = [
     { key: 'all', label: '전체 보기', icon: '🔥' },
-    { key: 'budget-gaming', label: '가성비 게이밍 (100만~130만)', icon: '⚡' },
-    { key: 'flagship-gaming', label: '플래그십 게이밍 (QHD 종결)', icon: '👑' },
-    { key: 'brand-desktop', label: '완본체 데스크톱 (삼성·한성)', icon: '🏢' },
+    { key: 'budget-gaming', label: '가성비 게이밍 (140만~180만)', icon: '⚡' },
+    { key: 'flagship-gaming', label: '플래그십 게이밍 (WQXGA 종결)', icon: '👑' },
+    { key: 'brand-desktop', label: '완본체 데스크톱 (삼성·프리플로우·포유)', icon: '🏢' },
   ];
 
   const filteredProducts = CURATED_LAPTOPS.filter((p) => {
@@ -117,9 +118,11 @@ export default function LaptopCurationPage() {
           >
             <ArrowLeft className="w-4 h-4" /> 맞춤 견적기로 돌아가기
           </Link>
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>다나와·쿠팡·G마켓·11번가·하이마트·롯데ON 실매물 연동</span>
+          <div className="flex items-center gap-2 text-xs text-slate-400 font-mono flex-wrap justify-end">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px]">
+              <Clock className="w-3 h-3 text-cyan-500" />
+              <span>다나와 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}</span>
+            </span>
           </div>
         </div>
 
@@ -202,23 +205,34 @@ export default function LaptopCurationPage() {
                       {p.recommendedReason}
                     </p>
 
-                    {/* 가격 정보 박스 */}
+                    {/* 가격 정보 박스 (다나와 최저가 1:1 그대로 표시) */}
                     <div className="my-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-100 dark:border-slate-800">
-                      <div className="flex items-baseline justify-between">
-                        <span className="text-xs text-slate-400 line-through">
-                          정상가 {p.regularPrice.toLocaleString()}원
-                        </span>
-                        <div className="text-right">
-                          <span className="text-xs font-bold text-rose-600 dark:text-rose-400 mr-2">
-                            카드 청구 체감가
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
+                            다나와 최저가
                           </span>
-                          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                            약 {p.effectivePrice.toLocaleString()}원
+                          <span className="block text-[10px] text-slate-400 font-mono mt-0.5">
+                            {p.lastUpdated || livePricesData?.lastSyncedAt || '일 1회 동기화'} 기준
                           </span>
                         </div>
+                        <div className="text-right">
+                          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono">
+                            {p.effectivePrice.toLocaleString()}원
+                          </span>
+                          {p.priceChange && p.priceChange !== 0 ? (
+                            <span className={`block text-[11px] font-mono font-semibold mt-0.5 ${
+                              p.priceChange < 0
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : 'text-rose-500 dark:text-rose-400'
+                            }`}>
+                              {p.priceChange < 0 ? '▼' : '▲'} {Math.abs(p.priceChange).toLocaleString()}원 {p.priceChange < 0 ? '인하' : '인상'}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <div className="mt-1.5 text-[11px] text-amber-600 dark:text-amber-400 flex items-center justify-end gap-1 font-semibold">
-                        <CreditCard className="w-3 h-3" />
+                      <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-amber-600 dark:text-amber-400 flex items-center justify-end gap-1 font-semibold">
+                        <CreditCard className="w-3 h-3 shrink-0" />
                         <span>{p.cardBenefit}</span>
                       </div>
                     </div>
@@ -322,10 +336,10 @@ export default function LaptopCurationPage() {
                 <span>노트북 살 때 'TGP(소비 전력 한계치)'를 반드시 확인해야 하는 이유</span>
               </h3>
               <p>
-                동일한 'GeForce RTX 4060' 또는 'RTX 4070'이라는 이름을 달고 있어도, 얇고 가벼운 슬림 노트북에 들어간 GPU는 **TGP(Total Graphics Power)가 45W~65W**에 불과할 수 있습니다. 
-                반면 정통 게이밍 노트북(레노버 리전, HP 오멘 등)에 들어간 GPU는 **TGP 140W 풀파워**를 뿜어냅니다. 
-                전력 한계치가 2배 이상 차이 나기 때문에 실제 게임에서의 프레임은 무려 **35%~40% 이상 격차**가 벌어집니다. 
-                따라서 제품 스펙표에서 단순히 그래픽카드 이름만 볼 것이 아니라, <strong>'최대 TGP 115W~140W'</strong>를 만족하는지 반드시 확인해야 합니다.
+                동일한 'GeForce RTX 5060' 또는 'RTX 5070'이라는 이름을 달고 있어도, 얇고 가벼운 슬림 노트북에 들어간 GPU는 <strong>TGP(Total Graphics Power)가 45W~65W</strong>에 불과할 수 있습니다. 
+                반면 정통 게이밍 노트북(레노버 리전, HP 오멘 등)에 들어간 GPU는 <strong>TGP 100W~140W 풀파워</strong>를 뿜어냅니다. 
+                전력 한계치가 크게 차이 나기 때문에 실제 게임에서의 프레임은 무려 <strong>35%~40% 이상 격차</strong>가 벌어집니다. 
+                따라서 제품 스펙표에서 단순히 그래픽카드 이름만 볼 것이 아니라, <strong>'최대 TGP 100W 이상'</strong>을 만족하는지 반드시 확인해야 합니다.
               </p>
             </div>
 

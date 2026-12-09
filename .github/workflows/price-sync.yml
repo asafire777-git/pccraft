@@ -2,8 +2,8 @@ name: Daily PC Component Price Sync
 
 on:
   schedule:
-    # 매일 한국 시간(KST) 06:00, 14:00, 22:00 (UTC 21:00, 05:00, 13:00) 하루 3회 자동 실행
-    - cron: '0 21,5,13 * * *'
+    # 매일 한국 시간(KST) 오전 07:00 (UTC 22:00) 하루 1회 자동 실행
+    - cron: '0 22 * * *'
   workflow_dispatch: # 관리자가 깃허브 Actions 탭에서 수동으로 즉시 실행 가능
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run price synchronization
+      - name: Run daily Danawa price & title synchronization
         run: node scripts/sync-prices.mjs
 
       - name: Check for price changes or scheduled article publish
@@ -47,7 +47,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           if [ "${{ steps.git-check.outputs.reason }}" == "price" ]; then
             git add data/live-prices.json
-            git commit -m "chore: [자동화] 다나와 pcode 시세 동기화 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M'))"
+            git commit -m "chore: [일일 자동화] 다나와 제품명·최저가 1:1 동기화 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M'))"
           else
             git commit --allow-empty -m "chore: [예약발행] 심층 리포트 자동 공개 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d'))"
           fi

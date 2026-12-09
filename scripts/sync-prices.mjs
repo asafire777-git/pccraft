@@ -1,12 +1,18 @@
 /**
- * PC-Craft 다나와 pcode 기반 정밀 시세 자동 동기화 엔진 (Option A: Zero Server Load)
+ * PC-Craft 다나와 pcode 기반 매일 1회 제품명·최저가 정밀 동기화 엔진 (v2)
  *
  * 주요 기능:
- * 1. lib/affiliate.ts의 CUSTOM_DANAWA_PCODES & DANAWA_PCODE_MULTIPLIERS를 단일 진실 원천(SSOT)으로 자동 로드
- * 2. 다나와 버튼과 100% 동일한 상품 상세 페이지(prod.danawa.com/info/?pcode=...)에서 오픈마켓 최저가를 1원 단위까지 정확히 추출
- * 3. 듀얼 채널 RAM(16GBx2, 8GBx2)은 단품 최저가 x 수량 배수(2)로 정확히 합산
- * 4. pcode가 없는 보조 부품은 search.danawa.com + 유효성 범위 필터(SANITY_BOUNDS)로 안전 조회
- * 5. 실제 가격 변동이 발생한 경우에만 data/live-prices.json을 덮어쓰기 (불필요한 커밋/데이터 찌꺼기 원천 방지)
+ * 1. 단일 진실 원천(SSOT) 자동 로드:
+ *    - lib/affiliate.ts (CUSTOM_DANAWA_PCODES & DANAWA_PCODE_MULTIPLIERS) -> 부품 1:1 연동
+ *    - data/presets.ts (recommendedPrebuilt.danawaPcode) -> 메인 완본체 비교 1:1 연동
+ *    - data/laptops.ts (danawaPcode) -> 노트북·브랜드 완본체 관 1:1 연동
+ * 2. 다나와 버튼과 100% 동일한 상품 상세 페이지(prod.danawa.com/info/?pcode=...)에서
+ *    공식 제품명(<title>)과 오픈마켓 최저가(1원 단위)를 그대로 추출
+ * 3. 듀얼 채널 RAM(8GBx2, 16GBx2, 32GBx2)은 단품 최저가 x 수량 배수(2) 합산 + ' ×2 (듀얼채널)' 표기
+ * 4. 해외 IP(GitHub Actions)에서 다나와 직접 조회가 차단될 경우, 서울 리전(icn1) Vercel API
+ *    (https://pccraft.kr/api/danawa-quote?pcode=...)로 자동 폴백
+ * 5. 매일 1회 실행 시 과반 이상 정상 조회되면 lastSyncedAt을 오늘 날짜(KST)로 갱신
+ *    (전체 실패 시 침묵 성공 방지: exit code 1로 장애 즉시 감지)
  */
 
 import fs from 'fs';
@@ -18,6 +24,10 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const livePricesPath = path.join(rootDir, 'data', 'live-prices.json');
 const affiliatePath = path.join(rootDir, 'lib', 'affiliate.ts');
+const presetsPath = path.join(rootDir, 'data', 'presets.ts');
+const laptopsPath = path.join(rootDir, 'data', 'laptops.ts');
+
+const RELAY_BASE_URL = process.env.DANAWA_RELAY_URL || 'https://pccraft.kr/api/danawa-quote';
 
 // 한국 표준시 (KST) 타임스탬프
 function getKSTTimestamp() {
@@ -35,11 +45,6 @@ function getKSTTimestamp() {
   return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
 }
 
-function roundToThousand(num) {
-  return Math.round(num / 1000) * 1000;
-}
-
-// lib/affiliate.ts에서 CUSTOM_DANAWA_PCODES 및 DANAWA_PCODE_MULTIPLIERS 자동 파싱
 function loadDanawaPcodeConfig() {
   const code = fs.readFileSync(affiliatePath, 'utf8');
   const pcodes = {};
@@ -62,102 +67,121 @@ function loadDanawaPcodeConfig() {
   return { pcodes, multipliers };
 }
 
-// pcode가 없는 나머지 핵심 부품용 검색 기반 보조 필터
-const SANITY_BOUNDS = {
-  'ram-ddr4-32gb': { min: 320000, max: 460000, query: '삼성전자 DDR4-3200 32GB' },
-  'ram-ddr5-hynix-32gb': { min: 680000, max: 910000, query: 'SK하이닉스 DDR5-5600 32GB' },
-  'ram-ddr5-tcreate-6000': { min: 680000, max: 920000, query: 'TeamGroup T-CREATE DDR5-6000 CL30 32GB' },
-  'ram-ddr5-64gb': { min: 1200000, max: 1700000, query: '삼성전자 DDR5-5600 64GB' },
-  'ram-ddr5-klevv-16gb': { min: 270000, max: 390000, query: '에센코어 KLEVV DDR5-5600 16GB' },
-  'ram-ddr5-gskill-32gb': { min: 690000, max: 920000, query: 'G.SKILL DDR5-6000 CL30 RIPJAWS 32GB' },
-  'cpu-amd-5600g': { min: 135000, max: 175000, query: 'AMD 라이젠5 5600G 멀티팩' },
-  'cpu-amd-7700': { min: 310000, max: 390000, query: 'AMD 라이젠7 7700 멀티팩' },
-  'cpu-amd-9800x3d': { min: 650000, max: 820000, query: 'AMD 라이젠7 9800X3D' },
-  'cpu-intel-12100f': { min: 85000, max: 125000, query: '인텔 코어 i3-12100F' },
-  'cpu-intel-13400f': { min: 170000, max: 220000, query: '인텔 코어 i5-13400F' },
-  'cpu-intel-14600kf': { min: 300000, max: 410000, query: '인텔 코어 i5-14600KF' },
-  'cpu-intel-14700k': { min: 480000, max: 610000, query: '인텔 코어 i7-14700K' },
-  'gpu-gtx-1650': { min: 85000, max: 140000, query: '지포스 GTX 1650' },
-  'gpu-rx-6600': { min: 235000, max: 310000, query: '라데온 RX 6600' },
-  'gpu-rtx-4060': { min: 380000, max: 550000, query: 'RTX 4060 8GB' },
-  'gpu-rtx-4070super': { min: 820000, max: 1050000, query: '지포스 RTX 4070 SUPER' },
-  'gpu-rtx-4070tisuper': { min: 1100000, max: 1450000, query: 'RTX 4070 Ti SUPER 16GB' },
-  'gpu-rtx-4080super': { min: 1400000, max: 1850000, query: 'RTX 4080 SUPER 16GB' },
-  'gpu-rtx-5070-emtek': { min: 920000, max: 1250000, query: '지포스 RTX 5070' },
-  'gpu-rtx-5080': { min: 1700000, max: 2300000, query: '지포스 RTX 5080' },
-  'ssd-samsung-990pro-1tb': { min: 300000, max: 480000, query: '삼성전자 990 PRO 1TB' },
-  'power-850w-gold': { min: 165000, max: 235000, query: '시소닉 FOCUS GX-850' },
-  'cooler-liquid-360': { min: 75000, max: 115000, query: 'darkFlash DX-360 수랭쿨러' }
-};
+function loadEntityPcodes(filePath) {
+  const code = fs.readFileSync(filePath, 'utf8');
+  const map = {};
+  const chunks = code.split(/\n\s*\{\s*\n\s*id:\s*'/);
+  for (let i = 1; i < chunks.length; i++) {
+    const chunk = chunks[i];
+    const id = chunk.slice(0, chunk.indexOf("'"));
+    const pcodeMatch = chunk.match(/danawaPcode:\s*'([0-9]+)'/);
+    if (id && pcodeMatch?.[1]) {
+      map[id] = pcodeMatch[1];
+    }
+  }
+  return map;
+}
 
 const FETCH_HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-  'Accept-Language': 'ko-KR,ko;q=0.9',
-  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-  'Referer': 'https://search.danawa.com/'
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  Referer: 'https://search.danawa.com/',
 };
 
-// 1순위: 다나와 상품 상세 페이지(pcode)에서 정확한 오픈마켓 최저가 추출 (1원 단위)
-async function fetchDanawaPriceByPcode(pcode) {
+function parseDanawaHtml(html) {
+  let name = null;
+  const titleMatch = html.match(/<title>(.*?)<\/title>/s);
+  if (titleMatch?.[1]) {
+    const cleaned = titleMatch[1]
+      .replace(/\s*:\s*다나와 가격비교\s*$/i, '')
+      .replace(/^\[다나와\]\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned && cleaned !== '다나와 가격비교' && cleaned.length >= 4) {
+      name = cleaned;
+    }
+  }
+
+  let price = null;
+  const candidates = [
+    html.match(/["\\]*lowestPrice["\\]*:\s*([0-9]+)/)?.[1],
+    html.match(/["\\]*minPrice["\\]*:\s*([0-9]+)/)?.[1],
+    html.match(/\\?"isLowest\\?":true[^}]*\\?"price\\?":\\?"([0-9,]+)\\?"/)?.[1]?.replace(/,/g, ''),
+    html.match(/"lowPrice"\s*:\s*"?([0-9]+)"?/)?.[1],
+  ];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const val = parseInt(raw, 10);
+    if (!isNaN(val) && val >= 5000 && val <= 20000000) {
+      price = val;
+      break;
+    }
+  }
+
+  return { name, price };
+}
+
+let preferRelay = false;
+let directConsecutiveFailures = 0;
+
+async function fetchDirectByPcode(pcode) {
   try {
     const url = `https://prod.danawa.com/info/?pcode=${pcode}`;
     const res = await fetch(url, { headers: FETCH_HEADERS, redirect: 'follow' });
-    if (!res.ok) return null;
+    if (!res.ok) return { ok: false, status: res.status };
     const html = await res.text();
-
-    // 1) 다나와 공식 대표 최저가 JSON 필드 (lowestPrice / minPrice)
-    const jsonMatch = html.match(/["\\]*lowestPrice["\\]*:\s*([0-9]+)/) || html.match(/["\\]*minPrice["\\]*:\s*([0-9]+)/);
-    if (jsonMatch) {
-      const val = parseInt(jsonMatch[1], 10);
-      if (!isNaN(val) && val >= 5000 && val <= 10000000) return val;
-    }
-
-    // 2) 몰 리스트 중 isLowest:true 항목
-    const isLowestMatch = html.match(/\\?"isLowest\\?":true[^}]*\\?"price\\?":\\?"([0-9,]+)\\?"/);
-    if (isLowestMatch) {
-      const val = parseInt(isLowestMatch[1].replace(/,/g, ''), 10);
-      if (!isNaN(val) && val >= 5000 && val <= 10000000) return val;
-    }
-
-    // 3) JSON-LD Offer lowPrice
-    const ldMatch = html.match(/"lowPrice"\s*:\s*"?([0-9]+)"?/);
-    if (ldMatch) {
-      const val = parseInt(ldMatch[1], 10);
-      if (!isNaN(val) && val >= 5000 && val <= 10000000) return val;
-    }
-
-    return null;
-  } catch {
-    return null;
+    const { name, price } = parseDanawaHtml(html);
+    if (!price) return { ok: false, status: res.status, emptyPrice: true };
+    return { ok: true, name, price, source: 'direct' };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'network' };
   }
 }
 
-// 2순위: pcode가 없는 부품용 검색 페이지 보조 조회
-async function fetchDanawaPriceBySearch(keyword, bounds) {
+async function fetchViaSeoulRelay(pcode) {
   try {
-    const url = `https://search.danawa.com/?query=${encodeURIComponent(keyword)}`;
-    const res = await fetch(url, { headers: FETCH_HEADERS, redirect: 'follow' });
-    if (!res.ok) return null;
-    const html = await res.text();
-
-    const matches = [...html.matchAll(/<span class="text-px16">([0-9,]+)원<\/span>|class="prc_c"[^>]*>([0-9,]+)<\/em>/g)];
-    const prices = matches.map(m => parseInt((m[1] || m[2]).replace(/,/g, ''), 10)).filter(p => !isNaN(p));
-    if (prices.length === 0) return null;
-
-    if (bounds) {
-      const validPrices = prices.filter(p => p >= bounds.min && p <= bounds.max);
-      if (validPrices.length > 0) {
-        return roundToThousand(Math.min(...validPrices));
-      }
+    const url = `${RELAY_BASE_URL}?pcode=${encodeURIComponent(pcode)}`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'PC-Craft-Daily-Sync/2.0', Accept: 'application/json' },
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = await res.json();
+    if (data?.ok && typeof data.price === 'number') {
+      return { ok: true, name: data.name || null, price: data.price, source: 'seoul-relay' };
     }
-    return null;
-  } catch {
-    return null;
+    return { ok: false, status: res.status };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'relay-error' };
   }
+}
+
+async function fetchDanawaQuote(pcode) {
+  if (!preferRelay) {
+    const direct = await fetchDirectByPcode(pcode);
+    if (direct.ok) {
+      directConsecutiveFailures = 0;
+      return direct;
+    }
+    directConsecutiveFailures++;
+    if (directConsecutiveFailures >= 3) {
+      console.warn(
+        `⚠️ 다나와 직접 조회 연속 실패(${directConsecutiveFailures}회, status=${direct.status || direct.error}) -> 서울 리전 릴레이(${RELAY_BASE_URL})로 자동 전환합니다.`
+      );
+      preferRelay = true;
+    }
+    const relay = await fetchViaSeoulRelay(pcode);
+    if (relay.ok) return relay;
+    return direct;
+  }
+
+  return await fetchViaSeoulRelay(pcode);
 }
 
 async function runSync() {
-  console.log('🔄 PC-Craft 다나와 pcode 기반 정밀 시세 동기화 엔진 시작...');
+  console.log('🔄 PC-Craft 다나와 매일 1회 제품명·최저가 1:1 정밀 동기화 엔진(v2) 시작...');
   const timestamp = getKSTTimestamp();
 
   if (!fs.existsSync(livePricesPath)) {
@@ -167,108 +191,171 @@ async function runSync() {
 
   const liveData = JSON.parse(fs.readFileSync(livePricesPath, 'utf8'));
   const currentPrices = liveData.prices || {};
-  const { pcodes, multipliers } = loadDanawaPcodeConfig();
+  const currentPresets = liveData.presets || {};
+  const currentLaptops = liveData.laptops || {};
 
-  // pcode 중복 호출 방지를 위한 인메모리 캐시 (1회 실행 동안만 유지, 디스크 찌꺼기 없음)
-  const pcodePriceCache = new Map();
+  const { pcodes: compPcodes, multipliers } = loadDanawaPcodeConfig();
+  const presetPcodes = loadEntityPcodes(presetsPath);
+  const laptopPcodes = loadEntityPcodes(laptopsPath);
 
-  let pcodeSuccess = 0;
-  let searchSuccess = 0;
-  let updatedCount = 0;
-  let steadyCount = 0;
-  let failCount = 0;
+  // 중복 pcode 1회 조회 캐시
+  const pcodeCache = new Map();
+  let totalUniqueFetched = 0;
+  let totalSuccess = 0;
+  let totalFail = 0;
+  let priceChangedCount = 0;
+  let nameChangedCount = 0;
 
-  // 1단계: pcode가 등록된 모든 부품 정밀 동기화 (다나와 버튼과 100% 동일 페이지 기준)
-  const pcodeIds = Object.keys(pcodes);
-  console.log(`📡 [1단계] 다나와 고유 pcode 직조회 대상: ${pcodeIds.length}개 부품`);
+  async function resolvePcode(pcode) {
+    if (pcodeCache.has(pcode)) return pcodeCache.get(pcode);
+    const result = await fetchDanawaQuote(pcode);
+    pcodeCache.set(pcode, result);
+    totalUniqueFetched++;
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    return result;
+  }
 
-  for (const id of pcodeIds) {
-    if (!currentPrices[id]) continue;
-    const pcode = pcodes[id];
+  // 1단계: 조립 PC 부품 (data/components.ts)
+  const compIds = Object.keys(compPcodes);
+  console.log(`\n📡 [1/3] 조립 PC 부품 다나와 1:1 동기화 대상: ${compIds.length}개`);
+  for (const id of compIds) {
+    const pcode = compPcodes[id];
     const mult = multipliers[id] || 1;
+    const res = await resolvePcode(pcode);
 
-    let unitPrice;
-    if (pcodePriceCache.has(pcode)) {
-      unitPrice = pcodePriceCache.get(pcode);
-    } else {
-      unitPrice = await fetchDanawaPriceByPcode(pcode);
-      pcodePriceCache.set(pcode, unitPrice);
-      await new Promise(resolve => setTimeout(resolve, 300));
-    }
+    if (res?.ok && res.price) {
+      const finalPrice = res.price * mult;
+      const finalName = res.name
+        ? mult > 1
+          ? `${res.name} ×${mult} (듀얼채널)`
+          : res.name
+        : currentPrices[id]?.name;
 
-    if (unitPrice) {
-      const finalPrice = unitPrice * mult;
-      const prevPrice = currentPrices[id].price;
+      const prevEntry = currentPrices[id] || { price: finalPrice, prevPrice: finalPrice, priceChange: 0 };
+      const prevPrice = prevEntry.price || finalPrice;
       const priceChange = finalPrice - prevPrice;
+      const nameChanged = Boolean(finalName && finalName !== prevEntry.name);
+
+      currentPrices[id] = {
+        price: finalPrice,
+        prevPrice: priceChange !== 0 ? prevPrice : prevEntry.prevPrice ?? finalPrice,
+        priceChange: priceChange !== 0 ? priceChange : 0,
+        inStock: true,
+        lastUpdated: timestamp,
+        pcode,
+        ...(finalName ? { name: finalName } : {}),
+      };
 
       if (priceChange !== 0) {
-        currentPrices[id] = {
-          price: finalPrice,
-          prevPrice,
-          priceChange,
-          inStock: true,
-          lastUpdated: timestamp
-        };
-        console.log(`  [pcode 변동] ${id} (pcode=${pcode}${mult > 1 ? ` x${mult}` : ''}): ${prevPrice.toLocaleString()}원 -> ${finalPrice.toLocaleString()}원 (${priceChange > 0 ? '+' : ''}${priceChange.toLocaleString()}원)`);
-        updatedCount++;
-      } else {
-        steadyCount++;
+        console.log(
+          `  [부품 가격변동] ${id} (${pcode}${mult > 1 ? ` x${mult}` : ''}): ${prevPrice.toLocaleString()}원 -> ${finalPrice.toLocaleString()}원 (${priceChange > 0 ? '+' : ''}${priceChange.toLocaleString()}원)`
+        );
+        priceChangedCount++;
       }
-      pcodeSuccess++;
+      if (nameChanged) nameChangedCount++;
+      totalSuccess++;
     } else {
-      console.warn(`  [pcode 보류] ${id} (pcode=${pcode}): 응답 없음 -> 기존 시세(${currentPrices[id].price.toLocaleString()}원) 안전 유지`);
-      failCount++;
+      console.warn(
+        `  [부품 보류] ${id} (pcode=${pcode}): 조회 실패(${res?.status || res?.error || 'empty'}) -> 기존 시세 유지`
+      );
+      totalFail++;
     }
   }
 
-  // 2단계: pcode가 없는 보조 부품 검색 기반 동기화
-  const searchIds = Object.keys(SANITY_BOUNDS).filter(id => !pcodes[id]);
-  console.log(`📡 [2단계] 검색 기반 보조 조회 대상: ${searchIds.length}개 부품`);
+  // 2단계: 메인 추천 완본체 프리셋 (data/presets.ts)
+  const presetIds = Object.keys(presetPcodes);
+  console.log(`\n📡 [2/3] 메인 추천 완본체 다나와 1:1 동기화 대상: ${presetIds.length}개`);
+  for (const id of presetIds) {
+    const pcode = presetPcodes[id];
+    const res = await resolvePcode(pcode);
 
-  for (const id of searchIds) {
-    if (!currentPrices[id]) continue;
-    const config = SANITY_BOUNDS[id];
-    const livePrice = await fetchDanawaPriceBySearch(config.query, config);
+    if (res?.ok && res.price) {
+      const prevEntry = currentPresets[id] || { price: res.price };
+      const prevPrice = prevEntry.price || res.price;
+      const priceChange = res.price - prevPrice;
+      const nameChanged = Boolean(res.name && res.name !== prevEntry.name);
 
-    if (livePrice) {
-      const prevPrice = currentPrices[id].price;
-      const priceChange = livePrice - prevPrice;
+      currentPresets[id] = {
+        price: res.price,
+        prevPrice: priceChange !== 0 ? prevPrice : prevEntry.prevPrice ?? res.price,
+        priceChange: priceChange !== 0 ? priceChange : 0,
+        lastUpdated: timestamp,
+        pcode,
+        ...(res.name ? { name: res.name } : {}),
+      };
 
-      if (priceChange !== 0) {
-        currentPrices[id] = {
-          price: livePrice,
-          prevPrice,
-          priceChange,
-          inStock: true,
-          lastUpdated: timestamp
-        };
-        console.log(`  [검색 변동] ${id}: ${prevPrice.toLocaleString()}원 -> ${livePrice.toLocaleString()}원 (${priceChange > 0 ? '+' : ''}${priceChange.toLocaleString()}원)`);
-        updatedCount++;
-      } else {
-        steadyCount++;
-      }
-      searchSuccess++;
+      console.log(
+        `  [완본체 동기화] ${id} (${pcode}): ${res.price.toLocaleString()}원 | ${res.name || '(제품명 유지)'}`
+      );
+      if (priceChange !== 0) priceChangedCount++;
+      if (nameChanged) nameChangedCount++;
+      totalSuccess++;
+    } else {
+      console.warn(`  [완본체 보류] ${id} (pcode=${pcode}): 조회 실패`);
+      totalFail++;
     }
-
-    await new Promise(resolve => setTimeout(resolve, 300));
   }
 
-  // 실제 가격 변동이 1건 이상 있을 때만 파일 갱신 (불필요한 빈 커밋/재배포 방지)
-  if (updatedCount > 0) {
-    liveData.lastSyncedAt = timestamp;
-    liveData.prices = currentPrices;
-    fs.writeFileSync(livePricesPath, JSON.stringify(liveData, null, 2) + '\n', 'utf8');
-    console.log(`\n✅ [${timestamp}] data/live-prices.json 갱신 완료!`);
-  } else {
-    console.log(`\nℹ️ [${timestamp}] 변동된 부품이 없어 파일을 그대로 유지합니다 (불필요한 커밋 생략).`);
+  // 3단계: 노트북 & 브랜드 완본체 관 (data/laptops.ts)
+  const laptopIds = Object.keys(laptopPcodes);
+  console.log(`\n📡 [3/3] 노트북/브랜드 완본체 다나와 1:1 동기화 대상: ${laptopIds.length}개`);
+  for (const id of laptopIds) {
+    const pcode = laptopPcodes[id];
+    const res = await resolvePcode(pcode);
+
+    if (res?.ok && res.price) {
+      const prevEntry = currentLaptops[id] || { price: res.price };
+      const prevPrice = prevEntry.price || res.price;
+      const priceChange = res.price - prevPrice;
+      const nameChanged = Boolean(res.name && res.name !== prevEntry.name);
+
+      currentLaptops[id] = {
+        price: res.price,
+        prevPrice: priceChange !== 0 ? prevPrice : prevEntry.prevPrice ?? res.price,
+        priceChange: priceChange !== 0 ? priceChange : 0,
+        lastUpdated: timestamp,
+        pcode,
+        ...(res.name ? { name: res.name } : {}),
+      };
+
+      console.log(
+        `  [노트북/완본체] ${id} (${pcode}): ${res.price.toLocaleString()}원 | ${res.name || '(제품명 유지)'}`
+      );
+      if (priceChange !== 0) priceChangedCount++;
+      if (nameChanged) nameChangedCount++;
+      totalSuccess++;
+    } else {
+      console.warn(`  [노트북/완본체 보류] ${id} (pcode=${pcode}): 조회 실패`);
+      totalFail++;
+    }
   }
 
-  console.log(`   - pcode 1:1 정밀 검수: ${pcodeSuccess}개 성공 / ${failCount}개 보류`);
-  console.log(`   - 검색 보조 검수: ${searchSuccess}개 성공`);
-  console.log(`   - 시세 변동 반영: ${updatedCount}개 / 변동 없음: ${steadyCount}개`);
+  const totalTargets = compIds.length + presetIds.length + laptopIds.length;
+  const successRatio = totalTargets > 0 ? totalSuccess / totalTargets : 0;
+
+  console.log('\n======================================================');
+  console.log(`📊 동기화 요약 [${timestamp}]`);
+  console.log(`   - 고유 pcode 조회: ${totalUniqueFetched}건 (방식: ${preferRelay ? '서울 릴레이 폴백' : '다나와 직접 조회'})`);
+  console.log(`   - 전체 성공/보류: ${totalSuccess}/${totalTargets} (${Math.round(successRatio * 100)}%) | 보류: ${totalFail}건`);
+  console.log(`   - 가격 변동: ${priceChangedCount}건 | 제품명 동기화: ${nameChangedCount}건`);
+  console.log('======================================================');
+
+  if (totalSuccess === 0 || successRatio < 0.5) {
+    console.error('❌ 다나와 시세 조회 성공률이 50% 미만입니다. 침묵 성공을 방지하기 위해 오류로 종료합니다.');
+    process.exit(1);
+  }
+
+  liveData.lastSyncedAt = timestamp;
+  liveData.totalItems = Object.keys(currentPrices).length;
+  liveData.prices = currentPrices;
+  liveData.presets = currentPresets;
+  liveData.laptops = currentLaptops;
+
+  fs.writeFileSync(livePricesPath, JSON.stringify(liveData, null, 2) + '\n', 'utf8');
+  console.log(`\n✅ [${timestamp}] data/live-prices.json 저장 완료!`);
 }
 
-runSync().catch(err => {
+runSync().catch((err) => {
   console.error('❌ 동기화 엔진 에러:', err);
   process.exit(1);
 });

@@ -2203,18 +2203,22 @@ export const COMPONENTS_DATA: Record<string, ComponentItem[]> = {
   ]
 };
 
-// 실시간 시세 및 재고 오버레이 (live-prices.json 기반 자동 동기화)
+// 실시간 시세, 공식 제품명 및 재고 오버레이 (live-prices.json 기반 매일 1회 다나와 1:1 자동 동기화)
 if (livePricesData && livePricesData.prices) {
-  const overrides = livePricesData.prices as Record<string, { price: number; prevPrice?: number; priceChange?: number; inStock: boolean; lastUpdated?: string }>;
+  const overrides = livePricesData.prices as Record<
+    string,
+    { price: number; prevPrice?: number; priceChange?: number; inStock: boolean; lastUpdated?: string; name?: string }
+  >;
   Object.values(COMPONENTS_DATA).forEach((categoryList) => {
     categoryList.forEach((item) => {
       const live = overrides[item.id];
       if (live) {
-        if (typeof live.price === 'number') item.price = live.price;
+        if (typeof live.price === 'number' && live.price > 0) item.price = live.price;
         if (typeof live.prevPrice === 'number') item.prevPrice = live.prevPrice;
         if (typeof live.priceChange === 'number') item.priceChange = live.priceChange;
         if (typeof live.inStock === 'boolean') item.inStock = live.inStock;
         if (live.lastUpdated) item.lastUpdated = live.lastUpdated;
+        if (live.name && live.name.trim()) item.name = live.name.trim();
       }
     });
   });

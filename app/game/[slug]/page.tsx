@@ -7,7 +7,8 @@ import { Metadata } from 'next';
 import { GAME_SEO_LIST, GameSeoData } from '@/data/games';
 import { GAME_PRESETS } from '@/data/presets';
 import { COMPONENTS_DATA } from '@/data/components';
-import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl } from '@/lib/affiliate';
+import livePricesData from '@/data/live-prices.json';
+import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, getDanawaSearchUrl } from '@/lib/affiliate';
 import {
   Gamepad2,
   CheckCircle2,
@@ -230,7 +231,7 @@ export default async function GameLandingPage({ params }: GamePageProps) {
               </div>
 
               <div className="text-left sm:text-right">
-                <span className="text-xs text-slate-400 block">실시간 부품 최저가 합계</span>
+                <span className="text-xs text-slate-400 block">다나와 최저가 합계 ({livePricesData?.lastSyncedAt || '최신'} 기준)</span>
                 <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                   {totalPrice.toLocaleString()}원
                 </span>
@@ -251,9 +252,19 @@ export default async function GameLandingPage({ params }: GamePageProps) {
                         {item.name}
                       </span>
                     </div>
-                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300 shrink-0">
-                      {item.price.toLocaleString()}원
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                        {item.price.toLocaleString()}원
+                      </span>
+                      <a
+                        href={getDanawaSearchUrl(item.name, item.id, item.searchKeyword)}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
+                      >
+                        다나와
+                      </a>
+                    </div>
                   </div>
                 );
               })}

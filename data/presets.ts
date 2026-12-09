@@ -1,3 +1,5 @@
+import livePricesData from './live-prices.json';
+
 export interface GamePreset {
   id: string;
   title: string;
@@ -55,13 +57,13 @@ export const GAME_PRESETS: GamePreset[] = [
       case: 'case-darkflash-dk200'
     },
     recommendedPrebuilt: {
-      title: '포유컴퓨터 퍼포먼스PC 49 (라이젠 5600 + RTX 3050 6GB)',
+      title: '포유컴퓨터 퍼포먼스PC 49 R5 5600 RTX3050 (16GB, M.2 500GB)',
       brand: '포유컴퓨터',
-      price: 945590,
+      price: 988000,
       affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=%EB%9D%BC%EC%9D%B4%EC%A0%A0+5600+3050+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
       imageUrl: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&auto=format&fit=crop&q=60',
-      pros: ['다나와 등록 실매물 최저가 (94만원대)', '1년 전국 무상 출장 방문 AS', 'FHD e스포츠 완벽 방어'],
-      specsSummary: '라이젠 5600 / RTX 3050 6G / 16GB DDR4 / 512GB NVMe / 500W',
+      pros: ['다나와 정식 등록 실매물 1:1 가격 연동', '1년 전국 무상 출장 방문 AS', 'FHD e스포츠 완벽 방어'],
+      specsSummary: '라이젠 5600 / RTX 3050 6G / 16GB DDR4 / 500GB NVMe / 600W',
       danawaPcode: '27674522'
     },
     aiAnalysis: {
@@ -96,13 +98,13 @@ export const GAME_PRESETS: GamePreset[] = [
       case: 'case-darkflash-dk200'
     },
     recommendedPrebuilt: {
-      title: '마이피씨샵 DIY 게이밍 마스터 (라이젠 7500F + RTX 5060)',
+      title: '마이피씨샵 DIY 게이밍 마스터 7500F RTX5060 (16GB, M.2 500GB)',
       brand: '마이피씨샵',
-      price: 1538990,
+      price: 1538560,
       affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=%EB%9D%BC%EC%9D%B4%EC%A0%A0+7500F+5060+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
       imageUrl: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500&auto=format&fit=crop&q=60',
-      pros: ['다나와 등록 실매물 최저가 (153만원대)', '정품 바이오스 세팅 및 번인 테스트 완료', '1년 전국 무상 출장 A/S 기본 포함'],
-      specsSummary: '라이젠 7500F / RTX 5060 8G / 32GB DDR5 / 1TB NVMe / 700W',
+      pros: ['다나와 정식 등록 실매물 1:1 가격 연동', '정품 바이오스 세팅 및 번인 테스트 완료', '1년 전국 무상 출장 A/S 기본 포함'],
+      specsSummary: '라이젠 7500F / RTX 5060 8G / 16GB DDR5 / 500GB NVMe / 600W',
       danawaPcode: '62160278'
     },
     aiAnalysis: {
@@ -123,27 +125,27 @@ export const GAME_PRESETS: GamePreset[] = [
     title: '스팀 AAA 대작 & QHD 종결',
     badge: '하드코어 게이머',
     targetGames: ['사이버펑크 2077', '검은신화: 오공', '몬스터헌터 와일즈', '엘든링', '호그와트 레거시'],
-    performanceDescription: 'QHD 144Hz 풀옵션 & 레이트레이싱 완벽 지원. 현존 게이밍 최강 CPU 7800X3D + RTX 4070 SUPER',
-    budgetRange: '약 265만 ~ 275만원',
+    performanceDescription: 'QHD 144Hz 풀옵션 & 레이트레이싱 완벽 지원. 현존 게이밍 최강 CPU 7800X3D + 차세대 RTX 5070',
+    budgetRange: '약 275만 ~ 300만원',
     iconName: 'Zap',
     defaultComponentIds: {
       cpu: 'cpu-amd-7800x3d',
       cooler: 'cooler-dual-air',
       motherboard: 'mb-b650m-k',
       ram: 'ram-ddr5-32gb',
-      gpu: 'gpu-rtx-4070super',
+      gpu: 'gpu-rtx-5070-emtek',
       ssd: 'ssd-samsung-990evo-plus-1tb',
       power: 'power-700w-bronze',
       case: 'case-aquarium-panoramic'
     },
     recommendedPrebuilt: {
-      title: '포유컴퓨터 하이엔드 게이밍 PC (7800X3D + RTX 4070 SUPER)',
+      title: '포유컴퓨터 퍼포먼스PC 30 R7 7800X3D RTX5070 (16GB, M.2 1TB)',
       brand: '포유컴퓨터',
-      price: 2680000,
-      affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=7800X3D+4070+SUPER+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
+      price: 2523200,
+      affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=7800X3D+5070+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
       imageUrl: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500&auto=format&fit=crop&q=60',
-      pros: ['파노라마 어항케이스 디자인 감성', '전 부품 3년 무상보증 패키지', '정품 윈도우 11 사전탑재 옵션'],
-      specsSummary: '라이젠 7800X3D / RTX 4070 SUPER 12G / 32GB DDR5 / 1TB NVMe / 700W',
+      pros: ['다나와 정식 등록 실매물 1:1 가격 연동', '7800X3D + 차세대 RTX 5070 + B850 최신 조합', '1년 전국 무상 출장 A/S 및 정밀 번인 테스트'],
+      specsSummary: '라이젠 7800X3D / RTX 5070 12G / B850 / 16GB DDR5 / 1TB NVMe / 800W',
       danawaPcode: '19534361'
     },
     aiAnalysis: {
@@ -164,27 +166,28 @@ export const GAME_PRESETS: GamePreset[] = [
     title: '크리에이터 & 4K 플래그십',
     badge: '전문가 / 4K 풀옵션',
     targetGames: ['4K UHD 전 게임', 'AI 스테이블디퓨전', '프리미어 4K 컷편집', '블렌더 3D 렌더링'],
-    performanceDescription: '4K 모니터 풀옵션 + 영상편집/원컴 4K 방송을 위한 끝판왕 워크스테이션 (RTX 4080 SUPER)',
-    budgetRange: '약 350만 ~ 370만원',
+    performanceDescription: '4K 모니터 풀옵션 + 영상편집/원컴 4K 방송을 위한 끝판왕 워크스테이션 (RTX 5070 Ti 16GB)',
+    budgetRange: '약 450만 ~ 480만원',
     iconName: 'Crown',
     defaultComponentIds: {
       cpu: 'cpu-intel-14700k',
       cooler: 'cooler-liquid-360',
       motherboard: 'mb-b760m-mortar',
       ram: 'ram-ddr5-32gb',
-      gpu: 'gpu-rtx-4080super',
+      gpu: 'gpu-rtx-5070ti',
       ssd: 'ssd-hynix-p41-1tb',
       power: 'power-850w-gold',
       case: 'case-aquarium-panoramic'
     },
     recommendedPrebuilt: {
-      title: '컴디씨 워크스테이션 & 플래그십 PC (i7-14700K + RTX 4080 SUPER)',
-      brand: '컴디씨',
-      price: 3590000,
-      affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=14700K+4080+SUPER+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
+      title: '리메이드컴퓨터 P47K5T (16GB, M.2 1TB)',
+      brand: '리메이드컴퓨터',
+      price: 3608390,
+      affiliateUrl: 'https://link.coupang.com/re/AFFSRP?pageKey=14700KF+5070Ti+%EC%A1%B0%EB%A6%BDPC&lptag=AF5322745&subid=pccraft',
       imageUrl: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500&auto=format&fit=crop&q=60',
-      pros: ['플래그십 감성 튜닝', '골드 등급 파워와 3열 수랭 기본 적용', 'VIP 무상 케어'],
-      specsSummary: '인텔 i7-14700K / RTX 4080 SUPER 16G / 32GB DDR5 / 1TB Gen4 P41 / 850W Gold'
+      pros: ['다나와 정식 등록 실매물 1:1 가격 연동', 'i7-14700KF + RTX 5070 Ti 16GB VRAM + Z790 보드', '800W 정격 파워 & 1년 출장 A/S 지원'],
+      specsSummary: '인텔 i7-14700KF / RTX 5070 Ti 16G / Z790 / 16GB DDR5 / 1TB NVMe / 800W',
+      danawaPcode: '90697793'
     },
     aiAnalysis: {
       resolution: '4K UHD (3840x2160) 및 듀얼/트리플 모니터',
@@ -200,3 +203,19 @@ export const GAME_PRESETS: GamePreset[] = [
     }
   }
 ];
+
+// 다나와 실시간 완본체 제품명·최저가 자동 오버레이 (live-prices.json 기반 매일 1회 동기화)
+const livePresets = (livePricesData as { presets?: Record<string, { price?: number; name?: string; lastUpdated?: string }> }).presets;
+if (livePresets) {
+  GAME_PRESETS.forEach((preset) => {
+    const live = livePresets[preset.id];
+    if (live) {
+      if (typeof live.price === 'number' && live.price > 0) {
+        preset.recommendedPrebuilt.price = live.price;
+      }
+      if (live.name && live.name.trim()) {
+        preset.recommendedPrebuilt.title = live.name.trim();
+      }
+    }
+  });
+}
