@@ -3,8 +3,6 @@ import { CUSTOM_DANAWA_PCODES } from '@/lib/affiliate';
 import { GAME_PRESETS } from '@/data/presets';
 import { CURATED_LAPTOPS } from '@/data/laptops';
 
-export const preferredRegion = 'icn1';
-
 const FETCH_HEADERS = {
   'User-Agent':
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
