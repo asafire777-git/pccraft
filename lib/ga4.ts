@@ -162,21 +162,45 @@ export async function getGa4AnalyticsStats(): Promise<AnalyticsStats | null> {
     if (name) eventMap[name] = count;
   }
 
-  const affiliateClicks =
-    (eventMap['affiliate_click'] || 0) +
-    (eventMap['danawa_click'] || 0) +
-    (eventMap['outbound_click'] || 0);
+  const mallCoupang = eventMap['click_mall_coupang'] || 0;
+  const mallGmarket = eventMap['click_mall_gmarket'] || 0;
+  const mall11st = eventMap['click_mall_11st'] || 0;
+  const mallHimart = eventMap['click_mall_himart'] || 0;
+  const mallLotteon = eventMap['click_mall_lotteon'] || 0;
+  const splitMallTotal = mallCoupang + mallGmarket + mall11st + mallHimart + mallLotteon;
+
+  const affiliateClicks = Math.max(
+    splitMallTotal,
+    (eventMap['affiliate_click'] || 0) + (eventMap['conversion_bar_click'] || 0) + (eventMap['outbound_click'] || 0)
+  );
+
+  const outboundCtr =
+    totalPageViews > 0 ? Math.round((affiliateClicks / totalPageViews) * 1000) / 10 : 0;
 
   const totalQuoteCaptures =
     (eventMap['quote_capture'] || 0) +
     (eventMap['quote_share'] || 0) +
+    (eventMap['quote_share_link'] || 0) +
     (eventMap['takeoff_audit'] || 0);
 
+  // 신규 분리 이벤트(click_mall_*)가 쌓이기 전 과거 데이터는 coupang/기존 합산으로 자연스럽게 보존
+  const legacyDiff = Math.max(0, (eventMap['affiliate_click'] || 0) - splitMallTotal);
   const clicksByPlatform: Record<string, number> = {
-    coupang: eventMap['affiliate_click'] || 0,
-    '11st': 0,
-    gmarket: 0,
-    danawa: eventMap['danawa_click'] || 0,
+    coupang: mallCoupang + legacyDiff,
+    gmarket: mallGmarket,
+    '11st': mall11st,
+    himart: mallHimart,
+    lotteon: mallLotteon,
+  };
+
+  const clicksByZone: Record<string, number> = {
+    bar: (eventMap['click_zone_bar'] || 0) + (eventMap['conversion_bar_click'] || 0),
+    row: eventMap['click_zone_row'] || 0,
+    bulk: eventMap['click_zone_bulk'] || 0,
+    prebuilt: eventMap['click_zone_prebuilt'] || 0,
+    laptop: eventMap['click_zone_laptop'] || 0,
+    game: eventMap['click_zone_game'] || 0,
+    monitor: eventMap['click_zone_monitor'] || 0,
   };
 
   // 인기 페이지 목록을 topClickedProducts 형식에 매핑해 대시보드에서 즉시 확인 가능하게 표시
@@ -225,7 +249,9 @@ export async function getGa4AnalyticsStats(): Promise<AnalyticsStats | null> {
     totalUsers,
     dataSource: 'ga4',
     totalAffiliateClicks: affiliateClicks,
+    outboundCtr,
     clicksByPlatform,
+    clicksByZone,
     topClickedProducts,
     topPresets,
     totalQuoteCaptures,

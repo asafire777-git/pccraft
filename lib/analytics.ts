@@ -18,7 +18,9 @@ export interface AnalyticsStats {
   totalUsers?: number;
   dataSource?: 'ga4' | 'local';
   totalAffiliateClicks: number;
+  outboundCtr?: number;
   clicksByPlatform: Record<string, number>;
+  clicksByZone?: Record<string, number>;
   topClickedProducts: Array<{
     name: string;
     platform: string;

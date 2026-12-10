@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ComponentItem } from '@/data/components';
 import { GamePreset } from '@/data/presets';
 import { getCoupangProductUrl, getCoupangPrebuiltUrl } from '@/lib/affiliate';
+import { trackAffiliateClick } from '@/lib/gtag';
 import { X, ShoppingCart, ExternalLink, CheckCircle2, Copy, Check, Truck, ShieldCheck, ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
 
 interface BulkOrderModalProps {
@@ -48,8 +49,9 @@ export default function BulkOrderModal({
   const checkedCount = Object.values(checkedItems).filter(Boolean).length;
   const totalCount = componentsList.length;
 
-  const handleItemClick = (id: string, url: string) => {
-    setCheckedItems((prev) => ({ ...prev, [id]: true }));
+  const handleItemClick = (item: ComponentItem, url: string) => {
+    trackAffiliateClick({ platform: 'coupang', zone: 'bulk', itemId: item.id, itemName: item.name, price: item.price, category: item.category });
+    setCheckedItems((prev) => ({ ...prev, [item.id]: true }));
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -170,7 +172,7 @@ export default function BulkOrderModal({
                     {item.price.toLocaleString()}원
                   </span>
                   <button
-                    onClick={() => handleItemClick(item.id, partUrl)}
+                    onClick={() => handleItemClick(item, partUrl)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-sm ${
                       isChecked
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
@@ -193,6 +195,7 @@ export default function BulkOrderModal({
             href={prebuiltUrl}
             target="_blank"
             rel="noopener noreferrer nofollow"
+            onClick={() => trackAffiliateClick({ platform: 'coupang', zone: 'bulk', itemId: currentPreset.id, itemName: `${currentPreset.title} 완본체`, price: currentPreset.recommendedPrebuilt.price, category: 'prebuilt' })}
             className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-between shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2">

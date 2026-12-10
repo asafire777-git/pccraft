@@ -1,8 +1,11 @@
+'use client';
+
 import React from 'react';
 import { GamePreset } from '@/data/presets';
 import livePricesData from '@/data/live-prices.json';
 import { CheckCircle2, ShieldAlert, ExternalLink, Wrench, PackageCheck } from 'lucide-react';
 import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, get11stSearchUrl, PREBUILT_SEARCH_KEYWORDS } from '@/lib/affiliate';
+import { trackAffiliateClick } from '@/lib/gtag';
 
 interface PrebuiltComparisonProps {
   currentPreset: GamePreset;
@@ -144,33 +147,45 @@ export default function PrebuiltComparison({
                 href={getCoupangPrebuiltUrl(currentPreset.id)}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="py-2.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center gap-1 shadow-sm shadow-rose-500/20 transition-all whitespace-nowrap text-center"
+                onClick={() => trackAffiliateClick({ platform: 'coupang', zone: 'prebuilt', itemId: currentPreset.id, itemName: prebuilt.title, price: prebuilt.price, category: 'prebuilt' })}
+                className="py-2 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex flex-col items-center justify-center shadow-sm shadow-rose-500/20 transition-all whitespace-nowrap text-center"
                 title="쿠팡 로켓 완본체: 무료배송 + 간편 반품"
               >
-                <span>🚀 쿠팡 로켓</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span className="text-xs font-extrabold flex items-center gap-1 leading-tight">
+                  <span>🚀 쿠팡 로켓</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </span>
+                <span className="text-[9px] font-medium text-rose-100/95 leading-tight">배송비 0원 · 30일반품</span>
               </a>
 
               <a
                 href={getOpenMarketPrebuiltUrl(currentPreset.id)}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
+                onClick={() => trackAffiliateClick({ platform: 'gmarket', zone: 'prebuilt', itemId: currentPreset.id, itemName: prebuilt.title, price: prebuilt.price, category: 'prebuilt' })}
+                className="py-2 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white flex flex-col items-center justify-center shadow-sm transition-all whitespace-nowrap text-center"
                 title="G마켓 공식 입점 완본체 카드할인 특가 확인"
               >
-                <span>🛒 G마켓 특가</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span className="text-xs font-bold flex items-center gap-1 leading-tight">
+                  <span>🛒 G마켓 특가</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </span>
+                <span className="text-[9px] font-medium text-orange-100/95 leading-tight">카드 즉시할인</span>
               </a>
 
               <a
                 href={get11stSearchUrl(PREBUILT_SEARCH_KEYWORDS[currentPreset.id] || prebuilt.title)}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
+                onClick={() => trackAffiliateClick({ platform: '11st', zone: 'prebuilt', itemId: currentPreset.id, itemName: prebuilt.title, price: prebuilt.price, category: 'prebuilt' })}
+                className="py-2 px-2 rounded-xl bg-red-600 hover:bg-red-500 text-white flex flex-col items-center justify-center shadow-sm transition-all whitespace-nowrap text-center"
                 title="11번가 공식 입점 완본체 슈팅배송/특가 확인"
               >
-                <span>⚡ 11번가 특가</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span className="text-xs font-bold flex items-center gap-1 leading-tight">
+                  <span>⚡ 11번가 특가</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </span>
+                <span className="text-[9px] font-medium text-red-100/95 leading-tight">슈팅배송 · 쿠폰</span>
               </a>
             </div>
           </div>

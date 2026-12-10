@@ -9,6 +9,7 @@ import { GAME_PRESETS } from '@/data/presets';
 import { COMPONENTS_DATA } from '@/data/components';
 import livePricesData from '@/data/live-prices.json';
 import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, getCoupangProductUrl } from '@/lib/affiliate';
+import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
 import {
   Gamepad2,
   CheckCircle2,
@@ -256,14 +257,18 @@ export default async function GameLandingPage({ params }: GamePageProps) {
                       <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
                         {item.price.toLocaleString()}원
                       </span>
-                      <a
+                      <TrackedAffiliateLink
                         href={getCoupangProductUrl(item.id, item.name, item.searchKeyword)}
-                        target="_blank"
-                        rel="noopener noreferrer nofollow"
+                        platform="coupang"
+                        zone="game"
+                        itemId={item.id}
+                        itemName={item.name}
+                        price={item.price}
+                        category={item.category}
                         className="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-500 text-[10px] font-bold text-white transition-colors"
                       >
                         쿠팡 최저가↗
-                      </a>
+                      </TrackedAffiliateLink>
                     </div>
                   </div>
                 );
@@ -285,14 +290,18 @@ export default async function GameLandingPage({ params }: GamePageProps) {
                   <span>견적기에서 부품 교체하기</span>
                 </Link>
 
-                <a
+                <TrackedAffiliateLink
                   href={getCoupangPrebuiltUrl(preset.id)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
+                  platform="coupang"
+                  zone="game"
+                  itemId={preset.id}
+                  itemName={`${game.shortTitle} 쿠팡 완본체`}
+                  price={preset.recommendedPrebuilt.price}
+                  category="prebuilt"
                   className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
                   <span>🚀 쿠팡 완본체 보기</span>
-                </a>
+                </TrackedAffiliateLink>
               </div>
             </div>
           </div>

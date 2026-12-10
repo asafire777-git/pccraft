@@ -220,14 +220,23 @@ export default function AdminPage() {
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 font-mono">
-                {(stats?.totalAffiliateClicks || 0).toLocaleString()}
-                <span className="text-xs font-normal text-slate-500 ml-1 font-sans">회</span>
+              <div className="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 font-mono flex items-baseline gap-2">
+                <span>
+                  {(stats?.totalAffiliateClicks || 0).toLocaleString()}
+                  <span className="text-xs font-normal text-slate-500 ml-1 font-sans">회</span>
+                </span>
+                {typeof stats?.outboundCtr === 'number' && (
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40">
+                    CTR {stats.outboundCtr}%
+                  </span>
+                )}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1 flex items-center gap-1.5 flex-wrap">
-                <span className="text-rose-500">제휴몰 {stats?.clicksByPlatform.coupang || 0}</span>
+                <span className="text-rose-500 font-semibold">쿠팡 {stats?.clicksByPlatform.coupang || 0}</span>
                 <span>•</span>
-                <span className="text-cyan-600 dark:text-cyan-400">다나와 {stats?.clicksByPlatform.danawa || 0}</span>
+                <span className="text-orange-500 font-semibold">G마켓 {stats?.clicksByPlatform.gmarket || 0}</span>
+                <span>•</span>
+                <span className="text-red-500 font-semibold">11번가 {stats?.clicksByPlatform['11st'] || 0}</span>
               </div>
             </div>
           </div>
@@ -321,8 +330,112 @@ export default function AdminPage() {
           </button>
         </div>
 
-        {/* 탭 1: 인기 부품 클릭 & 프리셋 랭킹 */}
+        {/* 탭 1: 전환 클릭 분석 + 인기 페이지 & 이벤트 랭킹 */}
         {activeTab === 'overview' && (
+          <div className="space-y-6">
+            {/* A/B 전환 최적화용: 쇼핑몰별 & 영역별 실시간 클릭 비중 */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* 쇼핑몰별 클릭 비중 */}
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <MousePointerClick className="w-4 h-4 text-rose-500" />
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      쇼핑몰별 제휴 클릭 비중 (최근 30일)
+                    </h3>
+                  </div>
+                  <span className="text-[11px] text-slate-400 font-mono">
+                    버튼 순서·카피 최적화 지표
+                  </span>
+                </div>
+                {(() => {
+                  const mallRows = [
+                    { key: 'coupang', label: '🚀 쿠팡 로켓', color: 'from-rose-500 to-pink-500' },
+                    { key: 'gmarket', label: '🛒 G마켓 공식총판', color: 'from-orange-500 to-amber-500' },
+                    { key: '11st', label: '⚡ 11번가 슈팅배송', color: 'from-red-500 to-rose-600' },
+                    { key: 'himart', label: '🏬 롯데하이마트', color: 'from-slate-600 to-slate-800' },
+                    { key: 'lotteon', label: '🔴 롯데ON', color: 'from-red-700 to-red-900' },
+                  ];
+                  const totalMall = mallRows.reduce((sum, r) => sum + (stats?.clicksByPlatform?.[r.key] || 0), 0);
+                  return (
+                    <div className="space-y-3">
+                      {mallRows.map((row) => {
+                        const count = stats?.clicksByPlatform?.[row.key] || 0;
+                        const pct = totalMall > 0 ? Math.round((count / totalMall) * 100) : 0;
+                        return (
+                          <div key={row.key} className="space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold">
+                              <span className="text-slate-800 dark:text-slate-200">{row.label}</span>
+                              <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                                {count.toLocaleString()}회 ({pct}%)
+                              </span>
+                            </div>
+                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                              <div
+                                className={`bg-gradient-to-r ${row.color} h-2 rounded-full transition-all`}
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+              </div>
+
+              {/* 영역별 클릭 비중 */}
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-emerald-500" />
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      페이지 영역별 클릭 비중 (어디서 잘 눌리나?)
+                    </h3>
+                  </div>
+                  <span className="text-[11px] text-slate-400 font-mono">
+                    레이아웃 우선순위 지표
+                  </span>
+                </div>
+                {(() => {
+                  const zoneRows = [
+                    { key: 'bar', label: '🔥 상단 실결제액 비교 바', color: 'from-rose-500 to-orange-500' },
+                    { key: 'row', label: '🧩 메인 부품 개별 행 버튼', color: 'from-cyan-500 to-blue-500' },
+                    { key: 'bulk', label: '🛒 전 부품 일괄 담기 모달', color: 'from-emerald-500 to-teal-500' },
+                    { key: 'prebuilt', label: '🖥️ 메인 추천 완본체 비교', color: 'from-indigo-500 to-purple-500' },
+                    { key: 'laptop', label: '💻 노트북·브랜드 완본체관', color: 'from-amber-500 to-orange-500' },
+                    { key: 'game', label: '🎮 게임별 SEO 견적 페이지', color: 'from-violet-500 to-fuchsia-500' },
+                    { key: 'monitor', label: '🖵 그래픽카드 맞춤 모니터', color: 'from-sky-500 to-cyan-500' },
+                  ];
+                  const totalZone = zoneRows.reduce((sum, r) => sum + (stats?.clicksByZone?.[r.key] || 0), 0);
+                  return (
+                    <div className="space-y-2.5">
+                      {zoneRows.map((row) => {
+                        const count = stats?.clicksByZone?.[row.key] || 0;
+                        const pct = totalZone > 0 ? Math.round((count / totalZone) * 100) : 0;
+                        return (
+                          <div key={row.key} className="space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold">
+                              <span className="text-slate-800 dark:text-slate-200">{row.label}</span>
+                              <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                                {count.toLocaleString()}회 ({pct}%)
+                              </span>
+                            </div>
+                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                              <div
+                                className={`bg-gradient-to-r ${row.color} h-1.5 rounded-full transition-all`}
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 인기 제휴 링크 클릭 TOP 15 */}
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -425,6 +538,7 @@ export default function AdminPage() {
                 </div>
               )}
             </div>
+          </div>
           </div>
         )}
 

@@ -14,6 +14,7 @@ import {
   get11stSearchUrl,
   getCoupangSearchDirectUrl
 } from '@/lib/affiliate';
+import { trackAffiliateClick } from '@/lib/gtag';
 import Link from 'next/link';
 import { 
   Laptop, 
@@ -34,37 +35,43 @@ import {
 
 const MALL_CONFIG: Record<Exclude<AvailableMall, 'danawa'>, {
   label: string;
+  subLabel: string;
   bgColor: string;
   title: string;
   getUrl: (keyword: string) => string;
 }> = {
   coupang: {
     label: '🚀 쿠팡 로켓',
-    bgColor: 'bg-rose-600 hover:bg-rose-500 text-white',
+    subLabel: '무료배송·30일반품',
+    bgColor: 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-500/20',
     title: '쿠팡 로켓배송 실시간 특가 · 30일 간편 반품 확인',
     getUrl: (kw: string) => getCoupangSearchDirectUrl(kw),
   },
   gmarket: {
     label: 'G마켓 공식관',
+    subLabel: '카드 즉시할인',
     bgColor: 'bg-orange-600 hover:bg-orange-500 text-white',
     title: 'G마켓 공식 총판 실시간 최저가 확인',
     getUrl: (kw: string) => getGmarketSearchUrl(kw),
   },
   '11st': {
     label: '11번가 특가',
+    subLabel: '슈팅배송·쿠폰',
     bgColor: 'bg-red-600 hover:bg-red-500 text-white',
     title: '11번가 슈팅배송 및 즉시할인 확인',
     getUrl: (kw: string) => get11stSearchUrl(kw),
   },
   himart: {
     label: '하이마트 특가',
-    bgColor: 'bg-rose-600 hover:bg-rose-500 text-white',
+    subLabel: '카드 최대 7%',
+    bgColor: 'bg-slate-800 hover:bg-slate-700 text-white',
     title: '롯데하이마트 롯데/현대카드 7% 청구할인 확인',
     getUrl: (kw: string) => getHimartSearchUrl(kw),
   },
   lotteon: {
     label: '롯데ON 메가딜',
-    bgColor: 'bg-red-700 hover:bg-red-600 text-white',
+    subLabel: '카드 청구할인',
+    bgColor: 'bg-red-800 hover:bg-red-700 text-white',
     title: '롯데ON 온쇼페 디지털 메가딜 확인',
     getUrl: (kw: string) => getLotteonSearchUrl(kw),
   },
@@ -315,11 +322,17 @@ export default function LaptopCurationPage() {
                             href={url}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            className={`py-2 px-2 rounded-xl ${config.bgColor} font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all text-center truncate`}
+                            onClick={() => trackAffiliateClick({ platform: mallKey, zone: 'laptop', itemId: p.id, itemName: p.title, price: p.effectivePrice, category: p.category })}
+                            className={`py-1.5 px-2 rounded-xl ${config.bgColor} flex flex-col items-center justify-center shadow-sm transition-all text-center`}
                             title={config.title}
                           >
-                            <span className="truncate">{config.label}</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" />
+                            <span className="font-bold text-xs flex items-center justify-center gap-1 leading-tight truncate max-w-full">
+                              <span className="truncate">{config.label}</span>
+                              <ExternalLink className="w-3 h-3 shrink-0" />
+                            </span>
+                            <span className="text-[9px] opacity-90 leading-tight mt-0.5 truncate max-w-full">
+                              {config.subLabel}
+                            </span>
                           </a>
                         );
                       })}

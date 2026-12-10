@@ -13,7 +13,7 @@ import { GamePreset, GAME_PRESETS } from '@/data/presets';
 import livePricesData from '@/data/live-prices.json';
 import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, getOpenMarketPrebuiltUrl, getPromoGatewayUrl, get11stSearchUrl, DANAWA_PCODE_MULTIPLIERS } from '@/lib/affiliate';
 import { encodeQuoteToShareUrl } from '@/lib/share';
-import { trackEvent } from '@/lib/gtag';
+import { trackEvent, trackAffiliateClick } from '@/lib/gtag';
 import { getOptimizedCompatibilityPreset, CompatibilityPresetResult } from '@/lib/recommendation';
 
 interface BuilderTableProps {
@@ -268,7 +268,7 @@ export default function BuilderTable({
             <button
               type="button"
               onClick={() => {
-                trackEvent('conversion_bar_click', { platform: 'coupang_bulk', total_price: effectiveTotalPrice });
+                trackAffiliateClick({ platform: 'coupang', zone: 'bar', itemId: currentPreset?.id || 'custom', itemName: '일괄 담기 모달', price: effectiveTotalPrice, category: 'bulk' });
                 handleBulkOrder();
               }}
               className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold shrink-0 shadow-sm cursor-pointer transition-colors"
@@ -307,7 +307,7 @@ export default function BuilderTable({
                 href={getOpenMarketPrebuiltUrl(currentPreset?.id || 'mainstream-gaming')}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                onClick={() => trackEvent('conversion_bar_click', { platform: 'gmarket_bar', total_price: effectiveTotalPrice })}
+                onClick={() => trackAffiliateClick({ platform: 'gmarket', zone: 'bar', itemId: currentPreset?.id || 'custom', itemName: '상단 비교바 G마켓', price: effectiveTotalPrice, category: 'bar' })}
                 className="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold transition-colors"
               >
                 G마켓
@@ -316,7 +316,7 @@ export default function BuilderTable({
                 href={get11stSearchUrl(selectedComponents.gpu?.searchKeyword || selectedComponents.cpu?.searchKeyword || '조립컴퓨터 부품')}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                onClick={() => trackEvent('conversion_bar_click', { platform: '11st_bar', total_price: effectiveTotalPrice })}
+                onClick={() => trackAffiliateClick({ platform: '11st', zone: 'bar', itemId: currentPreset?.id || 'custom', itemName: '상단 비교바 11번가', price: effectiveTotalPrice, category: 'bar' })}
                 className="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold transition-colors"
               >
                 11번가
@@ -491,36 +491,51 @@ export default function BuilderTable({
                     href={getCoupangProductUrl(item.id, item.name, item.searchKeyword)}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    onClick={() => trackEvent('affiliate_click', { platform: 'coupang', item_id: item.id, item_name: item.name, price: item.price, category: item.category })}
-                    className="col-span-1 px-3 sm:px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center gap-1 transition-all shadow-sm shadow-rose-500/20 hover:shadow-md cursor-pointer whitespace-nowrap group"
+                    onClick={() => trackAffiliateClick({ platform: 'coupang', zone: 'row', itemId: item.id, itemName: item.name, price: item.price, category: item.category })}
+                    className="col-span-1 px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex flex-col items-center justify-center transition-all shadow-sm shadow-rose-500/25 hover:shadow-md cursor-pointer whitespace-nowrap group"
                     title="쿠팡 로켓배송: 무료배송 + 내일 새벽 즉시도착 + 30일 간편반품"
                   >
-                    <span>🚀 쿠팡 로켓</span>
-                    <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    <span className="text-xs font-extrabold flex items-center gap-1 leading-tight">
+                      <span>🚀 쿠팡 로켓</span>
+                      <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                    <span className="text-[9px] font-semibold text-rose-100/95 leading-tight">
+                      배송비 0원 · 30일반품
+                    </span>
                   </a>
 
                   <a
                     href={getOpenMarketProductUrl(item.id, item.name, 'gmarket', item.searchKeyword)}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    onClick={() => trackEvent('affiliate_click', { platform: 'gmarket', item_id: item.id, item_name: item.name, price: item.price, category: item.category })}
-                    className="col-span-1 px-2.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors shadow-sm whitespace-nowrap"
+                    onClick={() => trackAffiliateClick({ platform: 'gmarket', zone: 'row', itemId: item.id, itemName: item.name, price: item.price, category: item.category })}
+                    className="col-span-1 px-2.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white flex flex-col items-center justify-center transition-colors shadow-sm whitespace-nowrap"
                     title="G마켓 공식총판 실시간 최저가 및 카드할인 확인"
                   >
-                    <span>🛒 G마켓</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span className="text-xs font-bold flex items-center gap-1 leading-tight">
+                      <span>🛒 G마켓</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                    <span className="text-[9px] font-medium text-orange-100/95 leading-tight">
+                      카드할인
+                    </span>
                   </a>
 
                   <a
                     href={get11stSearchUrl(item.searchKeyword || item.name)}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    onClick={() => trackEvent('affiliate_click', { platform: '11st', item_id: item.id, item_name: item.name, price: item.price, category: item.category })}
-                    className="col-span-1 px-2.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-sm hover:shadow-md whitespace-nowrap"
+                    onClick={() => trackAffiliateClick({ platform: '11st', zone: 'row', itemId: item.id, itemName: item.name, price: item.price, category: item.category })}
+                    className="col-span-1 px-2.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white flex flex-col items-center justify-center transition-all shadow-sm hover:shadow-md whitespace-nowrap"
                     title="11번가 슈팅배송: 카드 즉시할인 쿠폰 적용"
                   >
-                    <span>⚡ 11번가</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span className="text-xs font-bold flex items-center gap-1 leading-tight">
+                      <span>⚡ 11번가</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                    <span className="text-[9px] font-medium text-red-100/95 leading-tight">
+                      슈팅배송
+                    </span>
                   </a>
                 </div>
               </div>
