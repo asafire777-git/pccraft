@@ -11,7 +11,7 @@ import MatchingMonitors from './MatchingMonitors';
 import PriceFeedbackSection from './PriceFeedbackSection';
 import { GamePreset, GAME_PRESETS } from '@/data/presets';
 import livePricesData from '@/data/live-prices.json';
-import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, getPromoGatewayUrl, getNaverShoppingUrl, get11stSearchUrl, DANAWA_PCODE_MULTIPLIERS } from '@/lib/affiliate';
+import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, getOpenMarketPrebuiltUrl, getPromoGatewayUrl, get11stSearchUrl, DANAWA_PCODE_MULTIPLIERS } from '@/lib/affiliate';
 import { encodeQuoteToShareUrl } from '@/lib/share';
 import { trackEvent } from '@/lib/gtag';
 import { getOptimizedCompatibilityPreset, CompatibilityPresetResult } from '@/lib/recommendation';
@@ -214,6 +214,118 @@ export default function BuilderTable({
         </div>
       </div>
 
+      {/* 배송비 포함 총 실결제액 비교 바 (전환 최적화) */}
+      <div className="mb-4 grid grid-cols-1 lg:grid-cols-3 gap-3">
+        {/* 1. 개별 현금몰 기준 */}
+        <div className="rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                개별 현금몰 8곳 따로 구매 시
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
+                배송비 별도
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-lg font-black font-mono text-slate-700 dark:text-slate-300">
+                {(effectiveTotalPrice + 24000).toLocaleString()}원
+              </span>
+              <span className="text-[11px] text-rose-500 font-semibold">
+                (+배송비 약 24,000원)
+              </span>
+            </div>
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-snug">
+            8개 판매처 개별 택배비 부담 · 초기 불량 시 업체마다 별도 교환 접수 필요
+          </p>
+        </div>
+
+        {/* 2. 쿠팡 로켓 일괄 구매 (주력 CTA) */}
+        <div className="rounded-2xl bg-gradient-to-br from-rose-50 via-white to-rose-50/60 dark:from-rose-950/40 dark:via-slate-900 dark:to-rose-950/20 border-2 border-rose-500/40 p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-xs font-extrabold text-rose-600 dark:text-rose-400">
+                🚀 쿠팡 로켓배송 일괄 구매
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold">
+                배송비 0원 · 가장 인기
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-lg font-black font-mono text-rose-600 dark:text-rose-400">
+                배송비 24,000원 절약
+              </span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                · 내일 새벽 도착
+              </span>
+            </div>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+              🛡️ 30일 묻지마 무료 반품·교환
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('conversion_bar_click', { platform: 'coupang_bulk', total_price: effectiveTotalPrice });
+                handleBulkOrder();
+              }}
+              className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold shrink-0 shadow-sm cursor-pointer transition-colors"
+            >
+              일괄 담기 →
+            </button>
+          </div>
+        </div>
+
+        {/* 3. G마켓 · 11번가 공식총판 카드할인 */}
+        <div className="rounded-2xl bg-gradient-to-br from-orange-50 via-white to-amber-50/50 dark:from-orange-950/30 dark:via-slate-900 dark:to-amber-950/15 border border-orange-300/70 dark:border-orange-800/50 p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-xs font-extrabold text-orange-600 dark:text-orange-400">
+                🛒 G마켓 · 11번가 공식총판
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 font-bold border border-orange-500/20">
+                카드 5~7% 체감
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-lg font-black font-mono text-orange-600 dark:text-orange-400">
+                약 {Math.round(effectiveTotalPrice * 0.94).toLocaleString()}원
+              </span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                카드·쿠폰 적용 시
+              </span>
+            </div>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium truncate">
+              정품 공식 유통사 · 무이자 할부
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <a
+                href={getOpenMarketPrebuiltUrl(currentPreset?.id || 'mainstream-gaming')}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                onClick={() => trackEvent('conversion_bar_click', { platform: 'gmarket_bar', total_price: effectiveTotalPrice })}
+                className="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold transition-colors"
+              >
+                G마켓
+              </a>
+              <a
+                href={get11stSearchUrl(selectedComponents.gpu?.searchKeyword || selectedComponents.cpu?.searchKeyword || '조립컴퓨터 부품')}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                onClick={() => trackEvent('conversion_bar_click', { platform: '11st_bar', total_price: effectiveTotalPrice })}
+                className="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold transition-colors"
+              >
+                11번가
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* 모바일 방문자 전용 결제 안내 가이드 (오픈마켓 웹 결제 권장) */}
       <div className="block md:hidden bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 text-xs text-amber-800 dark:text-amber-300">
         <div className="flex items-start gap-2">
@@ -310,18 +422,25 @@ export default function BuilderTable({
                     </div>
                   )}
 
-                  {/* 실시간 플랫폼 프로모션 및 쿠폰 적용 힌트 배지 */}
-                  {key === 'cpu' && (
+                  {/* 초기불량 안심 넛지 & 플랫폼 혜택 배지 (전환율 최적화) */}
+                  {key === 'gpu' && (
                     <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/40 px-2 py-0.5 rounded">
-                        ⚡ 알리익스프레스 글로벌 직구 시세 비교 지원
+                      <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/40 px-2 py-0.5 rounded">
+                        🛡️ 고주파·초기불량 안심: 쿠팡 30일 간편 반품 · G마켓 공식총판 직영 권장
                       </span>
                     </div>
                   )}
-                  {key === 'gpu' && (
+                  {key === 'cpu' && (
                     <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded">
-                        🟢 G마켓 실시간 판매처 최저가 비교 가능
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded">
+                        🚀 쿠팡 로켓 무료배송 · 내일 도착 &amp; G마켓·11번가 카드 무이자 지원
+                      </span>
+                    </div>
+                  )}
+                  {(key === 'motherboard' || key === 'power' || key === 'ssd') && (
+                    <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[10px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 px-2 py-0.5 rounded">
+                        🛡️ 초기 불량 교환 간편한 로켓배송 · 공식 유통사 정품 구매 권장
                       </span>
                     </div>
                   )}
@@ -331,19 +450,10 @@ export default function BuilderTable({
               {/* 오른쪽: 가격 & 액션 버튼 (변경 / 제휴 링크) */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between sm:justify-end gap-3 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800/60 w-full md:w-auto">
                 <div className="text-left md:text-right shrink-0">
-                  <div className="relative group/price inline-flex items-center justify-start md:justify-end gap-1.5 mb-0.5">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-medium border-b border-dotted border-slate-400/70 dark:border-slate-600 cursor-help">
+                  <div className="relative group/price inline-flex items-center justify-start md:justify-end gap-1.5 mb-0.5 cursor-help">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-medium border-b border-dotted border-slate-400/70 dark:border-slate-600">
                       오픈마켓 최저가{DANAWA_PCODE_MULTIPLIERS[item.id] > 1 ? ` (×${DANAWA_PCODE_MULTIPLIERS[item.id]} 합산)` : ''}
                     </span>
-                    <a
-                      href={getNaverShoppingUrl(item.name, item.id, item.searchKeyword)}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2 transition-colors whitespace-nowrap"
-                      title="네이버 쇼핑 실시간 시세 확인"
-                    >
-                      시세검증↗
-                    </a>
                     <span className="pointer-events-none opacity-0 group-hover/price:opacity-100 transition-opacity duration-150 absolute right-full mr-2 top-1/2 -translate-y-1/2 z-30 px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono whitespace-nowrap shadow-lg">
                       {item.lastUpdated ? `시세 동기화: ${item.lastUpdated}` : '오픈마켓 최저가 기준'}
                     </span>

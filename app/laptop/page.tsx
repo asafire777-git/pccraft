@@ -12,8 +12,7 @@ import {
   getLotteonSearchUrl, 
   getGmarketSearchUrl, 
   get11stSearchUrl,
-  getCoupangSearchDirectUrl,
-  getNaverShoppingUrl
+  getCoupangSearchDirectUrl
 } from '@/lib/affiliate';
 import Link from 'next/link';
 import { 
@@ -33,22 +32,16 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-const MALL_CONFIG: Record<AvailableMall, {
+const MALL_CONFIG: Record<Exclude<AvailableMall, 'danawa'>, {
   label: string;
   bgColor: string;
   title: string;
   getUrl: (keyword: string) => string;
 }> = {
-  danawa: {
-    label: '네이버 최저가',
-    bgColor: 'bg-emerald-600 hover:bg-emerald-500 text-white',
-    title: '네이버 쇼핑 실시간 최저가 및 판매처 가격비교 확인',
-    getUrl: (kw: string) => getNaverShoppingUrl(kw),
-  },
   coupang: {
-    label: '쿠팡 로켓특가',
-    bgColor: 'bg-cyan-600 hover:bg-cyan-500 text-white',
-    title: '쿠팡 로켓배송 실시간 특가 및 내일 도착 확인',
+    label: '🚀 쿠팡 로켓',
+    bgColor: 'bg-rose-600 hover:bg-rose-500 text-white',
+    title: '쿠팡 로켓배송 실시간 특가 · 30일 간편 반품 확인',
     getUrl: (kw: string) => getCoupangSearchDirectUrl(kw),
   },
   gmarket: {
@@ -177,6 +170,32 @@ export default function LaptopCurationPage() {
           ))}
         </div>
 
+        {/* 노트북·완본체 실패 없는 실결제 공식 넛지 바 */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 flex items-start gap-3">
+            <span className="text-xl shrink-0">🛡️</span>
+            <div className="text-xs leading-relaxed">
+              <strong className="text-rose-700 dark:text-rose-300 block mb-0.5">
+                빛샘·불량화소·초기불량 스트레스 ZERO — 쿠팡 로켓배송
+              </strong>
+              <span className="text-slate-600 dark:text-slate-300">
+                150만 원 이상 고가 노트북은 소규모 현금몰보다 <strong>30일 간편 반품과 익일 도착이 보장되는 쿠팡 로켓</strong>이 초기 불량 대응에서 훨씬 안전합니다.
+              </span>
+            </div>
+          </div>
+          <div className="p-4 rounded-2xl bg-orange-50/80 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/40 flex items-start gap-3">
+            <span className="text-xl shrink-0">💳</span>
+            <div className="text-xs leading-relaxed">
+              <strong className="text-orange-700 dark:text-orange-300 block mb-0.5">
+                카드 5~7% 즉시·청구할인으로 10만~18만 원 절약 — G마켓·11번가·하이마트·롯데ON
+              </strong>
+              <span className="text-slate-600 dark:text-slate-300">
+                표기된 오픈마켓 기준가에서 <strong>공식 총판 카드 즉시할인·무이자 할부</strong>를 적용하면 실결제 체감가를 대폭 낮출 수 있습니다.
+              </span>
+            </div>
+          </div>
+        </section>
+
         {/* 큐레이션 제품 카드 그리드 */}
         <section className="mb-14">
           <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6">
@@ -205,25 +224,15 @@ export default function LaptopCurationPage() {
                       {p.recommendedReason}
                     </p>
 
-                    {/* 가격 정보 박스 (오픈마켓 최저가 투명 표기 + 네이버 시세 검증) */}
+                    {/* 가격 정보 박스 (오픈마켓 최저가 투명 표기) */}
                     <div className="my-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
-                              오픈마켓 최저가
-                            </span>
-                            <a
-                              href={getNaverShoppingUrl(p.title, p.id, p.searchKeyword)}
-                              target="_blank"
-                              rel="noopener noreferrer nofollow"
-                              className="text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2"
-                            >
-                              네이버 검증↗
-                            </a>
-                          </div>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
+                            오픈마켓 최저가 기준
+                          </span>
                           <span className="block text-[10px] text-slate-400 font-mono mt-0.5">
-                            {p.lastUpdated || livePricesData?.lastSyncedAt || '일 1회 동기화'} 기준
+                            {p.lastUpdated || livePricesData?.lastSyncedAt || '일 1회 동기화'} 갱신
                           </span>
                         </div>
                         <div className="text-right">
@@ -294,7 +303,7 @@ export default function LaptopCurationPage() {
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                      {p.availableMalls.filter((m) => m !== 'danawa').map((mallKey) => {
+                      {p.availableMalls.filter((m): m is Exclude<AvailableMall, 'danawa'> => m !== 'danawa').map((mallKey) => {
                         const config = MALL_CONFIG[mallKey];
                         if (!config) return null;
                         const kw = p.mallKeywords?.[mallKey] || p.searchKeyword;

@@ -2,7 +2,7 @@ import React from 'react';
 import { GamePreset } from '@/data/presets';
 import livePricesData from '@/data/live-prices.json';
 import { CheckCircle2, ShieldAlert, ExternalLink, Wrench, PackageCheck } from 'lucide-react';
-import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, get11stSearchUrl, getNaverShoppingUrl, PREBUILT_SEARCH_KEYWORDS } from '@/lib/affiliate';
+import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, get11stSearchUrl, PREBUILT_SEARCH_KEYWORDS } from '@/lib/affiliate';
 
 interface PrebuiltComparisonProps {
   currentPreset: GamePreset;
@@ -114,17 +114,7 @@ export default function PrebuiltComparison({
           <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-3">
             <div>
               <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-600 dark:text-slate-300">오픈마켓 최저가 (완본체)</span>
-                  <a
-                    href={getNaverShoppingUrl(prebuilt.title)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2 transition-colors"
-                  >
-                    네이버 시세 검증↗
-                  </a>
-                </div>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">오픈마켓 최저가 (완본체)</span>
                 <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border whitespace-nowrap ${
                   priceDiff > 0
                     ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/40'
@@ -145,13 +135,17 @@ export default function PrebuiltComparison({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full pt-1">
+            <div className="text-[11px] text-emerald-700 dark:text-emerald-400 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40 rounded-lg px-2.5 py-1.5 font-medium">
+              🛡️ 완본체는 초기 불량·배송 파손 안심 대응이 가능한 <strong>쿠팡 로켓 · G마켓/11번가 공식몰</strong> 구매가 가장 안전합니다.
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full pt-0.5">
               <a
                 href={getCoupangPrebuiltUrl(currentPreset.id)}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
-                title="쿠팡 로켓 완본체 확인"
+                className="py-2.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center gap-1 shadow-sm shadow-rose-500/20 transition-all whitespace-nowrap text-center"
+                title="쿠팡 로켓 완본체: 무료배송 + 간편 반품"
               >
                 <span>🚀 쿠팡 로켓</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -162,7 +156,7 @@ export default function PrebuiltComparison({
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 className="py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
-                title="G마켓 공식 입점 완본체 특가 확인"
+                title="G마켓 공식 입점 완본체 카드할인 특가 확인"
               >
                 <span>🛒 G마켓 특가</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -172,7 +166,7 @@ export default function PrebuiltComparison({
                 href={get11stSearchUrl(PREBUILT_SEARCH_KEYWORDS[currentPreset.id] || prebuilt.title)}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="py-2.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
+                className="py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all whitespace-nowrap text-center"
                 title="11번가 공식 입점 완본체 슈팅배송/특가 확인"
               >
                 <span>⚡ 11번가 특가</span>
