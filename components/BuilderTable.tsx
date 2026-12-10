@@ -11,7 +11,7 @@ import MatchingMonitors from './MatchingMonitors';
 import PriceFeedbackSection from './PriceFeedbackSection';
 import { GamePreset, GAME_PRESETS } from '@/data/presets';
 import livePricesData from '@/data/live-prices.json';
-import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, getPromoGatewayUrl, getDanawaSearchUrl, get11stSearchUrl, DANAWA_PCODE_MULTIPLIERS } from '@/lib/affiliate';
+import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, getPromoGatewayUrl, getNaverShoppingUrl, get11stSearchUrl, DANAWA_PCODE_MULTIPLIERS } from '@/lib/affiliate';
 import { encodeQuoteToShareUrl } from '@/lib/share';
 import { trackEvent } from '@/lib/gtag';
 import { getOptimizedCompatibilityPreset, CompatibilityPresetResult } from '@/lib/recommendation';
@@ -113,7 +113,7 @@ export default function BuilderTable({
               Custom PC Configurator
             </span>
             <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center gap-1 font-mono font-medium whitespace-nowrap">
-              🕒 다나와 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}
+              🕒 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}
             </span>
           </div>
 
@@ -123,14 +123,14 @@ export default function BuilderTable({
           </h3>
 
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xl leading-relaxed break-keep">
-            표기 가격은 다나와 실시간 등록몰 <strong>최저가 기준</strong>입니다. 개별 몰 배송비와 카드 할인 혜택을 비교하여 가장 유리한 곳에서 주문하세요.
+            표기 가격은 국내 오픈마켓 <strong>최저가 시세 기준</strong>입니다. 배송비·무료반품·카드 즉시할인 혜택을 비교해 가장 유리한 몰에서 주문하세요.
           </p>
 
           <div className="mt-2.5 p-2.5 sm:p-3 rounded-xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/50 text-[11px] sm:text-xs text-blue-950 dark:text-blue-200 flex items-start gap-2 leading-relaxed">
             <span className="text-sm shrink-0 mt-0.5">💡</span>
             <div>
-              <strong className="font-semibold text-blue-900 dark:text-blue-100">스마트 구매 팁:</strong> 다나와 최저가는 쇼핑몰별 <strong>개별 배송비(부품당 2,500~4,000원) 별도 오픈마켓 기준가</strong>입니다.
-              부품 8종을 한 번에 살 때는 <strong>[쿠팡 로켓 무료배송 &amp; 내일 도착]</strong> 및 <strong>[11번가/G마켓 카드 무이자 할인]</strong>을 이용하시면 총 결제액과 배송 속도에서 훨씬 유리합니다.
+              <strong className="font-semibold text-blue-900 dark:text-blue-100">스마트 구매 팁:</strong> 오픈마켓 단품 최저가는 쇼핑몰별 <strong>개별 배송비(부품당 2,500~4,000원, 8종 약 +24,000원) 별도</strong>입니다.
+              부품 8종을 한 번에 살 때는 <strong>[쿠팡 로켓 무료배송 · 내일 도착 · 30일 간편 반품]</strong> 또는 <strong>[G마켓·11번가 공식총판 카드할인]</strong>이 총 실결제액과 초기불량 대응에서 훨씬 유리합니다.
             </div>
           </div>
         </div>
@@ -331,12 +331,21 @@ export default function BuilderTable({
               {/* 오른쪽: 가격 & 액션 버튼 (변경 / 제휴 링크) */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between sm:justify-end gap-3 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800/60 w-full md:w-auto">
                 <div className="text-left md:text-right shrink-0">
-                  <div className="relative group/price inline-flex items-center justify-start md:justify-end gap-1.5 mb-0.5 cursor-help">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-medium border-b border-dotted border-slate-400/70 dark:border-slate-600">
-                      다나와 최저가{DANAWA_PCODE_MULTIPLIERS[item.id] > 1 ? ` (×${DANAWA_PCODE_MULTIPLIERS[item.id]} 합산)` : ''}
+                  <div className="relative group/price inline-flex items-center justify-start md:justify-end gap-1.5 mb-0.5">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-medium border-b border-dotted border-slate-400/70 dark:border-slate-600 cursor-help">
+                      오픈마켓 최저가{DANAWA_PCODE_MULTIPLIERS[item.id] > 1 ? ` (×${DANAWA_PCODE_MULTIPLIERS[item.id]} 합산)` : ''}
                     </span>
+                    <a
+                      href={getNaverShoppingUrl(item.name, item.id, item.searchKeyword)}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2 transition-colors whitespace-nowrap"
+                      title="네이버 쇼핑 실시간 시세 확인"
+                    >
+                      시세검증↗
+                    </a>
                     <span className="pointer-events-none opacity-0 group-hover/price:opacity-100 transition-opacity duration-150 absolute right-full mr-2 top-1/2 -translate-y-1/2 z-30 px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono whitespace-nowrap shadow-lg">
-                      {item.lastUpdated ? `다나와 동기화: ${item.lastUpdated}` : '다나와 오픈마켓 최저가 기준'}
+                      {item.lastUpdated ? `시세 동기화: ${item.lastUpdated}` : '오픈마켓 최저가 기준'}
                     </span>
                   </div>
 
@@ -353,15 +362,15 @@ export default function BuilderTable({
                     </span>
                   ) : (
                     <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono block mt-0.5 whitespace-nowrap">
-                      {item.lastUpdated ? `${item.lastUpdated.slice(5, 16)} 기준` : '다나와 기준가'}
+                      {item.lastUpdated ? `${item.lastUpdated.slice(5, 16)} 기준` : '최저가 기준'}
                     </span>
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => openSelectModal(key)}
-                    className="col-span-1 px-2 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 whitespace-nowrap"
+                    className="col-span-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 whitespace-nowrap"
                     title="다른 부품으로 변경"
                   >
                     <RefreshCw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
@@ -373,8 +382,8 @@ export default function BuilderTable({
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     onClick={() => trackEvent('affiliate_click', { platform: 'coupang', item_id: item.id, item_name: item.name, price: item.price, category: item.category })}
-                    className="col-span-1 px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-sm hover:shadow-md cursor-pointer whitespace-nowrap group"
-                    title="쿠팡 로켓배송: 무료배송 + 내일 새벽 즉시도착 + 카드 무이자"
+                    className="col-span-1 px-3 sm:px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center gap-1 transition-all shadow-sm shadow-rose-500/20 hover:shadow-md cursor-pointer whitespace-nowrap group"
+                    title="쿠팡 로켓배송: 무료배송 + 내일 새벽 즉시도착 + 30일 간편반품"
                   >
                     <span>🚀 쿠팡 로켓</span>
                     <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -385,8 +394,8 @@ export default function BuilderTable({
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     onClick={() => trackEvent('affiliate_click', { platform: 'gmarket', item_id: item.id, item_name: item.name, price: item.price, category: item.category })}
-                    className="col-span-1 px-2 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors shadow-sm whitespace-nowrap"
-                    title="G마켓 실시간 최저가 확인"
+                    className="col-span-1 px-2.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors shadow-sm whitespace-nowrap"
+                    title="G마켓 공식총판 실시간 최저가 및 카드할인 확인"
                   >
                     <span>🛒 G마켓</span>
                     <ExternalLink className="w-3 h-3" />
@@ -401,19 +410,6 @@ export default function BuilderTable({
                     title="11번가 슈팅배송: 카드 즉시할인 쿠폰 적용"
                   >
                     <span>⚡ 11번가</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-
-                  {/* 다나와 실시간 시세/가격비교 직행 버튼 */}
-                  <a
-                    href={getDanawaSearchUrl(item.name, item.id, item.searchKeyword)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    onClick={() => trackEvent('danawa_click', { item_id: item.id, item_name: item.name, category: item.category })}
-                    className="col-span-2 sm:col-span-1 px-2 sm:px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition-colors border border-slate-300 dark:border-slate-700 whitespace-nowrap"
-                    title="다나와 등록몰 최저가 및 실시간 시세 검증"
-                  >
-                    <span>📊 다나와</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

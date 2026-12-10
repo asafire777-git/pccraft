@@ -2,7 +2,7 @@ name: Daily PC Component Price Sync
 
 on:
   schedule:
-    # 매일 한국 시간(KST) 오전 07:00 (UTC 22:00) 하루 1회 자동 실행
+    # 매일 한국 시간(KST) 오전 07:00 (UTC 22:00) 하루 1회 24시간 클라우드 자동 실행
     - cron: '0 22 * * *'
   workflow_dispatch: # 관리자가 깃허브 Actions 탭에서 수동으로 즉시 실행 가능
 
@@ -21,9 +21,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run daily Danawa price & title synchronization
+      - name: Run daily Naver Shopping Open API price & title synchronization
         env:
-          ALLOW_CLOUD_403: '1'
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          SKIP_IF_NO_NAVER_KEY: '1'
         run: node scripts/sync-prices.mjs
 
       - name: Check for price changes or scheduled article publish
@@ -49,7 +51,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           if [ "${{ steps.git-check.outputs.reason }}" == "price" ]; then
             git add data/live-prices.json
-            git commit -m "chore: [일일 자동화] 다나와 제품명·최저가 1:1 동기화 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M'))"
+            git commit -m "chore: [일일 자동화] 네이버 쇼핑 공식 API 최저가·제품명 동기화 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M'))"
           else
             git commit --allow-empty -m "chore: [예약발행] 심층 리포트 자동 공개 (KST $(TZ=Asia/Seoul date +'%Y-%m-%d'))"
           fi

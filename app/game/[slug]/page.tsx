@@ -8,7 +8,7 @@ import { GAME_SEO_LIST, GameSeoData } from '@/data/games';
 import { GAME_PRESETS } from '@/data/presets';
 import { COMPONENTS_DATA } from '@/data/components';
 import livePricesData from '@/data/live-prices.json';
-import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, getDanawaSearchUrl } from '@/lib/affiliate';
+import { getCoupangPrebuiltUrl, getOpenMarketPrebuiltUrl, getCoupangProductUrl } from '@/lib/affiliate';
 import {
   Gamepad2,
   CheckCircle2,
@@ -231,7 +231,7 @@ export default async function GameLandingPage({ params }: GamePageProps) {
               </div>
 
               <div className="text-left sm:text-right">
-                <span className="text-xs text-slate-400 block">다나와 최저가 합계 ({livePricesData?.lastSyncedAt || '최신'} 기준)</span>
+                <span className="text-xs text-slate-400 block">오픈마켓 최저가 합계 ({livePricesData?.lastSyncedAt || '최신'} 기준)</span>
                 <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                   {totalPrice.toLocaleString()}원
                 </span>
@@ -257,12 +257,12 @@ export default async function GameLandingPage({ params }: GamePageProps) {
                         {item.price.toLocaleString()}원
                       </span>
                       <a
-                        href={getDanawaSearchUrl(item.name, item.id, item.searchKeyword)}
+                        href={getCoupangProductUrl(item.id, item.name, item.searchKeyword)}
                         target="_blank"
                         rel="noopener noreferrer nofollow"
-                        className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
+                        className="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-500 text-[10px] font-bold text-white transition-colors"
                       >
-                        다나와
+                        쿠팡 최저가↗
                       </a>
                     </div>
                   </div>

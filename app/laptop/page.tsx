@@ -13,7 +13,7 @@ import {
   getGmarketSearchUrl, 
   get11stSearchUrl,
   getCoupangSearchDirectUrl,
-  getDanawaSearchUrl
+  getNaverShoppingUrl
 } from '@/lib/affiliate';
 import Link from 'next/link';
 import { 
@@ -40,10 +40,10 @@ const MALL_CONFIG: Record<AvailableMall, {
   getUrl: (keyword: string) => string;
 }> = {
   danawa: {
-    label: '다나와 최저가',
-    bgColor: 'bg-sky-600 hover:bg-sky-500 text-white',
-    title: '다나와 실시간 최저가 및 전 판매처 가격비교 확인',
-    getUrl: (kw: string) => getDanawaSearchUrl(kw),
+    label: '네이버 최저가',
+    bgColor: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+    title: '네이버 쇼핑 실시간 최저가 및 판매처 가격비교 확인',
+    getUrl: (kw: string) => getNaverShoppingUrl(kw),
   },
   coupang: {
     label: '쿠팡 로켓특가',
@@ -121,7 +121,7 @@ export default function LaptopCurationPage() {
           <div className="flex items-center gap-2 text-xs text-slate-400 font-mono flex-wrap justify-end">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px]">
               <Clock className="w-3 h-3 text-cyan-500" />
-              <span>다나와 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}</span>
+              <span>오픈마켓 시세 기준: {livePricesData?.lastSyncedAt || '최신 동기화'}</span>
             </span>
           </div>
         </div>
@@ -205,13 +205,23 @@ export default function LaptopCurationPage() {
                       {p.recommendedReason}
                     </p>
 
-                    {/* 가격 정보 박스 (다나와 최저가 1:1 그대로 표시) */}
+                    {/* 가격 정보 박스 (오픈마켓 최저가 투명 표기 + 네이버 시세 검증) */}
                     <div className="my-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
-                            다나와 최저가
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
+                              오픈마켓 최저가
+                            </span>
+                            <a
+                              href={getNaverShoppingUrl(p.title, p.id, p.searchKeyword)}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2"
+                            >
+                              네이버 검증↗
+                            </a>
+                          </div>
                           <span className="block text-[10px] text-slate-400 font-mono mt-0.5">
                             {p.lastUpdated || livePricesData?.lastSyncedAt || '일 1회 동기화'} 기준
                           </span>
@@ -284,13 +294,11 @@ export default function LaptopCurationPage() {
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                      {p.availableMalls.map((mallKey) => {
+                      {p.availableMalls.filter((m) => m !== 'danawa').map((mallKey) => {
                         const config = MALL_CONFIG[mallKey];
                         if (!config) return null;
                         const kw = p.mallKeywords?.[mallKey] || p.searchKeyword;
-                        const url = (mallKey === 'danawa' && p.danawaPcode)
-                          ? `https://prod.danawa.com/info/?pcode=${p.danawaPcode}`
-                          : config.getUrl(kw);
+                        const url = config.getUrl(kw);
 
                         return (
                           <a
@@ -299,7 +307,7 @@ export default function LaptopCurationPage() {
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className={`py-2 px-2 rounded-xl ${config.bgColor} font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition-all text-center truncate`}
-                            title={mallKey === 'danawa' && p.danawaPcode ? `다나와 등록 실물 상품(pcode: ${p.danawaPcode}) 최저가 페이지로 직행` : config.title}
+                            title={config.title}
                           >
                             <span className="truncate">{config.label}</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />
