@@ -11,7 +11,7 @@ export default function DisclaimerBanner() {
         </span>
       </div>
       <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-[11px] sm:text-xs">
-        본 사이트는 쿠팡 파트너스 및 각 오픈마켓의 활동 일환으로 링크를 통한 구매 발생 시 소정의 수수료를 제공받을 수 있으며, 이는 구매 가격에 영향을 주지 않습니다.
+        본 사이트는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. (구매 가격에는 영향을 주지 않습니다.)
       </p>
     </aside>
   );
