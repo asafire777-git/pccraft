@@ -1,3 +1,11 @@
+import {
+  getHimartSearchUrl,
+  getLotteonSearchUrl,
+  get11stSearchUrl,
+  getGmarketSearchUrl,
+  OFFICIAL_PREBUILT_LINK,
+} from '@/lib/affiliate';
+
 export type MallKey = 'himart' | 'lotteon' | '11st' | 'gmarket' | 'auction' | 'emart' | 'coupang';
 
 export interface CardBenefitItem {
@@ -40,13 +48,13 @@ export const MALL_DEALS: MallDeal[] = [
     mall: 'himart',
     mallName: '롯데하이마트',
     mallLogo: '🏬',
-    title: '롯데하이마트 10월 게이밍PC & 대기업 완본체 카드 청구할인 대전',
+    title: '롯데하이마트 게이밍PC & 대기업 완본체 카드 청구할인 대전',
     subtitle: '조립 완본체, 게이밍 노트북, 대형 모니터 결제 시 결제일 최대 15만 원 청구할인',
     badge: '최대 10% 청구할인',
     badgeColor: 'rose',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '상시 진행 (카드사 예산별 변동)',
     isHot: true,
-    statusText: '10월 상시 운영',
+    statusText: '상시 운영',
     cardBenefits: [
       { cardName: '롯데카드', discountRate: '7% ~ 10%', condition: '100만 원 이상 결제 시', maxDiscount: '최대 150,000원' },
       { cardName: '현대카드', discountRate: '5% ~ 7%', condition: '50만 원 이상 결제 시', maxDiscount: '최대 100,000원' },
@@ -58,7 +66,7 @@ export const MALL_DEALS: MallDeal[] = [
       '카드사별 예산 소진 시 조기 종료될 수 있으므로 결제 직전 "결제 혜택" 탭 확인 필수',
       '전국 하이마트 매장 방문 A/S 접수 대행 무료 서비스 포함'
     ],
-    affiliateUrl: 'https://click.linkprice.com/click.php?m=himart&a=A100708723&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fsearch%2FtotalSearch%3Fquery%3D%EA%B2%8C%EC%9D%B4%EB%B0%8DPC',
+    affiliateUrl: getHimartSearchUrl('게이밍PC'),
     ctaText: '하이마트 카드 혜택 보러가기'
   },
 
@@ -68,13 +76,13 @@ export const MALL_DEALS: MallDeal[] = [
     mall: 'lotteon',
     mallName: '롯데ON',
     mallLogo: '🔴',
-    title: '[롯데ON] 30주년 온쇼페! 디지털/가전 카테고리데이 & 메가딜',
-    subtitle: '일 3회 선착순 쿠폰 오픈, 배민클럽 제휴할인 & 디지털가전 최대 30% 혜택',
-    badge: '30주년 온쇼페 한정',
+    title: '[롯데ON] 디지털/PC 카테고리 카드 즉시할인 & 메가딜',
+    subtitle: '게이밍 노트북·조립컴퓨터·모니터 카드사 즉시할인 및 L.POINT 추가 적립 혜택',
+    badge: '디지털 메가딜',
     badgeColor: 'red',
-    period: '2026.10.12 ~ 2026.10.21',
+    period: '상시 진행 (행사별 변동)',
     isHot: true,
-    statusText: '기간 한정 메가딜',
+    statusText: '실시간 메가딜',
     cardBenefits: [
       { cardName: '롯데카드', discountRate: '최대 7% 즉시할인', condition: '온쇼페 기획전 전 상품', maxDiscount: '최대 100,000원' },
       { cardName: '신한카드', discountRate: '5% 즉시할인', condition: '7만 원 이상 결제 시', maxDiscount: '최대 50,000원' },
@@ -89,8 +97,8 @@ export const MALL_DEALS: MallDeal[] = [
       '디지털 카테고리데이 상품에 적용 시 카드 할인과 쿠폰이 2중 중복 적용됩니다.',
       'L.POINT 최대 30% 페이백 이벤트와 병행 가능'
     ],
-    affiliateUrl: 'https://click.linkprice.com/click.php?m=lotteon&a=A100708723&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.lotteon.com%2Fdisplay%2Fshop%2FseltDpShop%2F53749%3Fch_no%3D100995%26ch_dtl_no%3D1075172',
-    ctaText: '롯데ON 온쇼페 쿠폰 받기'
+    affiliateUrl: getLotteonSearchUrl('조립컴퓨터'),
+    ctaText: '롯데ON PC 특가 바로가기'
   },
 
   // 3. 11번가 슈팅배송 & 월간 십일절
@@ -103,9 +111,9 @@ export const MALL_DEALS: MallDeal[] = [
     subtitle: '평일 24시 자정 전 주문 시 내일 도착 슈팅배송 + SK pay 카드사 최대 15% 즉시할인',
     badge: '슈팅배송 & 십일절',
     badgeColor: 'red',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '상시 진행 (매월 1~11일 십일절)',
     isHot: true,
-    statusText: '10월 상시 운영',
+    statusText: '상시 운영',
     cardBenefits: [
       { cardName: 'SK pay (신한/국민/삼성)', discountRate: '최대 10~15% 즉시할인', condition: '슈팅배송 디지털 행사 상품', maxDiscount: '최대 100,000원' },
       { cardName: '롯데/하나/현대카드', discountRate: '5% ~ 7% 즉시할인', condition: '7만 원 이상 결제 시', maxDiscount: '최대 50,000원' },
@@ -116,7 +124,7 @@ export const MALL_DEALS: MallDeal[] = [
       '우주패스 회원은 매월 슈팅배송 무료 배송 쿠폰 및 장바구니 추가 5,000원 할인 쿠폰이 중복 적용됩니다.',
       '매월 1일~11일 열리는 "월간 십일절" 기간에는 타임딜 릴레이로 조립PC 주요 하드웨어를 최저가에 구매할 수 있습니다.'
     ],
-    affiliateUrl: 'https://click.linkprice.com/click.php?m=11st&a=A100708723&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsearch.11st.co.kr%2FSearch.tmall%3Fkwd%3D%EC%A1%B0%EB%A6%BDPC%2B%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B6%80%ED%92%88',
+    affiliateUrl: get11stSearchUrl('조립컴퓨터 게이밍'),
     ctaText: '11번가 슈팅배송 혜택 확인'
   },
 
@@ -130,9 +138,9 @@ export const MALL_DEALS: MallDeal[] = [
     subtitle: '신세계 유니버스 클럽 전용 15% 쿠폰 + 이엠텍, 대원CTS, 제이씨현 부품 직영 특가',
     badge: '유니버스 클럽 15%',
     badgeColor: 'emerald',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '상시 진행 (정기 빅딜 연동)',
     isHot: true,
-    statusText: '10월 정기 프로모션',
+    statusText: '정기 프로모션',
     cardBenefits: [
       { cardName: '스마일카드 Edition3', discountRate: '2% 스마일캐시 적립', condition: '전 상품 무제한', maxDiscount: '적립 한도 없음' },
       { cardName: 'KB국민카드', discountRate: '5% 즉시할인', condition: '10만 원 이상 결제 시', maxDiscount: '최대 50,000원' },
@@ -143,7 +151,7 @@ export const MALL_DEALS: MallDeal[] = [
       '그래픽카드(RTX 4070 SUPER / 4070 Ti SUPER) 및 CPU 단품은 공식 수입사 직영 스토어에서 쿠폰 중복 적용이 가장 유리합니다.',
       '스마일페이 간편결제 시 무이자 할부 최대 12~24개월 지원'
     ],
-    affiliateUrl: 'https://click.linkprice.com/click.php?m=gmarket&a=A100708723&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B6%80%ED%92%88',
+    affiliateUrl: getGmarketSearchUrl('조립컴퓨터 RTX'),
     ctaText: 'G마켓 공식 특가 확인'
   },
 
@@ -157,7 +165,7 @@ export const MALL_DEALS: MallDeal[] = [
     subtitle: '라이젠 CPU, NVMe SSD, 파워서플라이 올킬 타임딜 & 스마일배송 무료반품',
     badge: '올킬 타임특가',
     badgeColor: 'amber',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '상시 진행',
     statusText: '상시 진행',
     cardBenefits: [
       { cardName: '스마일카드', discountRate: '최대 2% 적립 + 즉시할인', condition: '스마일페이 결제 시', maxDiscount: '무제한' },
@@ -181,7 +189,7 @@ export const MALL_DEALS: MallDeal[] = [
     subtitle: '로지텍, 레이저 정품 게이밍 기어 및 콘솔 기기 주말 쓱배송 카드 할인',
     badge: '쓱배송 카드할인',
     badgeColor: 'amber',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '매주 주말 진행',
     statusText: '주말 특별 할인',
     cardBenefits: [
       { cardName: '이마트 e카드', discountRate: '5% 청구할인', condition: '7만 원 이상 결제 시', maxDiscount: '최대 20,000원' },
@@ -205,7 +213,7 @@ export const MALL_DEALS: MallDeal[] = [
     subtitle: '와우회원 전용 결제 창 즉시할인 5~10%, 오늘 주문 시 내일 아침 7시 전 문 앞 도착',
     badge: '로켓와우 즉시할인',
     badgeColor: 'cyan',
-    period: '2026.10.01 ~ 2026.10.31',
+    period: '상시 진행 (카드사별 실시간 변동)',
     isHot: true,
     statusText: '실시간 변동 특가',
     cardBenefits: [
@@ -218,7 +226,7 @@ export const MALL_DEALS: MallDeal[] = [
       '"반품-미개봉" 및 "반품-최상" 필터를 선택하면 동일한 새 제품을 10~15% 저렴하게 구매할 수 있습니다.',
       '초기 불량 발생 시 1초 만에 맞교환되는 안심 로켓반품 보증'
     ],
-    affiliateUrl: 'https://link.coupang.com/a/hMDhTKsW5I',
+    affiliateUrl: OFFICIAL_PREBUILT_LINK,
     ctaText: '쿠팡 로켓특가 바로가기'
   }
 ];

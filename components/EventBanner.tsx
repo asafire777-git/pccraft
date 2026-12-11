@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { PromoEvent, getActivePromoEvents, getEventRemainingDays } from '@/data/events';
+import { trackAffiliateClick } from '@/lib/gtag';
 import { Sparkles, ExternalLink, ChevronLeft, ChevronRight, Clock, Tag, X, Copy, Check, Ticket } from 'lucide-react';
 
 export default function EventBanner() {
@@ -12,7 +13,9 @@ export default function EventBanner() {
   const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
-    setActiveEvents(getActivePromoEvents());
+    const all = getActivePromoEvents();
+    const featured = all.filter((e) => e.featuredInAll);
+    setActiveEvents(featured.length > 0 ? featured : all.slice(0, 8));
   }, []);
 
   // 활성 이벤트가 여러 개일 경우 7초마다 자동 슬라이드
@@ -87,6 +90,12 @@ export default function EventBanner() {
       border: 'border-red-200 dark:border-red-800/80 hover:border-red-400 dark:hover:border-red-600',
       bg: 'bg-red-50/80 dark:bg-slate-900/95',
       btn: 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-500/20'
+    },
+    himart: {
+      badge: 'bg-indigo-600 text-white border-indigo-400 shadow-sm',
+      border: 'border-indigo-200 dark:border-indigo-800/80 hover:border-indigo-400 dark:hover:border-indigo-600',
+      bg: 'bg-indigo-50/80 dark:bg-slate-900/95',
+      btn: 'bg-gradient-to-r from-indigo-600 to-blue-700 hover:from-indigo-500 hover:to-blue-600 text-white shadow-indigo-500/20'
     }
   };
 
@@ -174,6 +183,7 @@ export default function EventBanner() {
                 href={current.affiliateUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
+                onClick={() => trackAffiliateClick({ platform: current.platform, zone: 'bar', itemId: current.id, itemName: current.title, category: 'top_banner' })}
                 className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md ${style.btn} transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap`}
               >
                 <span>🔥 {current.platformName} 특가 보러가기</span>
@@ -222,6 +232,7 @@ export default function EventBanner() {
               href={current.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
+              onClick={() => trackAffiliateClick({ platform: current.platform, zone: 'bar', itemId: current.id, itemName: current.title, category: 'top_banner_img' })}
               className="group/banner-img relative block w-full lg:w-[340px] xl:w-[380px] h-[140px] sm:h-[160px] lg:h-[150px] shrink-0 rounded-xl overflow-hidden border border-slate-200/90 dark:border-slate-800/90 shadow-md hover:shadow-lg transition-all duration-300 active:scale-[0.99] cursor-pointer bg-slate-950"
               title={`${current.title} 바로가기`}
             >

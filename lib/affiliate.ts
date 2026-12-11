@@ -272,11 +272,11 @@ export function getOpenMarketProductUrl(
   }
 
   // 3. 정확한 브랜드 + 최적화 키워드 우선 적용 (품절 및 긴 유통사명으로 인한 검색 0건 방지)
-  let targetUrl = `https://browse.gmarket.co.kr/search?keyword=${encodeURIComponent(keyword)}`;
+  let targetUrl = `https://www.gmarket.co.kr/n/search?keyword=${encodeURIComponent(keyword)}`;
   const merchant = mall === '11st' ? '11st' : 'gmarket';
 
   if (mall === '11st') {
-    targetUrl = `https://search.11st.co.kr/Search.tmall?kwd=${encodeURIComponent(keyword)}`;
+    targetUrl = `https://search.11st.co.kr/pc/total-search?kwd=${encodeURIComponent(keyword)}`;
   }
 
   // 링크프라이스 공식 트래킹 게이트웨이로 래핑 (정밀 딥링크 l=9999 규격 적용)
@@ -291,8 +291,8 @@ export function getOpenMarketProductUrl(
  * 완본체 게이밍 PC 오픈마켓 최저가 검색 URL (승인 완료된 G마켓 연동)
  */
 export function getOpenMarketPrebuiltUrl(presetId: string, fallbackName?: string): string {
-  const keyword = PREBUILT_SEARCH_KEYWORDS[presetId] || fallbackName || '라이젠 7500F 4060 조립PC';
-  const targetUrl = `https://browse.gmarket.co.kr/search?keyword=${encodeURIComponent(keyword)}`;
+  const keyword = PREBUILT_SEARCH_KEYWORDS[presetId] || fallbackName || '조립컴퓨터 RTX';
+  const targetUrl = `https://www.gmarket.co.kr/n/search?keyword=${encodeURIComponent(keyword)}`;
 
   if (LINKPRICE_AFFILIATE_ID) {
     return `https://click.linkprice.com/click.php?m=gmarket&a=${LINKPRICE_AFFILIATE_ID}&l=9999&l_cd1=3&l_cd2=0&tu=${encodeURIComponent(targetUrl)}`;
@@ -320,13 +320,13 @@ export function getPromoGatewayUrl(
 
   if (!targetUrl) {
     if (platform === 'gmarket') {
-      targetUrl = `https://browse.gmarket.co.kr/search?keyword=${encodeURIComponent(keyword)}`;
+      targetUrl = `https://www.gmarket.co.kr/n/search?keyword=${encodeURIComponent(keyword)}`;
     } else if (platform === 'ssg') {
       targetUrl = `https://www.ssg.com/search.ssg?target=all&query=${encodeURIComponent(keyword)}`;
     } else if (platform === 'aliexpress') {
       targetUrl = `https://ko.aliexpress.com/wholesale?SearchText=${encodeURIComponent(keyword)}`;
     } else if (platform === '11st') {
-      targetUrl = `https://search.11st.co.kr/Search.tmall?kwd=${encodeURIComponent(keyword)}`;
+      targetUrl = `https://search.11st.co.kr/pc/total-search?kwd=${encodeURIComponent(keyword)}`;
     }
   }
 
@@ -382,7 +382,7 @@ export function getLotteonSearchUrl(keyword: string): string {
  * G마켓 (gmarket) 공식 제휴 실시간 검색 URL
  */
 export function getGmarketSearchUrl(keyword: string): string {
-  const targetUrl = `https://browse.gmarket.co.kr/search?keyword=${encodeURIComponent(keyword)}`;
+  const targetUrl = `https://www.gmarket.co.kr/n/search?keyword=${encodeURIComponent(keyword)}`;
   if (LINKPRICE_AFFILIATE_ID) {
     return `https://click.linkprice.com/click.php?m=gmarket&a=${LINKPRICE_AFFILIATE_ID}&l=9999&l_cd1=3&l_cd2=0&tu=${encodeURIComponent(targetUrl)}`;
   }
@@ -391,11 +391,11 @@ export function getGmarketSearchUrl(keyword: string): string {
 
 /**
  * 11번가 (11st) 공식 제휴 실시간 검색 URL
- * - 딥링크 규격(l=9999&tu=) 적용으로 메인 홈페이지 튕김 방지 및 정확한 검색결과 직행
+ * - 최신 통합검색 엔드포인트(pc/total-search) + 딥링크 규격(l=9999&tu=) 적용
  */
 export function get11stSearchUrl(keyword: string): string {
-  const cleanKeyword = keyword.trim() || '조립컴퓨터';
-  const targetUrl = `https://search.11st.co.kr/Search.tmall?kwd=${encodeURIComponent(cleanKeyword)}`;
+  const cleanKeyword = keyword.trim() || '조립컴퓨터 게이밍';
+  const targetUrl = `https://search.11st.co.kr/pc/total-search?kwd=${encodeURIComponent(cleanKeyword)}`;
   if (LINKPRICE_AFFILIATE_ID) {
     return `https://click.linkprice.com/click.php?m=11st&a=${LINKPRICE_AFFILIATE_ID}&l=9999&l_cd1=3&l_cd2=0&tu=${encodeURIComponent(targetUrl)}`;
   }
