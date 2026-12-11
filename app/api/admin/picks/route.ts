@@ -10,6 +10,83 @@ const GITHUB_REPO = process.env.GITHUB_REPO || 'asafire777-git/pccraft';
 const GITHUB_BRANCH = process.env.GITHUB_BRANCH || 'main';
 const GITHUB_FILE_PATH = 'data/picks/custom-picks.json';
 
+/**
+ * 쇼핑몰별 저해상도 썸네일(200~300px)을 원본 고화질 이미지(600~1000px+)로 자동 승격
+ * - 딜팡/고도몰: _main_xxx.webp -> _detail_xxx.webp / _detail_xxx.jpg
+ * - 알리익스프레스: _220x220.jpg / _.webp 리사이즈 접미사 제거
+ * - 쿠팡: /thumbnails/remote/230x230ex/ -> /thumbnails/remote/800x800ex/
+ * - 네이버 스마트스토어: ?type=f295_295 등 저해상도 쿼리 제거
+ * - 11번가: /resize/200x200/ -> /resize/800x800/
+ */
+async function probeImageBytes(url: string): Promise<number> {
+  try {
+    const res = await fetch(url, {
+      method: 'HEAD',
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      redirect: 'follow',
+      cache: 'no-store',
+    });
+    if (!res.ok) return 0;
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.startsWith('image/')) return 0;
+    const cl = Number(res.headers.get('content-length') || 0);
+    return cl > 0 ? cl : 1;
+  } catch {
+    return 0;
+  }
+}
+
+async function resolveHighResThumbnail(rawUrl?: string): Promise<string | undefined> {
+  if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return rawUrl;
+
+  const candidates: string[] = [];
+
+  // 1) 고도몰/딜팡 계열 (_main_ -> _detail_)
+  if (/_main_(\d+)\.(webp|jpg|jpeg|png)$/i.test(rawUrl)) {
+    candidates.push(rawUrl.replace(/_main_(\d+)\.(webp|jpg|jpeg|png)$/i, '_detail_$1.$2'));
+    candidates.push(rawUrl.replace(/_main_(\d+)\.(webp|jpg|jpeg|png)$/i, '_detail_$1.jpg'));
+  }
+
+  // 2) 알리익스프레스 저해상도 접미사 제거
+  if (/(?:alicdn\.com|aliexpress-media\.com)/i.test(rawUrl)) {
+    const cleaned = rawUrl
+      .replace(/_\d+x\d+[^/]*$/i, '')
+      .replace(/(\.(?:jpg|jpeg|png|webp))_.*$/i, '$1');
+    if (cleaned !== rawUrl) candidates.push(cleaned);
+  }
+
+  // 3) 쿠팡 썸네일 800x800ex 승격
+  if (/coupangcdn\.com\/thumbnails\/remote\/\d+x\d+/i.test(rawUrl)) {
+    candidates.push(rawUrl.replace(/\/remote\/\d+x\d+(?:ex)?\//i, '/remote/800x800ex/'));
+  }
+
+  // 4) 네이버 스마트스토어 ?type= 저해상도 쿼리 제거
+  if (/pstatic\.net/i.test(rawUrl) && /[?&]type=/i.test(rawUrl)) {
+    candidates.push(rawUrl.replace(/[?&]type=[^&]+/i, '').replace(/\?$/, ''));
+  }
+
+  // 5) 11번가 resize 800x800 승격
+  if (/011st\.com\/11dims\/resize\/\d+x\d+/i.test(rawUrl)) {
+    candidates.push(rawUrl.replace(/\/resize\/\d+x\d+/i, '/resize/800x800'));
+  }
+
+  if (candidates.length === 0) return rawUrl;
+
+  const baseSize = await probeImageBytes(rawUrl);
+  let bestUrl = rawUrl;
+  let bestSize = baseSize;
+
+  for (const candidate of candidates) {
+    const size = await probeImageBytes(candidate);
+    if (size > bestSize) {
+      bestUrl = candidate;
+      bestSize = size;
+    }
+  }
+
+  return bestUrl;
+}
+
 function readCustomPicks(): PickItem[] {
   try {
     if (fs.existsSync(customPicksFilePath)) {
@@ -147,6 +224,20 @@ export async function POST(req: Request) {
 
     if (!body.slug || !body.title || !body.affiliateUrl) {
       return NextResponse.json({ error: 'slug, title, affiliateUrl은 필수 입력 항목입니다.' }, { status: 400 });
+    }
+
+    // 저해상도 쇼핑몰 썸네일을 고화질 원본 URL로 자동 승격
+    if (body.thumbnailImage) {
+      const upgraded = await resolveHighResThumbnail(body.thumbnailImage);
+      if (upgraded && upgraded !== body.thumbnailImage) {
+        const oldUrl = body.thumbnailImage;
+        body.thumbnailImage = upgraded;
+        if (Array.isArray(body.galleryImages)) {
+          body.galleryImages = body.galleryImages.map((img) =>
+            img.url === oldUrl ? { ...img, url: upgraded } : img
+          );
+        }
+      }
     }
 
     const ghData = process.env.VERCEL && process.env.GITHUB_TOKEN ? await readCustomPicksFromGitHub() : null;
