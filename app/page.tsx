@@ -244,13 +244,13 @@ export default function HomePage() {
         <CompatibilityBadge report={compatibilityReport} />
 
         {/* 플랫폼 최저가 빅매치 퀵 앵커 배너 */}
-        <div className="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-emerald-500/10 border border-slate-200 dark:border-slate-800 text-xs">
+        <div className="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-indigo-500/10 border border-slate-200 dark:border-slate-800 text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-800 dark:text-slate-200">
-              ⚔️ [플랫폼 혜택 빅매치] 쿠팡 로켓배송 vs 네이버 쇼핑
+              ⚔️ [플랫폼 혜택 빅매치] 쿠팡 로켓 vs G마켓·11번가 vs 하이마트·롯데ON
             </span>
             <span className="hidden sm:inline text-slate-500 dark:text-slate-400">
-              • 당일/익일 빠른 배송 vs 네이버페이 5% 적립 체감가 비교
+              • 로켓 무료배송 vs 총판 즉시할인 vs 카드 7% 청구할인 체감가 비교
             </span>
           </div>
           <button
@@ -274,7 +274,7 @@ export default function HomePage() {
           />
         </div>
 
-        {/* 4. 실시간 플랫폼 최저가 배틀: 쿠팡 로켓배송 VS 네이버 쇼핑 */}
+        {/* 4. 실시간 플랫폼 최저가 배틀: 쿠팡 로켓 VS G마켓·11번가 VS 하이마트·롯데ON */}
         <div id="price-battle-section">
           <PriceBattle
             currentPreset={currentPreset}

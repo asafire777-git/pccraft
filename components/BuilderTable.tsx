@@ -196,7 +196,7 @@ export default function BuilderTable({
               onClick={() => {
                 document.getElementById('price-battle-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              title="쿠팡 vs 네이버 실시간 최저가 빅매치 비교"
+              title="쿠팡 vs G마켓·11번가 vs 하이마트·롯데ON 실시간 혜택 빅매치 비교"
               className="px-3 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-slate-800 dark:text-white hover:bg-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-slate-700 shadow-sm whitespace-nowrap shrink-0"
             >
               <span className="text-amber-400">⚔️</span>
