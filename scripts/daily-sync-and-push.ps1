@@ -1,8 +1,8 @@
 ﻿# PC-Craft 일일 1회 자동 시세 동기화 & 배포 스크립트 (Windows 작업 스케줄러 전용)
-# - 오늘 날짜(KST)로 이미 동기화가 완료되었으면 0.1초 만에 자동 종료 (하루 최대 1회만 실행)
-# - PC 부팅(로그인) 시 조용히 백그라운드에서 40초간 실행되어 GitHub -> Vercel Production까지 자동 반영
+# - 매일 오전 9:00 기준 (PC가 꺼져 있었으면 켠 직후 자동 실행, 오늘 이미 갱신했으면 즉시 종료)
+# - Windows PowerShell 5.1에서 git stderr 진행 메시지가 예외로 오인되지 않도록 cmd.exe 경유 + $LASTEXITCODE 검증 적용
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $RepoPath = "c:\AIproject\Sample\pc-craft"
 $LogDir = Join-Path $RepoPath ".sync-logs"
 $LogFile = Join-Path $LogDir "daily-sync.log"
@@ -14,6 +14,14 @@ if (-not (Test-Path $LogDir)) {
 function Write-Log($msg) {
   $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
   Add-Content -Path $LogFile -Value "[$ts] $msg" -Encoding UTF8
+}
+
+function Invoke-Native($command) {
+  $output = cmd.exe /c "$command 2>&1"
+  return @{
+    ExitCode = $LASTEXITCODE
+    Output   = ($output -join " | ")
+  }
 }
 
 Set-Location $RepoPath
@@ -49,34 +57,49 @@ if (-not $netReady) {
 
 Write-Log "START: 일일 1회 시세·제품명 동기화 시작 ($today)"
 
-try {
-  # 로컬에 작업 중인 미커밋 파일이 있으면 충돌 방지를 위해 건너뜀
-  $dirty = git status --porcelain | Where-Object { $_ -notmatch "data/live-prices\.json$" }
-  if ($dirty) {
-    Write-Log "SKIP: 작업 중인 로컬 변경 파일이 감지되어 안전을 위해 자동 푸시를 건너뜁니다."
-    exit 0
-  }
+# 로컬에 작업 중인 미커밋 파일이 있으면 충돌 방지를 위해 건너뜀
+$dirty = git status --porcelain | Where-Object { $_ -notmatch "data/live-prices\.json$" }
+if ($dirty) {
+  Write-Log "SKIP: 작업 중인 로컬 변경 파일이 감지되어 안전을 위해 자동 푸시를 건너뜁니다."
+  exit 0
+}
 
-  git pull --rebase origin main 2>&1 | Out-Null
-  node scripts/sync-prices.mjs 2>&1 | Out-Null
-  if ($LASTEXITCODE -ne 0) {
-    Write-Log "ERROR: sync-prices.mjs 종료 코드 $LASTEXITCODE"
-    exit $LASTEXITCODE
-  }
-
-  $changed = git status --porcelain data/live-prices.json
-  if (-not $changed) {
-    Write-Log "DONE: 변경 사항 없음"
-    exit 0
-  }
-
-  $nowKst = (Get-Date).ToString("yyyy-MM-dd HH:mm")
-  git add data/live-prices.json
-  git commit -m "chore: [일일 자동화] 국내 최저가·제품명 1:1 갱신 (KST $nowKst)" 2>&1 | Out-Null
-  git push origin main 2>&1 | Out-Null
-
-  Write-Log "SUCCESS: $nowKst 동기화 및 Vercel 자동 배포 트리거 완료!"
-} catch {
-  Write-Log "ERROR: $($_.Exception.Message)"
+$pullRes = Invoke-Native "git pull --rebase origin main"
+if ($pullRes.ExitCode -ne 0) {
+  Write-Log "ERROR: git pull 실패 (code=$($pullRes.ExitCode)): $($pullRes.Output)"
   exit 1
 }
+
+$syncRes = Invoke-Native "node scripts/sync-prices.mjs"
+if ($syncRes.ExitCode -ne 0) {
+  Write-Log "ERROR: sync-prices.mjs 실패 (code=$($syncRes.ExitCode))"
+  exit $syncRes.ExitCode
+}
+
+$changed = git status --porcelain data/live-prices.json
+if (-not $changed) {
+  Write-Log "DONE: 변경 사항 없음"
+  exit 0
+}
+
+$nowKst = (Get-Date).ToString("yyyy-MM-dd HH:mm")
+$addRes = Invoke-Native "git add data/live-prices.json"
+if ($addRes.ExitCode -ne 0) {
+  Write-Log "ERROR: git add 실패 (code=$($addRes.ExitCode))"
+  exit 1
+}
+
+$commitRes = Invoke-Native "git commit -m `"chore: [일일 자동화] 국내 최저가·제품명 1:1 갱신 (KST $nowKst)`""
+if ($commitRes.ExitCode -ne 0) {
+  Write-Log "ERROR: git commit 실패 (code=$($commitRes.ExitCode)): $($commitRes.Output)"
+  exit 1
+}
+
+$pushRes = Invoke-Native "git push origin main"
+if ($pushRes.ExitCode -ne 0) {
+  Write-Log "ERROR: git push 실패 (code=$($pushRes.ExitCode)): $($pushRes.Output)"
+  exit 1
+}
+
+Write-Log "SUCCESS: $nowKst 동기화 및 Vercel 자동 배포 트리거 완료!"
+exit 0
