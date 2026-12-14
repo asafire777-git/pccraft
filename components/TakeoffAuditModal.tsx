@@ -420,7 +420,7 @@ export default function TakeoffAuditModal({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 text-[11px] text-slate-500 leading-relaxed">
-                  💡 <strong>팁:</strong> 위 버튼을 누르면 견적 텍스트가 클립보드에 자동으로 복사된 상태로 해당 커뮤니티 글쓰기 화면으로 이동합니다. 글 내용에 <strong>Ctrl + V</strong>(붙여넣기)만 누르시면 완벽한 질문 글이 완성됩니다!
+                  💡 <strong>팁:</strong> 위 버튼을 누르면 견적 텍스트가 클립보드에 자동으로 복사된 상태로 해당 커뮤니티 견적 게시판으로 이동합니다. 글쓰기 버튼을 누른 뒤 본문에 <strong>Ctrl + V</strong>(붙여넣기)만 누르시면 완벽한 질문 글이 완성됩니다!
                 </div>
               </div>
             </>

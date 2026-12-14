@@ -26,8 +26,7 @@ export function generateCommunityText({
   totalPrice,
   includeWindows = false,
 }: ExportQuoteOptions): string {
-  const WINDOWS_PRICE = 179000;
-  const effectiveTotal = totalPrice + (includeWindows ? WINDOWS_PRICE : 0);
+  const WINDOWS_PRICE = 189000;
   const shareUrl = encodeQuoteToShareUrl(selectedComponents, currentPreset?.id);
 
   const presetTitle = currentPreset?.title || '나만의 커스텀 조립 PC';
@@ -37,14 +36,15 @@ export function generateCommunityText({
     day: '2-digit',
   });
 
-  let text = `[PC-Craft 실시간 검증 견적서 | ${today}]\n`;
+  let text = `[PC-Craft 1군 정석 검증 견적서 | ${today}]\n`;
   text += `■ 용도/견적명: ${presetTitle}\n`;
   text += `--------------------------------------------------\n`;
 
   CATEGORY_ORDER.forEach(({ key, label }) => {
     const item = selectedComponents[key];
     if (item) {
-      text += `• ${label.padEnd(8)}: ${item.name} (${item.price.toLocaleString()}원)\n`;
+      const priceLabel = item.isIntegratedGpu ? '0원 (내장GPU)' : `${item.price.toLocaleString()}원`;
+      text += `• ${label.padEnd(8)}: ${item.name} (${priceLabel})\n`;
     }
   });
 
@@ -53,7 +53,7 @@ export function generateCommunityText({
   }
 
   text += `--------------------------------------------------\n`;
-  text += `★ 부품 실시간 최저가 합계: ${effectiveTotal.toLocaleString()}원\n\n`;
+  text += `★ 부품 실시간 최저가 합계: ${totalPrice.toLocaleString()}원\n\n`;
   text += `❓ 질문 내용:\n`;
   text += `현재 위 견적으로 맞추려고 하는데 부품 호환성이나 밸런스(이륙 가능 여부) 괜찮은지 고수님들의 조언 부탁드립니다!\n\n`;
   text += `👉 견적 상세 및 실시간 부품 호환성 검증 링크:\n${shareUrl}\n`;
@@ -64,8 +64,8 @@ export function generateCommunityText({
 
 export const COMMUNITY_DESTINATIONS = [
   {
-    name: '퀘이사존 (PC 견적 게시판)',
-    url: 'https://quasarzone.com/bbs/qb_pc_builder',
+    name: '퀘이사존 (PC조립/견적 게시판)',
+    url: 'https://quasarzone.com/bbs/qf_hwjoin',
     badge: '하드웨어 1위 커뮤니티',
     color: 'orange',
   },
@@ -76,14 +76,14 @@ export const COMMUNITY_DESTINATIONS = [
     color: 'blue',
   },
   {
-    name: '쿨엔조이 (PC 견적 상담실)',
-    url: 'https://coolenjoy.net/bbs/estimate',
+    name: '쿨엔조이 (조립/견적 게시판)',
+    url: 'https://coolenjoy.net/bbs/30',
     badge: '오버클럭/하이엔드 전문',
     color: 'sky',
   },
   {
-    name: '에펨코리아 (컴퓨터/IT 게시판)',
-    url: 'https://www.fmkorea.com/com',
+    name: '에펨코리아 (디지털 · 컴퓨터/IT)',
+    url: 'https://www.fmkorea.com/digital',
     badge: '2030 게이머 종합',
     color: 'indigo',
   },
