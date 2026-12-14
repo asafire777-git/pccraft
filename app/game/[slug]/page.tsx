@@ -83,7 +83,10 @@ export default async function GameLandingPage({ params }: GamePageProps) {
     notFound();
   }
 
-  const preset = GAME_PRESETS.find((p) => p.id === game.presetId) || GAME_PRESETS[1];
+  const preset =
+    GAME_PRESETS.find((p) => p.id === game.presetId) ||
+    GAME_PRESETS.find((p) => p.id === 'mainstream-gaming') ||
+    GAME_PRESETS[0];
 
   // 프리셋 부품 목록 및 실시간 합계 금액 계산
   const componentsList = Object.entries(preset.defaultComponentIds).map(([category, id]) => {

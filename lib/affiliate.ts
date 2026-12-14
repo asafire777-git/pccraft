@@ -25,143 +25,124 @@ export const CUSTOM_AFFILIATE_LINKS: Record<string, string> = {
 // 각 부품별 최적화된 실시간 최저가 검색 키워드 (브랜드 + 정확한 모델명 100% 매칭)
 export const COMPONENT_SEARCH_KEYWORDS: Record<string, string> = {
   // 1. CPU
+  'cpu-intel-14100': '인텔 i3 14100 정품',
+  'cpu-amd-8500g': '라이젠5 8500G 멀티팩',
+  'cpu-amd-8600g': '라이젠5 8600G 멀티팩',
   'cpu-amd-5600': '라이젠5 5600 멀티팩',
-  'cpu-amd-5600g': '라이젠5 5600G 멀티팩',
   'cpu-amd-7500f': '라이젠5 7500F 멀티팩',
   'cpu-amd-7600': '라이젠5 7600 멀티팩',
   'cpu-amd-7700': '라이젠7 7700 멀티팩',
-  'cpu-amd-7800x3d': '라이젠7 7800X3D 정품',
-  'cpu-amd-9600x': '라이젠5 9600X 정품',
-  'cpu-amd-9700x': '라이젠7 9700X 정품',
-  'cpu-amd-9800x3d': '라이젠7 9800X3D',
-  'cpu-amd-9900x': '라이젠9 9900X 정품',
-  'cpu-amd-9950x': '라이젠9 9950X 정품',
-  'cpu-intel-12100f': '인텔 i3 12100F 정품',
+  'cpu-amd-7800x3d': '라이젠7 7800X3D 멀티팩',
+  'cpu-amd-9600x': '라이젠5 9600X 멀티팩',
+  'cpu-amd-9700x': '라이젠7 9700X 멀티팩',
+  'cpu-amd-9800x3d': '라이젠7 9800X3D 멀티팩',
+  'cpu-amd-9900x': '라이젠9 9900X 멀티팩',
   'cpu-intel-12400f': '인텔 i5 12400F 정품',
-  'cpu-intel-13400f': '인텔 i5 13400F 정품',
   'cpu-intel-14400f': '인텔 i5 14400F 정품',
   'cpu-intel-14600kf': '인텔 i5 14600KF 정품',
-  'cpu-intel-14700k': '인텔 i7 14700K 정품',
-  'cpu-intel-245k': '인텔 코어 Ultra 5 245K',
-  'cpu-intel-265k': '인텔 코어 Ultra 7 265K',
+  'cpu-intel-265k': '인텔 코어 울트라7 265K',
 
   // 2. 쿨러
-  'cooler-basic-air': 'Assassin X 120 Refined SE',
-  'cooler-deepcool-ag400': '딥쿨 AG400 쿨러',
-  'cooler-zalman-cnps9x': '잘만 CNPS9X Performa',
-  'cooler-dual-air': 'Peerless Assassin 120 SE',
+  'cooler-basic-air': 'Assassin X 120 Refined SE ARGB',
+  'cooler-deepcool-ag400': 'DEEPCOOL AG400 G2 블랙',
+  'cooler-zalman-cnps9x': '잘만 CNPS9X PERFORMA PLUS',
+  'cooler-dual-air': 'Peerless Assassin 120 SE 서린',
   'cooler-thermalright-ps120se': 'Phantom Spirit 120 SE',
-  'cooler-pentawave-z06d': '펜타웨이브 Z06D',
-  'cooler-deepcool-ak620': '딥쿨 AK620 쿨러',
-  'cooler-liquid-360': '다크플래쉬 DX-360 수랭쿨러',
-  'cooler-3rsys-ranni-xy360': '3RSYS 라니 XY 360',
-  'cooler-valkyrie-gl360': '발키리 GL360 수랭쿨러',
-  'cooler-nzxt-kraken360': 'NZXT 크라켄 360 RGB',
+  'cooler-pentawave-z06d': 'PentaWave Z06D 화이트',
+  'cooler-deepcool-ak620': 'DEEPCOOL AK620 DIGITAL SE 블랙',
+  'cooler-valkyrie-gl360-black': '발키리 GL360 ARGB 블랙',
+  'cooler-3rsys-ranni-xy360-black': '3RSYS 라니 XY 360 ARGB V2 블랙',
+  'cooler-nzxt-kraken360': 'NZXT KRAKEN 360 RGB 화이트',
 
   // 3. 메인보드
   'mb-a520m': 'ASUS PRIME A520M-A II',
-  'mb-b550m-mortar': 'MSI B550M 박격포',
-  'mb-b650m-k': 'ASRock B650M-HDV',
+  'mb-b550m-aorus': 'GIGABYTE B550M AORUS ELITE',
   'mb-b650m-k-giga': 'GIGABYTE B650M K',
-  'mb-b650m-riptide': 'ASRock B650M PG Riptide',
-  'mb-b650m-mortar-amd': 'MSI B650M 박격포 WIFI',
-  'mb-b650m-tuf': 'ASUS TUF Gaming B650M-PLUS',
+  'mb-b650m-msi-pro': 'MSI PRO B650M-A WIFI',
+  'mb-b650m-aorus': 'GIGABYTE B650M AORUS ELITE',
+  'mb-b650m-mortar-amd': 'MSI MAG B650M 박격포 WIFI',
+  'mb-b850m-aorus-ice': 'GIGABYTE B850M AORUS ELITE WIFI6E ICE',
   'mb-b650m-aorus-ice': 'B650M AORUS ELITE AX ICE',
-  'mb-x670e-pro-rs': 'ASRock X670E Pro RS',
+  'mb-b650m-tuf': 'ASUS TUF Gaming B650M-PLUS WIFI',
+  'mb-b850m-tuf': 'ASUS TUF Gaming B850M-PLUS WIFI7',
+  'mb-b850m-mortar': 'MSI MAG B850M 박격포 WIFI7',
+  'mb-x870-tuf': 'ASUS TUF Gaming X870-PLUS WIFI',
   'mb-h610m-intel': 'ASUS PRIME H610M-K D4',
-  'mb-h610m-msi': 'MSI PRO H610M-E DDR4',
   'mb-b760m-intel': 'ASRock B760M Pro RS D5',
-  'mb-b760m-mortar': 'MSI B760M 박격포 맥스 WIFI',
-  'mb-z890-intel': 'ASUS PRIME Z890-P',
+  'mb-b760m-mortar': 'MSI MAG B760M 박격포 II',
+  'mb-z890-intel': 'ASUS PRIME Z890-P WIFI',
 
   // 4. RAM
   'ram-ddr4-16gb': '삼성전자 DDR4 3200 8GB',
   'ram-ddr4-32gb': '삼성전자 DDR4 3200 16GB',
-  'ram-ddr5-16gb': '삼성전자 DDR5 5600 8GB',
-  'ram-ddr5-32gb': '삼성전자 DDR5 5600 16GB',
-  'ram-ddr5-klevv-16gb': '에센코어 KLEVV DDR5 5600 8GB',
-  'ram-ddr5-klevv-32gb': '에센코어 KLEVV DDR5 5600 16GB',
-  'ram-ddr5-teamgroup-32gb': 'TeamGroup DDR5 5600 16GB',
-  'ram-ddr5-hynix-32gb': 'SK하이닉스 DDR5 5600 16GB',
-  'ram-ddr5-tcreate-6000': 'TeamGroup DDR5 6000 CL30 EXPERT',
-  'ram-ddr5-gskill-32gb': 'G.SKILL DDR5 6000 CL30 RIPJAWS',
-  'ram-ddr5-64gb': '삼성전자 DDR5 5600 32GB',
+  'ram-ddr5-klevv-16gb': 'ESSENCORE KLEVV DDR5 5600 8GB',
+  'ram-ddr5-hynix-32gb': 'ESSENCORE KLEVV DDR5 5600 16GB',
+  'ram-ddr5-klevv-32gb': 'ESSENCORE KLEVV DDR5 5600 16GB 파인인포',
+  'ram-ddr5-teamgroup-32gb': 'TeamGroup DDR5 5600 Elite 서린 16GB',
+  'ram-ddr5-tcreate-6000': 'TeamGroup T-CREATE DDR5 6000 CL30 32GB',
+  'ram-ddr5-klevv-64gb': 'ESSENCORE KLEVV DDR5 5600 32GB',
 
-  // 5. 그래픽카드 (RTX 40 및 2026 차세대 RTX 50시리즈 전 라인업)
-  'gpu-gtx-1650': 'GTX 1650 4GB',
-  'gpu-rtx-3050-6gb': 'RTX 3050 6GB',
-  'gpu-rx-6600': '라데온 RX 6600',
-  'gpu-rx-7600': '라데온 RX 7600',
-  'gpu-rx-7600xt': '라데온 RX 7600 XT',
-  'gpu-rtx-4060': '지포스 RTX 4060',
-  'gpu-rtx-4060-zotac': 'ZOTAC RTX 4060',
-  'gpu-rtx-4060ti-8gb': 'RTX 4060 Ti STORM X',
-  'gpu-rtx-4060ti-16gb': 'RTX 4060 Ti 16GB EAGLE',
-  'gpu-rtx-4070-dual': 'ASUS DUAL RTX 4070',
-  'gpu-rtx-4070super': '이엠텍 RTX 4070 SUPER',
-  'gpu-rtx-4070tisuper': 'ZOTAC RTX 4070 Ti SUPER Trinity',
-  'gpu-rx-7800xt': '라데온 RX 7800 XT',
-  'gpu-rx-7900gre': '라데온 RX 7900 GRE',
-  'gpu-rtx-4080super': 'GIGABYTE RTX 4080 SUPER WINDFORCE',
-  'gpu-rtx-4090': 'MSI RTX 4090 슈프림',
-  'gpu-rtx-5060-emtek': '이엠텍 지포스 RTX 5060',
-  'gpu-rtx-5060-zotac': 'ZOTAC 지포스 RTX 5060',
-  'gpu-rtx-5060-gigabyte': '기가바이트 지포스 RTX 5060',
-  'gpu-rtx-5060-galax': '갤럭시 지포스 RTX 5060',
-  'gpu-rtx-5060ti-8gb': '이엠텍 RTX 5060 Ti',
-  'gpu-rtx-5060ti-16gb': 'RTX 5060 Ti 16GB EAGLE',
-  'gpu-rtx-5070-emtek': '이엠텍 지포스 RTX 5070',
-  'gpu-rtx-5070ti': 'ZOTAC 지포스 RTX 5070 Ti',
-  'gpu-rtx-5080': 'GIGABYTE 지포스 RTX 5080',
-  'gpu-rtx-5090': 'MSI 지포스 RTX 5090 슈프림',
+  // 5. 그래픽카드 (1군 정석 라인업)
+  'gpu-igpu-integrated': '조립컴퓨터 그래픽카드',
+  'gpu-rx-7600': 'SAPPHIRE 라데온 RX 7600 PULSE',
+  'gpu-rtx-5060-galax': '갤럭시 RTX 5060 EX BLACK OC',
+  'gpu-rtx-5060-emtek': '이엠텍 RTX 5060 MIRACLE WHITE',
+  'gpu-rtx-5060-gigabyte': 'GIGABYTE RTX 5060 GAMING OC',
+  'gpu-rtx-5060ti-8gb': 'GIGABYTE RTX 5060 Ti GAMING OC 8GB',
+  'gpu-rtx-5060ti-emtek': '이엠텍 RTX 5060 Ti MIRACLE WHITE',
+  'gpu-rx-9060xt': 'SAPPHIRE 라데온 RX 9060 XT PULSE 16GB',
+  'gpu-rtx-5060ti-16gb': 'GIGABYTE RTX 5060 Ti GAMING OC 16GB',
+  'gpu-rtx-5070-msi': 'MSI RTX 5070 게이밍 트리오 OC',
+  'gpu-rtx-5070-gigabyte': 'GIGABYTE RTX 5070 GAMING OC',
+  'gpu-rtx-5070-aero': 'GIGABYTE RTX 5070 AERO OC',
+  'gpu-rtx-5070ti': 'GIGABYTE RTX 5070 Ti GAMING OC',
+  'gpu-rtx-5070ti-tuf': 'ASUS TUF Gaming RTX 5070 Ti OC',
+  'gpu-rtx-5070ti-msi': 'MSI RTX 5070 Ti 게이밍 트리오 OC',
+  'gpu-rtx-5080': 'GIGABYTE RTX 5080 GAMING OC',
+  'gpu-rtx-5090': 'MSI RTX 5090 슈프림',
 
   // 6. SSD
-  'ssd-500gb-nvme': 'SK하이닉스 Gold P31 500GB',
-  'ssd-crucial-p3plus-500gb': '마이크론 Crucial P3 Plus 500GB',
-  'ssd-wd-sn580-1tb': 'WD Blue SN580 1TB',
-  'ssd-1tb-nvme': 'SK하이닉스 Gold P31 1TB',
-  'ssd-samsung-980pro-1tb': '삼성전자 980 PRO 1TB',
+  'ssd-crucial-p310-500gb': '마이크론 Crucial P310 500GB',
+  'ssd-wd-sn5000-1tb': 'WD Blue SN5000 1TB',
+  'ssd-wd-sn7100-1tb': 'WD BLACK SN7100 1TB',
   'ssd-samsung-990evo-plus-1tb': '삼성전자 990 EVO Plus 1TB',
-  'ssd-hynix-p41-1tb': 'SK하이닉스 Platinum P41 1TB',
-  'ssd-samsung-990pro-1tb': '삼성전자 990 PRO 1TB',
   'ssd-wd-black-sn850x-1tb': 'WD BLACK SN850X 1TB',
   'ssd-crucial-t500-1tb': '마이크론 Crucial T500 1TB',
+  'ssd-samsung-990pro-1tb': '삼성전자 990 PRO 1TB',
+  'ssd-hynix-p41-1tb': 'SK하이닉스 Platinum P41 1TB',
   'ssd-hynix-p41-2tb': 'SK하이닉스 Platinum P41 2TB',
+  'ssd-wd-black-sn850x-2tb': 'WD BLACK SN850X 2TB',
   'ssd-samsung-990pro-2tb': '삼성전자 990 PRO 2TB',
 
   // 7. 파워
-  'power-500w-std': '마이크로닉스 Classic II 500W',
-  'power-micronics-600w': '마이크로닉스 Classic II 600W',
-  'power-coolermaster-600w': '쿨러마스터 MWE 600 BRONZE',
-  'power-700w-bronze': '마이크로닉스 Classic II 700W',
-  'power-micronics-800w': '마이크로닉스 Classic II 800W',
-  'power-seasonic-a12-700w': '시소닉 A12 700W',
-  'power-micronics-750w-gold': '마이크로닉스 Classic II 750W 골드 ATX3.1',
-  'power-superflower-850w-gold': 'SuperFlower SF-850F14XG 골드',
-  'power-850w-gold': '시소닉 FOCUS GX-850 골드',
-  'power-fsp-vita-850': 'FSP VITA GM 850W 골드',
-  'power-fsp-1000w-gold': 'FSP HYDRO G PRO 1000W',
+  'power-500w-std': '마이크로닉스 Classic II 500W ATX3.1',
+  'power-micronics-600w': '마이크로닉스 Classic II 600W ATX3.1',
+  'power-micronics-750w-gold': '마이크로닉스 Classic II EV 750W 골드 ATX3.1',
+  'power-micronics-800w': '마이크로닉스 Classic II 800W ATX3.1',
+  'power-superflower-850w-gold': 'SuperFlower SF-850F14XG LEADEX VII',
+  'power-850w-gold': '시소닉 NEW FOCUS V4 GX-850 ATX3.1',
+  'power-fsp-1000w-gold': 'FSP HYDRO G PRO 1000W ATX3.1',
 
   // 8. 케이스
-  'case-darkflash-dk200': '다크플래쉬 DK200 블랙',
-  'case-darkflash-dk200-white': '다크플래쉬 DK200 화이트',
-  'case-abko-g30': '앱코 G30 트루파워',
-  'case-micronics-m60': '마이크로닉스 Master M60',
-  'case-darkflash-dlx21': 'darkFlash DLX21 블랙',
+  'case-3rsys-r200': '3RSYS R200 블랙',
+  'case-darkflash-drx70': 'darkFlash DRX70 MESH 블랙',
   'case-aquarium-panoramic': '다크플래쉬 DS900 블랙',
   'case-ds900-white': '다크플래쉬 DS900 화이트',
+  'case-zalman-p30-black': '잘만 P30 블랙',
   'case-zalman-p30-white': '잘만 P30 화이트',
-  'case-3rsys-s401': '3RSYS S401 Quiet',
-  'case-antec-c8': 'Antec C8 케이스',
-  'case-lianli-o11d-evo': '리안리 O11D EVO RGB'
+  'case-darkflash-dlx21': 'darkFlash DLX21 MESH 블랙',
+  'case-antec-c8': 'Antec C8 MESH 화이트',
+  'case-antec-flux': 'Antec FLUX MESH 블랙',
+  'case-lianli-o11d-evo': '리안리 PC-O11D EVO RGB 화이트'
 };
 
 // 완본체 게이밍 PC 실시간 검색 키워드 매핑 (오픈마켓/쿠팡 실제 매물 100% 매칭)
 export const PREBUILT_SEARCH_KEYWORDS: Record<string, string> = {
-  'casual-esports': '라이젠 5600 3050 조립PC',
-  'mainstream-gaming': '7500F 5060 조립PC',
-  'high-end-aaa': '7800X3D 4070 SUPER 조립PC',
-  'creator-flagship': '14700K 4080 SUPER 조립PC'
+  'office-home': '사무용 조립PC 16GB 512GB',
+  'casual-esports': '라이젠 5600 RX 7600 조립PC',
+  'mainstream-gaming': '라이젠 7500F RTX 5060 조립PC',
+  'high-end-aaa': '7800X3D RTX 5070 조립PC',
+  'creator-flagship': '9800X3D RTX 5070 Ti 조립PC'
 };
 
 /**
@@ -414,9 +395,11 @@ export function getCoupangSearchDirectUrl(keyword: string): string {
  * - 사용자가 다나와 버튼 클릭 시 단순 검색창이 아닌 100% 해당 상품의 최저가 상세 페이지(몰별 가격비교)로 직행
  */
 export const CUSTOM_DANAWA_PCODES: Record<string, string> = {
-  // 1. CPU
+  // 1. CPU (16종)
+  'cpu-intel-14100': '32038820',    // 인텔 코어i3-14세대 14100 (정품)
+  'cpu-amd-8500g': '60170150',      // AMD 라이젠5-5세대 8500G (피닉스) (멀티팩 정품)
+  'cpu-amd-8600g': '60170204',      // AMD 라이젠5-5세대 8600G (피닉스) (멀티팩 정품)
   'cpu-amd-5600': '16741211',       // AMD 라이젠5-4세대 5600 (버미어) (멀티팩 정품)
-  'cpu-amd-5600g': '14927675',      // AMD 라이젠5-4세대 5600G (세잔) (멀티팩 정품)
   'cpu-amd-7500f': '21694499',      // AMD 라이젠5-5세대 7500F (라파엘) (멀티팩 정품)
   'cpu-amd-7600': '18718496',       // AMD 라이젠5-5세대 7600 (라파엘) (멀티팩 정품)
   'cpu-amd-7700': '18718538',       // AMD 라이젠7-5세대 7700 (라파엘) (멀티팩 정품)
@@ -425,115 +408,113 @@ export const CUSTOM_DANAWA_PCODES: Record<string, string> = {
   'cpu-amd-9700x': '62794082',      // AMD 라이젠7-6세대 9700X (그래니트 릿지) (멀티팩 정품)
   'cpu-amd-9800x3d': '70531547',    // AMD 라이젠7-6세대 9800X3D (그래니트 릿지) (멀티팩 정품)
   'cpu-amd-9900x': '63140387',      // AMD 라이젠9-6세대 9900X (그래니트 릿지) (멀티팩 정품)
-  'cpu-intel-12100f': '16101179',   // 인텔 코어i3-12세대 12100F (엘더레이크) (정품)
   'cpu-intel-12400f': '16101353',   // 인텔 코어i5-12세대 12400F (엘더레이크) (정품)
-  'cpu-intel-13400f': '18640280',   // 인텔 코어i5-13세대 13400F (랩터레이크) (정품)
-  'cpu-intel-14400f': '76555634',   // 인텔 코어i5-14세대 14400F (랩터레이크 리프레시) (밸류팩 정품)
-  'cpu-intel-14600kf': '76555685',  // 인텔 코어i5-14세대 14600KF (랩터레이크 리프레시) (밸류팩 정품)
-  'cpu-intel-14700k': '28799435',   // 인텔 코어i7-14세대 14700K (랩터레이크 리프레시) (정품)
+  'cpu-intel-14400f': '76555634',   // 인텔 코어i5-14세대 14400F (밸류팩 정품)
+  'cpu-intel-14600kf': '76555685',  // 인텔 코어i5-14세대 14600KF (밸류팩 정품)
   'cpu-intel-265k': '69059687',     // 인텔 코어 울트라7 시리즈2 265K (애로우레이크) (정품)
 
-  // 2. 쿨러
-  'cooler-basic-air': '16209023',           // Thermalright Assassin X 120 Refined SE ARGB 서린
-  'cooler-deepcool-ag400': '106047347',     // DEEPCOOL AG400 G2 (블랙)
-  'cooler-zalman-cnps9x': '71066846',       // 잘만 CNPS9X PERFORMA PLUS (블랙)
-  'cooler-dual-air': '16525058',            // Thermalright Peerless Assassin 120 SE 서린
-  'cooler-thermalright-ps120se': '19240877',// Thermalright Phantom Spirit 120 SE
-  'cooler-pentawave-z06d': '20570498',      // PentaWave Z06D (화이트)
-  'cooler-deepcool-ak620': '95201030',      // DEEPCOOL AK620 DIGITAL SE (블랙)
-  'cooler-liquid-360': '12055538',          // darkFlash Twister DX-360 ARGB
-  'cooler-3rsys-ranni-xy360': '125016186',  // 3RSYS 라니 XY 360 ARGB V2 (화이트)
-  'cooler-valkyrie-gl360': '20565869',      // 발키리 GL360 ARGB (화이트)
-  'cooler-nzxt-kraken360': '90956414',      // NZXT KRAKEN PLUS 360 RGB (화이트)
+  // 2. 쿨러 (10종)
+  'cooler-basic-air': '16209023',             // Thermalright Assassin X 120 Refined SE ARGB 서린
+  'cooler-deepcool-ag400': '106047347',       // DEEPCOOL AG400 G2 (블랙)
+  'cooler-zalman-cnps9x': '71066846',         // 잘만 CNPS9X PERFORMA PLUS (블랙)
+  'cooler-dual-air': '16525058',              // Thermalright Peerless Assassin 120 SE 서린
+  'cooler-thermalright-ps120se': '19240877',  // Thermalright Phantom Spirit 120 SE
+  'cooler-pentawave-z06d': '20570498',        // PentaWave Z06D (화이트)
+  'cooler-deepcool-ak620': '95201030',        // DEEPCOOL AK620 DIGITAL SE (블랙)
+  'cooler-valkyrie-gl360-black': '20565833',  // 발키리 GL360 ARGB (블랙)
+  'cooler-3rsys-ranni-xy360-black': '125016171', // 3RSYS 라니 XY 360 ARGB V2 (블랙)
+  'cooler-nzxt-kraken360': '90956414',        // NZXT KRAKEN PLUS 360 RGB (화이트)
 
-  // 3. 메인보드
+  // 3. 메인보드 (16종)
   'mb-a520m': '16284179',              // ASUS PRIME A520M-A II 대원씨티에스
-  'mb-b650m-k': '19536692',            // ASRock B650M-HDV/M.2 에즈윈
+  'mb-b550m-aorus': '11684576',        // GIGABYTE B550M AORUS ELITE 제이씨현
   'mb-b650m-k-giga': '21727307',       // GIGABYTE B650M K 피씨디렉트
-  'mb-b650m-riptide': '62791640',      // ASRock B650M PG Riptide WiFi White 에즈윈
+  'mb-b650m-msi-pro': '17971184',      // MSI PRO B650M-A WIFI
+  'mb-b650m-aorus': '17970338',        // GIGABYTE B650M AORUS ELITE 제이씨현
   'mb-b650m-mortar-amd': '17971187',   // MSI MAG B650M 박격포 WIFI
-  'mb-b650m-tuf': '18044522',          // ASUS TUF Gaming B650M-PLUS WIFI STCOM
+  'mb-b850m-aorus-ice': '73892000',    // GIGABYTE B850M AORUS ELITE WIFI6E ICE 피씨디렉트
   'mb-b650m-aorus-ice': '29916821',    // GIGABYTE B650M AORUS ELITE AX ICE 피씨디렉트
+  'mb-b650m-tuf': '18044522',          // ASUS TUF Gaming B650M-PLUS WIFI STCOM
+  'mb-b850m-tuf': '95988710',          // ASUS TUF Gaming B850M-PLUS WIFI7 STCOM
+  'mb-b850m-mortar': '79397648',       // MSI MAG B850M 박격포 WIFI7
+  'mb-x870-tuf': '74814188',           // ASUS TUF Gaming X870-PLUS WIFI 인텍앤컴퍼니
   'mb-h610m-intel': '16083650',        // ASUS PRIME H610M-K D4 인텍앤컴퍼니
-  'mb-h610m-msi': '18109313',          // MSI PRO H610M-E DDR4
   'mb-b760m-intel': '19536062',        // ASRock B760M Pro RS D5 에즈윈
   'mb-b760m-mortar': '37226114',       // MSI MAG B760M 박격포 II
   'mb-z890-intel': '69696089',         // ASUS PRIME Z890-P WIFI-CSM 코잇
 
-  // 4. RAM
+  // 4. RAM (8종 — 삼성 DDR5 영구 제외, SK하이닉스 다이 기반 1군 표준)
   'ram-ddr4-16gb': '11541857',           // 삼성전자 DDR4-3200 (8GB) x 2
   'ram-ddr4-32gb': '11790199',           // 삼성전자 DDR4-3200 (16GB) x 2
-  'ram-ddr5-16gb': '18911780',           // 삼성전자 DDR5-5600 (16GB)
-  'ram-ddr5-32gb': '18911780',           // 삼성전자 DDR5-5600 (16GB) x 2
-  'ram-ddr5-teamgroup-32gb': '17535839', // TeamGroup DDR5-5600 CL46 Elite 서린 (16GB) x 2
   'ram-ddr5-klevv-16gb': '94638203',     // ESSENCORE KLEVV DDR5-5600 CL46 AMD 파인인포 (8GB) x 2
-  'ram-ddr5-klevv-32gb': '18965774',     // ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) x 2
   'ram-ddr5-hynix-32gb': '94638185',     // ESSENCORE KLEVV DDR5-5600 CL46 AMD 파인인포 (16GB) x 2
+  'ram-ddr5-klevv-32gb': '18965774',     // ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) x 2
+  'ram-ddr5-teamgroup-32gb': '17535839', // TeamGroup DDR5-5600 CL46 Elite 서린 (16GB) x 2
   'ram-ddr5-tcreate-6000': '20546438',   // TeamGroup T-CREATE DDR5-6000 CL30 EXPERT 패키지 서린 (32GB(16Gx2))
-  'ram-ddr5-64gb': '20644043',           // 삼성전자 DDR5-5600 (32GB) x 2
+  'ram-ddr5-klevv-64gb': '27913391',     // ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (32GB) x 2
 
-  // 5. 그래픽카드 (GPU)
-  'gpu-gtx-1650': '98920820',            // 액슬 지포스 GTX 1650 D6 4GB R3 에즈윈
-  'gpu-rtx-3050-6gb': '71010053',        // MSI 지포스 RTX 3050 벤투스 2X E OC D6 6GB
-  'gpu-rx-6600': '15427364',             // XFX 라데온 RX 6600 SWFT 210 CORE D6 8GB
-  'gpu-rx-7600': '20302601',             // XFX 라데온 RX 7600 SWFT 210 CORE D6 8GB
-  'gpu-rtx-5060': '122676813',           // MSI 지포스 RTX 5060 벤투스 2X OC V1 D7 8GB
-  'gpu-rtx-5060-gigabyte': '122676813',  // MSI 지포스 RTX 5060 벤투스 2X OC V1 D7 8GB
-  'gpu-rtx-5060-galax': '99895814',      // 갤럭시 GALAX 지포스 RTX 5060 WHITE OC V2 D7 8GB
-  'gpu-rtx-5060ti-emtek': '89732453',    // PALIT 지포스 RTX 5060 Ti DUAL D7 8GB 이엠텍
-  'gpu-rtx-5060ti-8gb': '85410707',      // ZOTAC GAMING 지포스 RTX 5060 Ti Twin Edge OC D7 8GB
-  'gpu-rtx-5060ti-16gb': '81388451',     // GIGABYTE 지포스 RTX 5060 Ti EAGLE OC ICE D7 16GB 제이씨현
-  'gpu-rtx-5070-emtek': '79402577',      // PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍
-  'gpu-rtx-5070ti': '76464143',          // ZOTAC GAMING 지포스 RTX 5070 Ti SOLID OC D7 16GB
+  // 5. 그래픽카드 (16종 외장 GPU + 1종 내장그래픽 = 총 17종, 1군 중상급 이상 엄선)
+  'gpu-rx-7600': '20315144',             // SAPPHIRE 라데온 RX 7600 PULSE OC D6 8GB
+  'gpu-rtx-5060-galax': '90955670',      // 갤럭시 GALAX 지포스 RTX 5060 EX BLACK OC D7 8GB
+  'gpu-rtx-5060-emtek': '92044253',      // 이엠텍 지포스 RTX 5060 MIRACLE WHITE D7 8GB
+  'gpu-rtx-5060-gigabyte': '90889682',   // GIGABYTE 지포스 RTX 5060 GAMING OC D7 8GB 피씨디렉트
+  'gpu-rtx-5060ti-8gb': '88132295',      // GIGABYTE 지포스 RTX 5060 Ti GAMING OC D7 8GB 제이씨현
+  'gpu-rtx-5060ti-emtek': '96776702',    // 이엠텍 지포스 RTX 5060 Ti MIRACLE X2 WHITE D7 8GB
+  'gpu-rx-9060xt': '91909571',           // SAPPHIRE 라데온 RX 9060 XT PULSE OC D6 16GB
+  'gpu-rtx-5060ti-16gb': '81351188',     // GIGABYTE 지포스 RTX 5060 Ti GAMING OC D7 16GB 제이씨현
+  'gpu-rtx-5070-msi': '77379380',        // MSI 지포스 RTX 5070 게이밍 트리오 OC D7 12GB 트라이프로져4
+  'gpu-rtx-5070-gigabyte': '77319515',   // GIGABYTE 지포스 RTX 5070 GAMING OC D7 12GB 제이씨현
+  'gpu-rtx-5070-aero': '77319503',       // GIGABYTE 지포스 RTX 5070 AERO OC D7 12GB 제이씨현
+  'gpu-rtx-5070ti': '76510673',          // GIGABYTE 지포스 RTX 5070 Ti GAMING OC D7 16GB 피씨디렉트
+  'gpu-rtx-5070ti-tuf': '122726893',     // ASUS TUF Gaming 지포스 RTX 5070 Ti OC D7 16GB 코잇
+  'gpu-rtx-5070ti-msi': '90160715',      // MSI 지포스 RTX 5070 Ti 게이밍 트리오 OC D7 16GB 트라이프로져4
   'gpu-rtx-5080': '75184268',            // GIGABYTE 지포스 RTX 5080 GAMING OC D7 16GB 제이씨현
   'gpu-rtx-5090': '76550939',            // MSI 지포스 RTX 5090 슈프림 SOC D7 32GB 하이퍼프로져
 
-  // 6. SSD
-  'ssd-500gb-nvme': '13161353',          // SK하이닉스 Gold P31 M.2 NVMe (500GB)
-  'ssd-1tb-nvme': '13161338',            // SK하이닉스 Gold P31 M.2 NVMe (1TB)
-  'ssd-samsung-980pro-1tb': '12339347',  // 삼성전자 980 PRO M.2 NVMe (1TB)
+  // 6. SSD (11종)
+  'ssd-crucial-p310-500gb': '67852964',      // 마이크론 Crucial P310 M.2 NVMe 대원씨티에스 (500GB)
+  'ssd-wd-sn5000-1tb': '62176211',           // Western Digital WD Blue SN5000 M.2 NVMe (1TB)
+  'ssd-wd-sn7100-1tb': '74118179',           // Western Digital WD BLACK SN7100 M.2 NVMe (1TB)
   'ssd-samsung-990evo-plus-1tb': '69869543', // 삼성전자 990 EVO Plus M.2 NVMe (1TB)
-  'ssd-hynix-p41-1tb': '17001050',       // SK하이닉스 Platinum P41 M.2 NVMe (1TB)
-  'ssd-samsung-990pro-1tb': '18297002',  // 삼성전자 990 PRO M.2 NVMe (1TB)
-  'ssd-wd-black-sn850x-1tb': '17788487', // Western Digital WD BLACK SN850X M.2 NVMe (1TB)
-  'ssd-crucial-t500-1tb': '29666111',    // 마이크론 Crucial T500 M.2 NVMe (1TB)
-  'ssd-hynix-p41-2tb': '17000984',       // SK하이닉스 Platinum P41 M.2 NVMe (2TB)
-  'ssd-samsung-990pro-2tb': '18297722',  // 삼성전자 990 PRO M.2 NVMe (2TB)
+  'ssd-wd-black-sn850x-1tb': '17788487',     // Western Digital WD BLACK SN850X M.2 NVMe (1TB)
+  'ssd-crucial-t500-1tb': '29666111',        // 마이크론 Crucial T500 M.2 NVMe 대원씨티에스 (1TB)
+  'ssd-samsung-990pro-1tb': '18297002',      // 삼성전자 990 PRO M.2 NVMe (1TB)
+  'ssd-hynix-p41-1tb': '17001050',           // SK하이닉스 Platinum P41 M.2 NVMe (1TB)
+  'ssd-hynix-p41-2tb': '17000984',           // SK하이닉스 Platinum P41 M.2 NVMe (2TB)
+  'ssd-wd-black-sn850x-2tb': '17788451',     // Western Digital WD BLACK SN850X M.2 NVMe (2TB)
+  'ssd-samsung-990pro-2tb': '18297722',      // 삼성전자 990 PRO M.2 NVMe (2TB)
 
-  // 7. 파워서플라이
-  'power-500w-std': '96986219',          // 마이크로닉스 Classic II 풀체인지 500W 80PLUS실버 ATX3.1
-  'power-micronics-600w': '96986270',    // 마이크로닉스 Classic II 풀체인지 600W 80PLUS실버 ATX3.1
-  'power-700w-bronze': '44906339',       // 마이크로닉스 Classic II 풀체인지 700W 80PLUS브론즈 ATX3.1
-  'power-micronics-800w': '49642751',    // 마이크로닉스 Classic II 풀체인지 800W 80PLUS브론즈 ATX3.1
-  'power-micronics-750w-gold': '124608381', // 마이크로닉스 Classic II EV 750W 80PLUS골드 ATX3.1
+  // 7. 파워서플라이 (7종 — 전 모델 ATX 3.1)
+  'power-500w-std': '96986219',              // 마이크로닉스 Classic II 풀체인지 500W 80PLUS실버 ATX3.1
+  'power-micronics-600w': '96986270',        // 마이크로닉스 Classic II 풀체인지 600W 80PLUS실버 ATX3.1
+  'power-micronics-750w-gold': '124608381',  // 마이크로닉스 Classic II EV 750W 80PLUS골드 ATX3.1
+  'power-micronics-800w': '49642751',        // 마이크로닉스 Classic II 풀체인지 800W 80PLUS브론즈 ATX3.1
   'power-superflower-850w-gold': '20057990', // SuperFlower SF-850F14XG LEADEX VII GOLD ATX3.1
-  'power-850w-gold': '67577021',         // 시소닉 NEW FOCUS V4 GX-850 GOLD 풀모듈러 ATX3.1
-  'power-fsp-vita-850': '98241527',      // FSP VITA GM 850W 80PLUS골드 ATX3.1 화이트
-  'power-fsp-1000w-gold': '98410109',    // FSP HYDRO G PRO 1000W 80PLUS골드 풀모듈러 ATX3.1
+  'power-850w-gold': '67577021',             // 시소닉 NEW FOCUS V4 GX-850 GOLD 풀모듈러 ATX3.1
+  'power-fsp-1000w-gold': '98410109',        // FSP HYDRO G PRO 1000W 80PLUS골드 풀모듈러 ATX3.1
 
-  // 8. 케이스
-  'case-darkflash-dk200': '13381634',       // darkFlash DK200 RGB 강화유리
-  'case-darkflash-dk200-white': '13381634', // darkFlash DK200 RGB 강화유리 (화이트)
-  'case-abko-g30': '14705840',              // 앱코 NCORE G30 트루포스 (블랙)
-  'case-micronics-m60': '10423167',         // 마이크로닉스 Master M60 메쉬 (블랙)
-  'case-darkflash-dlx21': '11884168',       // darkFlash DLX21 RGB MESH 강화유리 (블랙)
-  'case-aquarium-panoramic': '32861099',    // darkFlash DS900 ARGB 강화유리 (블랙)
-  'case-ds900-white': '32861129',           // darkFlash DS900 ARGB 강화유리 (화이트)
-  'case-zalman-p30-white': '27678284',      // 잘만 P30 (화이트)
-  'case-antec-c8': '33439418',              // Antec C8 MESH (화이트)
-  'case-lianli-o11d-evo': '32074469'        // 리안리 PC-O11D EVO RGB (화이트)
+  // 8. 케이스 (10종)
+  'case-3rsys-r200': '15738686',             // 3RSYS R200 (블랙)
+  'case-darkflash-drx70': '31413674',        // darkFlash DRX70 MESH RGB 강화유리 (블랙)
+  'case-aquarium-panoramic': '32861099',     // darkFlash DS900 ARGB 강화유리 (블랙)
+  'case-ds900-white': '32861129',            // darkFlash DS900 ARGB 강화유리 (화이트)
+  'case-zalman-p30-black': '28399298',       // 잘만 P30 (블랙)
+  'case-zalman-p30-white': '27678284',       // 잘만 P30 (화이트)
+  'case-darkflash-dlx21': '11884168',        // darkFlash DLX21 RGB MESH 강화유리 (블랙)
+  'case-antec-c8': '33439418',               // Antec C8 MESH (화이트)
+  'case-antec-flux': '70001051',             // Antec FLUX MESH BTF (블랙)
+  'case-lianli-o11d-evo': '32074469'         // 리안리 PC-O11D EVO RGB (화이트)
 };
 
 // 다나와 단품 pcode를 듀얼 채널(2개 구성)로 합산해야 하는 부품 수량 배수
 export const DANAWA_PCODE_MULTIPLIERS: Record<string, number> = {
   'ram-ddr4-16gb': 2,
   'ram-ddr4-32gb': 2,
-  'ram-ddr5-32gb': 2,
-  'ram-ddr5-teamgroup-32gb': 2,
   'ram-ddr5-klevv-16gb': 2,
-  'ram-ddr5-klevv-32gb': 2,
   'ram-ddr5-hynix-32gb': 2,
-  'ram-ddr5-64gb': 2,
+  'ram-ddr5-klevv-32gb': 2,
+  'ram-ddr5-teamgroup-32gb': 2,
+  'ram-ddr5-klevv-64gb': 2,
 };
 
 /**

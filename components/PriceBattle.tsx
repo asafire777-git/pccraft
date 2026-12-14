@@ -472,7 +472,7 @@ export default function PriceBattle({ currentPreset, selectedComponents, totalPr
           <div className="mt-4 space-y-3 animate-in fade-in duration-200">
             {keyCategories.map(({ key, label }) => {
               const comp = selectedComponents[key];
-              if (!comp) return null;
+              if (!comp || comp.isIntegratedGpu) return null;
 
               const coupangUrl = getCoupangProductUrl(comp.id, comp.name, comp.searchKeyword);
               const gmarketUrl = getOpenMarketProductUrl(comp.id, comp.name, 'gmarket', comp.searchKeyword);

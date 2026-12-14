@@ -15,13 +15,13 @@ interface SearchBarProps {
 }
 
 const POPULAR_TAGS = [
-  { label: 'RTX 4060', query: '4060' },
+  { label: '사무·가정용 PC', query: '사무' },
+  { label: 'RTX 5060 GAMING OC', query: '5060' },
   { label: '라이젠 7500F', query: '7500F' },
-  { label: '배틀그라운드 144Hz', query: '배틀그라운드' },
-  { label: '롤·발로란트 가성비', query: '리그오브레전드' },
-  { label: '스팀 QHD 종결', query: '7800X3D' },
-  { label: 'DDR5 32GB', query: 'DDR5 32GB' },
-  { label: '1TB NVMe SSD', query: '1TB' }
+  { label: '배틀그라운드 1군', query: '배틀그라운드' },
+  { label: '7800X3D + 5070', query: '7800X3D' },
+  { label: 'KLEVV DDR5 32GB', query: 'KLEVV' },
+  { label: 'SN850X 1TB', query: 'SN850X' }
 ];
 
 export default function SearchBar({
@@ -187,7 +187,7 @@ export default function SearchBar({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="원하는 부품(RTX 4060, 7500F)이나 게임명(배그, 롤, 스팀)을 입력하세요..."
+          placeholder="원하는 부품(RTX 5060, 7500F, 9800X3D)이나 용도(사무용, 배그, 롤)를 입력하세요..."
           className="w-full pl-12 pr-28 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:border-cyan-500 dark:focus:border-cyan-400 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm sm:text-base font-medium shadow-lg shadow-slate-200/50 dark:shadow-none focus:outline-none transition-all duration-200"
         />
 

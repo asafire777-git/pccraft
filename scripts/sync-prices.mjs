@@ -194,6 +194,13 @@ async function runSync() {
       const priceChange = finalPrice - prevPrice;
       const nameChanged = Boolean(finalName && finalName !== prevEntry.name);
 
+      // 단종 가격 왜곡 경고 (1일 +40% 이상 급등 시 로그 경고)
+      if (prevPrice > 0 && finalPrice >= prevPrice * 1.4) {
+        console.warn(
+          `  ⚠️ [가격 급등/단종 의심] ${id} (${pcode}): ${prevPrice.toLocaleString()}원 -> ${finalPrice.toLocaleString()}원 (+${Math.round(((finalPrice - prevPrice) / prevPrice) * 100)}%)`
+        );
+      }
+
       currentPrices[id] = {
         price: finalPrice,
         prevPrice: priceChange !== 0 ? prevPrice : prevEntry.prevPrice ?? finalPrice,
@@ -293,6 +300,16 @@ async function runSync() {
   if (totalSuccess === 0 || successRatio < 0.5) {
     console.error('❌ 시세 조회 성공률이 50% 미만입니다.');
     process.exit(1);
+  }
+
+  // 활성 카탈로그(SSOT)에 없는 구형/퇴출 부품 키 정리
+  const activeCompSet = new Set(compIds);
+  for (const existingKey of Object.keys(currentPrices)) {
+    if (!activeCompSet.has(existingKey)) delete currentPrices[existingKey];
+  }
+  const activePresetSet = new Set(presetIds);
+  for (const existingKey of Object.keys(currentPresets)) {
+    if (!activePresetSet.has(existingKey)) delete currentPresets[existingKey];
   }
 
   liveData.source = 'openmarket-pcode-sync';

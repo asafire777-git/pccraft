@@ -63,12 +63,12 @@ export default function TakeoffAuditModal({
   if (ramDdr5 && mbDdr4) ramMatch = false;
   if (ramDdr4 && mbDdr5) ramMatch = false;
 
-  // 3. 전력 계산
+  // 3. 전력 계산 (내장그래픽은 0W 처리)
   const cpuTdp = cpu?.tdp || 65;
-  const gpuTdp = gpu?.tdp || (gpu?.specs['TDP'] ? parseInt(gpu.specs['TDP'], 10) : 160);
+  const gpuTdp = gpu?.isIntegratedGpu ? 0 : (gpu?.tdp ?? (gpu?.specs['TDP'] ? parseInt(gpu.specs['TDP'], 10) : 145));
   const systemBase = 70; // 보드, 램, SSD, 팬 기본 소비전력
   const estimatedPeakPower = cpuTdp + gpuTdp + systemBase;
-  const recommendedPsu = Math.round((estimatedPeakPower * 1.35) / 50) * 50; // 35% 피크 버퍼
+  const recommendedPsu = Math.max(400, Math.round((estimatedPeakPower * 1.35) / 50) * 50); // 35% 피크 버퍼
 
   let psuWatt = 600;
   if (psu?.specs['정격출력']) {

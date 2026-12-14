@@ -39,7 +39,7 @@ export default function BulkOrderModal({
   if (!isOpen) return null;
 
   const componentsList = Object.entries(selectedComponents)
-    .filter(([_, item]) => Boolean(item))
+    .filter(([_, item]) => Boolean(item) && !item.isIntegratedGpu)
     .map(([key, item]) => ({
       key,
       label: CATEGORY_LABELS[key] || key,

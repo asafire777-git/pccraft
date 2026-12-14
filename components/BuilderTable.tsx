@@ -15,6 +15,7 @@ import { getCoupangProductUrl, getCoupangBulkCartUrl, getOpenMarketProductUrl, g
 import { encodeQuoteToShareUrl } from '@/lib/share';
 import { trackEvent, trackAffiliateClick } from '@/lib/gtag';
 import { getOptimizedCompatibilityPreset, CompatibilityPresetResult } from '@/lib/recommendation';
+import { getTierMeta } from '@/lib/curation-rules';
 
 interface BuilderTableProps {
   selectedComponents: Record<string, ComponentItem>;
@@ -361,13 +362,24 @@ export default function BuilderTable({
                 />
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <div className="flex items-center gap-1.5 flex-wrap mb-1">
                     <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                       {label}
                     </span>
                     <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-mono bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/40 px-1.5 py-0.5 rounded font-semibold">
                       {item.brand}
                     </span>
+                    {(() => {
+                      const tierMeta = getTierMeta(item.tier);
+                      return (
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${tierMeta.badgeClass}`}
+                          title={tierMeta.description}
+                        >
+                          {tierMeta.shortLabel}{item.tierLabel ? ` · ${item.tierLabel}` : ''}
+                        </span>
+                      );
+                    })()}
                   </div>
 
                   <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white line-clamp-2 md:line-clamp-1">
@@ -423,7 +435,7 @@ export default function BuilderTable({
                   )}
 
                   {/* 초기불량 안심 넛지 & 플랫폼 혜택 배지 (전환율 최적화) */}
-                  {key === 'gpu' && (
+                  {key === 'gpu' && !item.isIntegratedGpu && (
                     <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
                       <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/40 px-2 py-0.5 rounded">
                         🛡️ 고주파·초기불량 안심: 쿠팡 30일 간편 반품 · G마켓 공식총판 직영 권장
@@ -460,9 +472,13 @@ export default function BuilderTable({
                   </div>
 
                   <span className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-mono block whitespace-nowrap">
-                    {item.price.toLocaleString()}원
+                    {item.isIntegratedGpu ? '0원 (내장GPU)' : `${item.price.toLocaleString()}원`}
                   </span>
-                  {item.priceChange && item.priceChange !== 0 ? (
+                  {item.isIntegratedGpu ? (
+                    <span className="text-[10px] text-sky-600 dark:text-sky-400 font-medium block mt-0.5 whitespace-nowrap">
+                      외장 그래픽 생략
+                    </span>
+                  ) : item.priceChange && item.priceChange !== 0 ? (
                     <span className={`text-[10px] font-mono block mt-0.5 whitespace-nowrap ${
                       item.priceChange < 0
                         ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
@@ -480,13 +496,15 @@ export default function BuilderTable({
                 <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => openSelectModal(key)}
-                    className="col-span-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 whitespace-nowrap"
-                    title="다른 부품으로 변경"
+                    className={`${item.isIntegratedGpu ? 'col-span-2 px-3.5 py-2 bg-cyan-600 hover:bg-cyan-500 text-white border-cyan-500' : 'col-span-1 px-2.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'} rounded-xl text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer border whitespace-nowrap`}
+                    title={item.isIntegratedGpu ? '외장 그래픽카드 추가하기' : '다른 부품으로 변경'}
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                    <span>변경</span>
+                    <RefreshCw className={`w-3.5 h-3.5 ${item.isIntegratedGpu ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
+                    <span>{item.isIntegratedGpu ? '외장 GPU 추가' : '변경'}</span>
                   </button>
 
+                  {!item.isIntegratedGpu && (
+                    <>
                   <a
                     href={getCoupangProductUrl(item.id, item.name, item.searchKeyword)}
                     target="_blank"
@@ -537,6 +555,8 @@ export default function BuilderTable({
                       슈팅배송
                     </span>
                   </a>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -952,6 +972,14 @@ export default function BuilderTable({
                               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
                                 {option.brand}
                               </span>
+                              {(() => {
+                                const tierMeta = getTierMeta(option.tier);
+                                return (
+                                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${tierMeta.badgeClass}`}>
+                                    {tierMeta.shortLabel}{option.tierLabel ? ` · ${option.tierLabel}` : ''}
+                                  </span>
+                                );
+                              })()}
                               {option.socket && (
                                 <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40">
                                   {option.socket}
@@ -1095,7 +1123,7 @@ export default function BuilderTable({
         isOpen={showBulkModal}
         onClose={() => setShowBulkModal(false)}
         selectedComponents={selectedComponents}
-        currentPreset={currentPreset || GAME_PRESETS[1]}
+        currentPreset={currentPreset || GAME_PRESETS.find((p) => p.id === 'mainstream-gaming') || GAME_PRESETS[0]}
         totalPrice={effectiveTotalPrice}
       />
 

@@ -166,37 +166,60 @@ export const MONITORS_DATA: MonitorItem[] = [
 export function getRecommendedMonitors(gpuName?: string) {
   const name = (gpuName || '').toLowerCase();
 
-  // 4K UHD 티어 (RTX 4080, RTX 4090, 5080 등)
-  if (name.includes('4080') || name.includes('4090') || name.includes('7900 xtx')) {
+  // 내장그래픽 / 사무용
+  if (name.includes('내장그래픽') || name.includes('없음')) {
+    return {
+      tierKey: 'fhd_entry',
+      tierLabel: 'FHD 실속형 75~100Hz 시력보호 IPS',
+      tierDesc: '문서작업, 주식 HTS, 유튜브 4K 영상 감상 및 캐주얼 게임에 최적화된 편안한 광시야각 IPS 모니터입니다.',
+      monitors: MONITORS_DATA.filter((m) => m.matchTier === 'fhd_entry')
+    };
+  }
+
+  // 4K UHD 티어 (RTX 5070 Ti, 5080, 5090, 4080, 4090 등)
+  if (
+    name.includes('5070 ti') ||
+    name.includes('5080') ||
+    name.includes('5090') ||
+    name.includes('4080') ||
+    name.includes('4090') ||
+    name.includes('7900 xtx')
+  ) {
     return {
       tierKey: '4k_gaming',
       tierLabel: '4K UHD (3840×2160) 144Hz 종결 매칭',
-      tierDesc: '선택하신 초고사양 그래픽카드의 한계 성능을 남김없이 뿜어낼 32인치 4K UHD 고주사율 게이밍 모니터입니다.',
+      tierDesc: '선택하신 16GB 이상 플래그십 그래픽카드의 화질과 성능을 남김없이 뿜어낼 32인치 4K UHD 144Hz 게이밍 모니터입니다.',
       monitors: MONITORS_DATA.filter((m) => m.matchTier === '4k_gaming')
     };
   }
 
-  // QHD 티어 (RTX 4070, 4070 SUPER, 4070 Ti, RX 7800 XT 등)
-  if (name.includes('4070') || name.includes('7800 xt') || name.includes('7700 xt')) {
+  // QHD 티어 (RTX 5070, 5060 Ti 16GB, RX 9060 XT, 4070 등)
+  if (
+    name.includes('5070') ||
+    name.includes('5060 ti') ||
+    name.includes('9060 xt') ||
+    name.includes('4070') ||
+    name.includes('7800 xt')
+  ) {
     return {
       tierKey: 'qhd_gaming',
       tierLabel: 'QHD (2560×1440) 180Hz 나노IPS 골든 밸런스',
-      tierDesc: 'RTX 4070 SUPER 급 사양에 가장 완벽한 해상도 밸런스입니다. FHD 대비 1.77배 넓고 선명한 시야를 제공합니다.',
+      tierDesc: 'RTX 5070 · 5060 Ti 급 사양에 가장 완벽한 해상도 밸런스입니다. FHD 대비 1.77배 넓고 선명한 시야를 제공합니다.',
       monitors: MONITORS_DATA.filter((m) => m.matchTier === 'qhd_gaming')
     };
   }
 
-  // FHD 게이밍 티어 (RTX 4060, 4060 Ti, 3060, RX 7600, RX 6600 등)
-  if (name.includes('4060') || name.includes('3060') || name.includes('7600') || name.includes('6600')) {
+  // FHD 게이밍 티어 (RTX 5060, RX 7600 등)
+  if (name.includes('5060') || name.includes('7600') || name.includes('4060')) {
     return {
       tierKey: 'fhd_gaming',
       tierLabel: 'FHD (1920×1080) 165~180Hz Fast-IPS 고주사율',
-      tierDesc: 'RTX 4060의 프레임 성능을 풀옵션 144~180fps로 100% 매끄럽게 받아낼 수 있는 e스포츠 게이밍 모니터입니다.',
+      tierDesc: 'RTX 5060 · RX 7600의 프레임 성능을 풀옵션 144~180fps로 100% 매끄럽게 받아낼 수 있는 e스포츠 게이밍 모니터입니다.',
       monitors: MONITORS_DATA.filter((m) => m.matchTier === 'fhd_gaming')
     };
   }
 
-  // 사무용 / 내장그래픽
+  // 기본 사무용 / 내장그래픽
   return {
     tierKey: 'fhd_entry',
     tierLabel: 'FHD 실속형 75~100Hz 시력보호 IPS',

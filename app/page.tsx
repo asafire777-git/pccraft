@@ -26,12 +26,13 @@ import { trackEvent } from '@/lib/gtag';
 import { Sparkles } from 'lucide-react';
 
 export default function HomePage() {
-  const [currentPreset, setCurrentPreset] = useState<GamePreset>(GAME_PRESETS[1]);
+  const defaultPreset = GAME_PRESETS.find((p) => p.id === 'mainstream-gaming') || GAME_PRESETS[0];
+  const [currentPreset, setCurrentPreset] = useState<GamePreset>(defaultPreset);
   const [showQuoteStorage, setShowQuoteStorage] = useState(false);
 
   const [selectedComponents, setSelectedComponents] = useState<Record<string, ComponentItem>>(() => {
     const initial: Record<string, ComponentItem> = {};
-    const defaultIds = GAME_PRESETS[1].defaultComponentIds;
+    const defaultIds = defaultPreset.defaultComponentIds;
 
     Object.entries(defaultIds).forEach(([catKey, id]) => {
       const found = COMPONENTS_DATA[catKey]?.find((item) => item.id === id);

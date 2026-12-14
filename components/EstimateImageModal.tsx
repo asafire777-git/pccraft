@@ -50,9 +50,9 @@ export default function EstimateImageModal({
 
   // 예상 소비전력 계산
   const cpuTdp = selectedComponents.cpu?.tdp || 65;
-  const gpuTdp = selectedComponents.gpu?.tdp || 115;
-  const estWattage = cpuTdp + gpuTdp + 80;
-  const recWattage = Math.round((estWattage * 1.4) / 50) * 50;
+  const gpuTdp = selectedComponents.gpu?.isIntegratedGpu ? 0 : (selectedComponents.gpu?.tdp ?? 145);
+  const estWattage = cpuTdp + gpuTdp + 75;
+  const recWattage = Math.max(400, Math.round((estWattage * 1.4) / 50) * 50);
 
   // 고해상도 Canvas 렌더링 함수 (사이트 테마에 자동 동기화)
   const generateEstimateImage = useCallback(() => {

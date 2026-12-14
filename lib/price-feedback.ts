@@ -28,13 +28,13 @@ const INITIAL_REPORTS: PriceReport[] = [
   },
   {
     id: 'report-2',
-    componentId: 'ram-ddr5-32gb',
-    componentName: '삼성전자 DDR5-5600 32GB',
-    reportedPrice: 675000,
+    componentId: 'ram-ddr5-hynix-32gb',
+    componentName: 'ESSENCORE KLEVV DDR5-5600 32GB (16GB×2)',
+    reportedPrice: 655000,
     reportedStore: 'G마켓 공식몰',
-    tipText: '빅스마일데이 카드할인 받아서 67만원대 구매했습니다.',
+    tipText: '빅스마일데이 카드할인 적용해서 65만원대에 구매했습니다.',
     nickname: '하드웨어마스터',
-    createdAt: '2026-10-21 09:15'
+    createdAt: '2026-12-10 09:15'
   }
 ];
 
