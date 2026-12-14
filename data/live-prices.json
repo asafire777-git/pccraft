@@ -1,13 +1,13 @@
 {
-  "lastSyncedAt": "2026-12-13 09:00",
+  "lastSyncedAt": "2026-12-14 09:00",
   "totalItems": 115,
   "prices": {
     "cpu-amd-5600": {
-      "price": 146360,
-      "prevPrice": 146390,
-      "priceChange": -30,
+      "price": 146260,
+      "prevPrice": 146360,
+      "priceChange": -100,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16741211",
       "name": "AMD 라이젠5-4세대 5600 (버미어) (멀티팩 정품)"
     },
@@ -16,25 +16,25 @@
       "prevPrice": 269000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "14927675",
       "name": "AMD 라이젠5-4세대 5600G (세잔) (멀티팩 정품)"
     },
     "cpu-amd-7500f": {
-      "price": 154750,
-      "prevPrice": 154760,
-      "priceChange": -10,
+      "price": 152900,
+      "prevPrice": 154750,
+      "priceChange": -1850,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "21694499",
       "name": "AMD 라이젠5-5세대 7500F (라파엘) (멀티팩 정품)"
     },
     "cpu-amd-7600": {
-      "price": 276130,
-      "prevPrice": 276270,
-      "priceChange": -140,
+      "price": 276000,
+      "prevPrice": 276130,
+      "priceChange": -130,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18718496",
       "name": "AMD 라이젠5-5세대 7600 (라파엘) (멀티팩 정품)"
     },
@@ -43,7 +43,7 @@
       "prevPrice": 347000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18718538",
       "name": "AMD 라이젠7-5세대 7700 (라파엘) (멀티팩 정품)"
     },
@@ -52,16 +52,16 @@
       "prevPrice": 329960,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19627934",
       "name": "AMD 라이젠7-5세대 7800X3D (라파엘) (멀티팩 정품)"
     },
     "cpu-amd-9800x3d": {
-      "price": 537770,
-      "prevPrice": 537800,
-      "priceChange": -30,
+      "price": 537760,
+      "prevPrice": 537770,
+      "priceChange": -10,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "70531547",
       "name": "AMD 라이젠7-6세대 9800X3D (그래니트 릿지) (멀티팩 정품)"
     },
@@ -70,7 +70,7 @@
       "prevPrice": 106000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16101179",
       "name": "인텔 코어i3-12세대 12100F (엘더레이크) (정품)"
     },
@@ -79,7 +79,7 @@
       "prevPrice": 200150,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16101353",
       "name": "인텔 코어i5-12세대 12400F (엘더레이크) (정품)"
     },
@@ -88,7 +88,7 @@
       "prevPrice": 202040,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "76555634",
       "name": "인텔 코어i5-14세대 14400F (랩터레이크 리프레시) (밸류팩 정품)"
     },
@@ -97,16 +97,16 @@
       "prevPrice": 267580,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "76555685",
       "name": "인텔 코어i5-14세대 14600KF (랩터레이크 리프레시) (밸류팩 정품)"
     },
     "cpu-intel-14700k": {
-      "price": 559460,
-      "prevPrice": 559480,
-      "priceChange": -20,
+      "price": 559360,
+      "prevPrice": 559460,
+      "priceChange": -100,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "28799435",
       "name": "인텔 코어i7-14세대 14700K (랩터레이크 리프레시) (정품)"
     },
@@ -122,25 +122,25 @@
       "prevPrice": 256350,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "62794079",
       "name": "AMD 라이젠5-6세대 9600X (그래니트 릿지) (멀티팩 정품)"
     },
     "cpu-amd-9700x": {
-      "price": 317810,
-      "prevPrice": 317930,
-      "priceChange": -120,
+      "price": 317700,
+      "prevPrice": 317810,
+      "priceChange": -110,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "62794082",
       "name": "AMD 라이젠7-6세대 9700X (그래니트 릿지) (멀티팩 정품)"
     },
     "cpu-amd-9900x": {
-      "price": 611850,
-      "prevPrice": 611970,
-      "priceChange": -120,
+      "price": 611740,
+      "prevPrice": 611850,
+      "priceChange": -110,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "63140387",
       "name": "AMD 라이젠9-6세대 9900X (그래니트 릿지) (멀티팩 정품)"
     },
@@ -149,7 +149,7 @@
       "prevPrice": 549000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "69059687",
       "name": "인텔 코어 울트라7 시리즈2 265K (애로우레이크) (정품)"
     },
@@ -158,16 +158,16 @@
       "prevPrice": 171000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18640280",
       "name": "인텔 코어i5-13세대 13400F (랩터레이크) (정품)"
     },
     "cooler-basic-air": {
-      "price": 22800,
-      "prevPrice": 23000,
-      "priceChange": 0,
+      "price": 23000,
+      "prevPrice": 22800,
+      "priceChange": 200,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16209023",
       "name": "Thermalright Assassin X 120 Refined SE ARGB 서린"
     },
@@ -176,25 +176,25 @@
       "prevPrice": 24000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "106047347",
       "name": "DEEPCOOL AG400 G2 (블랙)"
     },
     "cooler-zalman-cnps9x": {
-      "price": 27310,
-      "prevPrice": 27610,
-      "priceChange": -300,
+      "price": 27300,
+      "prevPrice": 27310,
+      "priceChange": -10,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "71066846",
       "name": "잘만 CNPS9X PERFORMA PLUS (블랙)"
     },
     "cooler-dual-air": {
-      "price": 34930,
-      "prevPrice": 38200,
-      "priceChange": 0,
+      "price": 35910,
+      "prevPrice": 34930,
+      "priceChange": 980,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16525058",
       "name": "Thermalright Peerless Assassin 120 SE 서린"
     },
@@ -203,7 +203,7 @@
       "prevPrice": 64890,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20570498",
       "name": "PentaWave Z06D (화이트)"
     },
@@ -212,7 +212,7 @@
       "prevPrice": 74000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "95201030",
       "name": "DEEPCOOL AK620 DIGITAL SE (블랙)"
     },
@@ -221,7 +221,7 @@
       "prevPrice": 89000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "12055538",
       "name": "darkFlash Twister DX-360 ARGB (핑크)"
     },
@@ -230,7 +230,7 @@
       "prevPrice": 160540,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "125016186",
       "name": "3RSYS 라니 XY 360 ARGB V2 (화이트)"
     },
@@ -239,7 +239,7 @@
       "prevPrice": 255550,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "90956414",
       "name": "NZXT KRAKEN PLUS 360 RGB (화이트)"
     },
@@ -248,7 +248,7 @@
       "prevPrice": 45000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19240877",
       "name": "Thermalright Phantom Spirit 120 SE"
     },
@@ -257,7 +257,7 @@
       "prevPrice": 179000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20565869",
       "name": "발키리 GL360 ARGB (화이트)"
     },
@@ -266,7 +266,7 @@
       "prevPrice": 79000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16284179",
       "name": "ASUS PRIME A520M-A II 대원씨티에스"
     },
@@ -282,7 +282,7 @@
       "prevPrice": 186680,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19536692",
       "name": "ASRock B650M-HDV/M.2 에즈윈"
     },
@@ -291,7 +291,7 @@
       "prevPrice": 215000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18044522",
       "name": "ASUS TUF Gaming B650M-PLUS WIFI STCOM"
     },
@@ -300,16 +300,16 @@
       "prevPrice": 239000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "29916821",
       "name": "GIGABYTE B650M AORUS ELITE AX ICE 피씨디렉트"
     },
     "mb-h610m-intel": {
       "price": 74950,
       "prevPrice": 74960,
-      "priceChange": -10,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "16083650",
       "name": "ASUS PRIME H610M-K D4 인텍앤컴퍼니"
     },
@@ -318,7 +318,7 @@
       "prevPrice": 154000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19536062",
       "name": "ASRock B760M Pro RS D5 에즈윈"
     },
@@ -327,7 +327,7 @@
       "prevPrice": 173230,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "37226114",
       "name": "MSI MAG B760M 박격포 II"
     },
@@ -336,7 +336,7 @@
       "prevPrice": 325000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "69696089",
       "name": "ASUS PRIME Z890-P WIFI-CSM 코잇"
     },
@@ -345,7 +345,7 @@
       "prevPrice": 169000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "62791640",
       "name": "ASRock B650M PG Riptide WiFi White 에즈윈"
     },
@@ -354,7 +354,7 @@
       "prevPrice": 118900,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "21727307",
       "name": "GIGABYTE B650M K 피씨디렉트"
     },
@@ -363,16 +363,16 @@
       "prevPrice": 202240,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "17971187",
       "name": "MSI MAG B650M 박격포 WIFI"
     },
     "mb-h610m-msi": {
-      "price": 75170,
-      "prevPrice": 75270,
-      "priceChange": -100,
+      "price": 75160,
+      "prevPrice": 75170,
+      "priceChange": -10,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18109313",
       "name": "MSI PRO H610M-E DDR4"
     },
@@ -381,7 +381,7 @@
       "prevPrice": 147000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "11541857",
       "name": "삼성전자 DDR4-3200 (8GB) ×2 (듀얼채널)"
     },
@@ -390,7 +390,7 @@
       "prevPrice": 375000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "11790199",
       "name": "삼성전자 DDR4-3200 (16GB) ×2 (듀얼채널)"
     },
@@ -399,7 +399,7 @@
       "prevPrice": 343000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18911780",
       "name": "삼성전자 DDR5-5600 (16GB)"
     },
@@ -408,7 +408,7 @@
       "prevPrice": 739000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18911780",
       "name": "삼성전자 DDR5-5600 (16GB) ×2 (듀얼채널)"
     },
@@ -417,25 +417,25 @@
       "prevPrice": 710000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "17535839",
       "name": "TeamGroup DDR5-5600 CL46 Elite 서린 (16GB) ×2 (듀얼채널)"
     },
     "ram-ddr5-hynix-32gb": {
       "price": 663140,
       "prevPrice": 663220,
-      "priceChange": -80,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "94638185",
       "name": "ESSENCORE KLEVV DDR5-5600 CL46 AMD 파인인포 (16GB) ×2 (듀얼채널)"
     },
     "ram-ddr5-tcreate-6000": {
       "price": 898980,
       "prevPrice": 898990,
-      "priceChange": -10,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20546438",
       "name": "TeamGroup T-CREATE DDR5-6000 CL30 EXPERT 패키지 서린 (32GB(16Gx2))"
     },
@@ -444,25 +444,25 @@
       "prevPrice": 1573840,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20644043",
       "name": "삼성전자 DDR5-5600 (32GB) ×2 (듀얼채널)"
     },
     "ram-ddr5-klevv-16gb": {
-      "price": 374920,
-      "prevPrice": 374940,
+      "price": 374900,
+      "prevPrice": 374920,
       "priceChange": -20,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "94638203",
       "name": "ESSENCORE KLEVV DDR5-5600 CL46 AMD 파인인포 (8GB) ×2 (듀얼채널)"
     },
     "ram-ddr5-klevv-32gb": {
       "price": 720880,
       "prevPrice": 720900,
-      "priceChange": -20,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18965774",
       "name": "ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) ×2 (듀얼채널)"
     },
@@ -478,16 +478,16 @@
       "prevPrice": 135000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "98920820",
       "name": "액슬 지포스 GTX 1650 D6 4GB R3 에즈윈"
     },
     "gpu-rtx-3050-6gb": {
-      "price": 366980,
-      "prevPrice": 366990,
-      "priceChange": -10,
+      "price": 377970,
+      "prevPrice": 366980,
+      "priceChange": 10990,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "71010053",
       "name": "MSI 지포스 RTX 3050 벤투스 2X E OC D6 6GB"
     },
@@ -496,7 +496,7 @@
       "prevPrice": 284000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "15427364",
       "name": "XFX 라데온 RX 6600 SWFT 210 CORE D6 8GB"
     },
@@ -561,7 +561,7 @@
       "prevPrice": 348000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20302601",
       "name": "XFX 라데온 RX 7600 SWFT 210 CORE D6 8GB"
     },
@@ -594,11 +594,11 @@
       "lastUpdated": "2026-10-29 19:00"
     },
     "gpu-rtx-5060-gigabyte": {
-      "price": 698850,
-      "prevPrice": 698890,
-      "priceChange": -40,
+      "price": 697920,
+      "prevPrice": 698850,
+      "priceChange": -930,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "122676813",
       "name": "MSI 지포스 RTX 5060 벤투스 2X OC V1 D7 8GB"
     },
@@ -607,16 +607,16 @@
       "prevPrice": 713000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "99895814",
       "name": "갤럭시 GALAX 지포스 RTX 5060 WHITE OC V2 D7 8GB"
     },
     "gpu-rtx-5060ti-8gb": {
       "price": 757470,
       "prevPrice": 757810,
-      "priceChange": -340,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "85410707",
       "name": "ZOTAC GAMING 지포스 RTX 5060 Ti Twin Edge OC D7 8GB"
     },
@@ -625,16 +625,16 @@
       "prevPrice": 749000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "81388451",
       "name": "GIGABYTE 지포스 RTX 5060 Ti EAGLE OC ICE D7 16GB 제이씨현"
     },
     "gpu-rtx-5070-emtek": {
-      "price": 1455280,
-      "prevPrice": 1457030,
-      "priceChange": -1750,
+      "price": 1453820,
+      "prevPrice": 1455280,
+      "priceChange": -1460,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "79402577",
       "name": "PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍"
     },
@@ -643,7 +643,7 @@
       "prevPrice": 2843390,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "76464143",
       "name": "ZOTAC GAMING 지포스 RTX 5070 Ti SOLID OC D7 16GB"
     },
@@ -652,7 +652,7 @@
       "prevPrice": 1850000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "75184268",
       "name": "GIGABYTE 지포스 RTX 5080 GAMING OC D7 16GB 제이씨현"
     },
@@ -661,7 +661,7 @@
       "prevPrice": 11178000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "76550939",
       "name": "MSI 지포스 RTX 5090 슈프림 SOC D7 32GB 하이퍼프로져"
     },
@@ -684,7 +684,7 @@
       "prevPrice": 68000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "13161353",
       "name": "SK하이닉스 Gold P31 M.2 NVMe (500GB)"
     },
@@ -700,43 +700,43 @@
       "prevPrice": 280000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "13161338",
       "name": "SK하이닉스 Gold P31 M.2 NVMe (1TB)"
     },
     "ssd-hynix-p41-1tb": {
-      "price": 436440,
-      "prevPrice": 436830,
-      "priceChange": -390,
+      "price": 436280,
+      "prevPrice": 436440,
+      "priceChange": -160,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "17001050",
       "name": "SK하이닉스 Platinum P41 M.2 NVMe (1TB)"
     },
     "ssd-samsung-990pro-1tb": {
-      "price": 395320,
-      "prevPrice": 383000,
-      "priceChange": 0,
+      "price": 395310,
+      "prevPrice": 395320,
+      "priceChange": -10,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18297002",
       "name": "삼성전자 990 PRO M.2 NVMe (1TB)"
     },
     "ssd-wd-black-sn850x-1tb": {
-      "price": 348030,
-      "prevPrice": 348140,
-      "priceChange": -110,
+      "price": 348020,
+      "prevPrice": 348030,
+      "priceChange": -10,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "17788487",
       "name": "Western Digital WD BLACK SN850X M.2 NVMe (1TB)"
     },
     "ssd-crucial-t500-1tb": {
-      "price": 384950,
-      "prevPrice": 384960,
-      "priceChange": -10,
+      "price": 392840,
+      "prevPrice": 384950,
+      "priceChange": 7890,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "29666111",
       "name": "마이크론 Crucial T500 M.2 NVMe 대원씨티에스 (1TB)"
     },
@@ -745,16 +745,16 @@
       "prevPrice": 721990,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "17000984",
       "name": "SK하이닉스 Platinum P41 M.2 NVMe (2TB)"
     },
     "ssd-samsung-990pro-2tb": {
-      "price": 764470,
-      "prevPrice": 764530,
-      "priceChange": -60,
+      "price": 763440,
+      "prevPrice": 764470,
+      "priceChange": -1030,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "18297722",
       "name": "삼성전자 990 PRO M.2 NVMe (2TB)"
     },
@@ -763,16 +763,16 @@
       "prevPrice": 145000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "12339347",
       "name": "삼성전자 980 PRO M.2 NVMe (1TB)"
     },
     "ssd-samsung-990evo-plus-1tb": {
-      "price": 317560,
-      "prevPrice": 317700,
-      "priceChange": -140,
+      "price": 317450,
+      "prevPrice": 317560,
+      "priceChange": -110,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "69869543",
       "name": "삼성전자 990 EVO Plus M.2 NVMe (1TB)"
     },
@@ -786,9 +786,9 @@
     "power-500w-std": {
       "price": 55370,
       "prevPrice": 55380,
-      "priceChange": -10,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "96986219",
       "name": "마이크로닉스 Classic II 풀체인지 500W 80PLUS실버 ATX3.1"
     },
@@ -797,7 +797,7 @@
       "prevPrice": 64200,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "96986270",
       "name": "마이크로닉스 Classic II 풀체인지 600W 80PLUS실버 ATX3.1"
     },
@@ -813,7 +813,7 @@
       "prevPrice": 88900,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "44906339",
       "name": "마이크로닉스 Classic II 풀체인지 700W 80PLUS브론즈 ATX3.1 화이트"
     },
@@ -827,9 +827,9 @@
     "power-micronics-750w-gold": {
       "price": 83810,
       "prevPrice": 84490,
-      "priceChange": -680,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "124608381",
       "name": "마이크로닉스 Classic II EV 750W 80PLUS골드 ATX3.1"
     },
@@ -838,7 +838,7 @@
       "prevPrice": 169000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "20057990",
       "name": "SuperFlower SF-850F14XG LEADEX VII GOLD ATX3.1"
     },
@@ -847,7 +847,7 @@
       "prevPrice": 219000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "67577021",
       "name": "시소닉 NEW FOCUS V4 GX-850 GOLD 풀모듈러 ATX3.1"
     },
@@ -856,16 +856,16 @@
       "prevPrice": 226980,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "98410109",
       "name": "FSP HYDRO G PRO 1000W 80PLUS골드 풀모듈러 ATX3.1"
     },
     "power-micronics-800w": {
       "price": 85680,
       "prevPrice": 85690,
-      "priceChange": -10,
+      "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "49642751",
       "name": "마이크로닉스 Classic II 풀체인지 800W 80PLUS브론즈 ATX3.1"
     },
@@ -874,7 +874,7 @@
       "prevPrice": 169000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "98241527",
       "name": "FSP VITA GM 850W 80PLUS골드 ATX3.1 화이트"
     },
@@ -883,7 +883,7 @@
       "prevPrice": 43980,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "13381634",
       "name": "darkFlash DK200 RGB 강화유리 (화이트)"
     },
@@ -892,7 +892,7 @@
       "prevPrice": 42000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "13381634",
       "name": "darkFlash DK200 RGB 강화유리 (화이트)"
     },
@@ -901,16 +901,16 @@
       "prevPrice": 44000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "14705840",
       "name": "앱코 NCORE G30 트루포스 (블랙)"
     },
     "case-micronics-m60": {
-      "price": 47230,
-      "prevPrice": 47770,
-      "priceChange": 0,
+      "price": 48380,
+      "prevPrice": 47230,
+      "priceChange": 1150,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "10423167",
       "name": "마이크로닉스 Master M60 메쉬 (블랙)"
     },
@@ -919,7 +919,7 @@
       "prevPrice": 59000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "32861099",
       "name": "darkFlash DS900 ARGB 강화유리 (블랙)"
     },
@@ -928,16 +928,16 @@
       "prevPrice": 64000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "32861129",
       "name": "darkFlash DS900 ARGB 강화유리 (화이트)"
     },
     "case-zalman-p30-white": {
-      "price": 82210,
-      "prevPrice": 83110,
-      "priceChange": -900,
+      "price": 83110,
+      "prevPrice": 82210,
+      "priceChange": 900,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "27678284",
       "name": "잘만 P30 (화이트)"
     },
@@ -949,20 +949,20 @@
       "lastUpdated": "2026-10-29 16:37"
     },
     "case-lianli-o11d-evo": {
-      "price": 276000,
-      "prevPrice": 278990,
-      "priceChange": -2990,
+      "price": 278790,
+      "prevPrice": 276000,
+      "priceChange": 2790,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "32074469",
       "name": "리안리 PC-O11D EVO RGB (화이트)"
     },
     "case-darkflash-dlx21": {
-      "price": 96840,
-      "prevPrice": 96860,
-      "priceChange": -20,
+      "price": 96740,
+      "prevPrice": 96840,
+      "priceChange": -100,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "11884168",
       "name": "darkFlash DLX21 RGB MESH 강화유리 (블랙)"
     },
@@ -971,16 +971,16 @@
       "prevPrice": 129000,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "33439418",
       "name": "Antec C8 MESH (화이트)"
     },
     "gpu-rtx-5060": {
-      "price": 698850,
-      "prevPrice": 698890,
-      "priceChange": -40,
+      "price": 697920,
+      "prevPrice": 698850,
+      "priceChange": -930,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "122676813",
       "name": "MSI 지포스 RTX 5060 벤투스 2X OC V1 D7 8GB"
     },
@@ -989,7 +989,7 @@
       "prevPrice": 782730,
       "priceChange": 0,
       "inStock": true,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "89732453",
       "name": "PALIT 지포스 RTX 5060 Ti DUAL D7 8GB 이엠텍"
     }
@@ -999,15 +999,15 @@
       "price": 988000,
       "prevPrice": 988000,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "27674522",
       "name": "포유컴퓨터 퍼포먼스PC 49 R5 5600 RTX3050 (16GB, M.2 500GB)"
     },
     "mainstream-gaming": {
-      "price": 1538160,
-      "prevPrice": 1538280,
-      "priceChange": -120,
-      "lastUpdated": "2026-12-13 09:00",
+      "price": 1538050,
+      "prevPrice": 1538160,
+      "priceChange": -110,
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "62160278",
       "name": "마이피씨샵 DIY 게이밍 마스터 7500F RTX5060 (16GB, M.2 500GB)"
     },
@@ -1015,7 +1015,7 @@
       "price": 2523200,
       "prevPrice": 2523200,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19534361",
       "name": "포유컴퓨터 퍼포먼스PC 30 R7 7800X3D RTX5070 (16GB, M.2 1TB)"
     },
@@ -1023,7 +1023,7 @@
       "price": 3602570,
       "prevPrice": 3608390,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "90697793",
       "name": "리메이드컴퓨터 P47K5T (16GB, M.2 1TB)"
     }
@@ -1033,15 +1033,15 @@
       "price": 1698990,
       "prevPrice": 1698990,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "109599161",
       "name": "레노버 LOQ 15IRX10 i7 5060 Edition (SSD 512GB)"
     },
     "hp-victus-16": {
-      "price": 1440690,
-      "prevPrice": 1440810,
+      "price": 1440570,
+      "prevPrice": 1440690,
       "priceChange": -120,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "124274100",
       "name": "HP 빅터스 15-fb3420AX WIN11 16GB램 (SSD 512GB)"
     },
@@ -1049,7 +1049,7 @@
       "price": 1760000,
       "prevPrice": 1760000,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19230977",
       "name": "ASUS TUF Gaming A16 FA617NS-N4096 (SSD 512GB)"
     },
@@ -1057,7 +1057,7 @@
       "price": 2488000,
       "prevPrice": 2488000,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "98782838",
       "name": "HP 오멘 16-am0261TX WIN11 32GB램 (SSD 512GB)"
     },
@@ -1065,15 +1065,15 @@
       "price": 3359000,
       "prevPrice": 3359000,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "98484680",
       "name": "레노버 LEGION Pro 5 16AFR10 83F2000UKR (SSD 1TB)"
     },
     "samsung-odyssey-desktop": {
-      "price": 1561470,
-      "prevPrice": 1531860,
-      "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "price": 1561410,
+      "prevPrice": 1561470,
+      "priceChange": -60,
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "60308063",
       "name": "삼성전자 데스크탑 Tower DM500TGZ-AD7A Win11Pro (8GB, M.2 256GB)"
     },
@@ -1081,7 +1081,7 @@
       "price": 1587000,
       "prevPrice": 1587000,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "22075448",
       "name": "프리플로우 ULTRA GAMING R5 F6 (16GB, M.2 512GB)"
     },
@@ -1089,7 +1089,7 @@
       "price": 2523200,
       "prevPrice": 2523200,
       "priceChange": 0,
-      "lastUpdated": "2026-12-13 09:00",
+      "lastUpdated": "2026-12-14 09:00",
       "pcode": "19534361",
       "name": "포유컴퓨터 퍼포먼스PC 30 R7 7800X3D RTX5070 (16GB, M.2 1TB)"
     }
